@@ -17,6 +17,14 @@ import { AYUDA, NAV_PRINCIPAL } from "./rutas";
 import { FICHAS } from "~/personajes/fichas";
 import type { AsistenteId } from "@/lib/asistentes/tipos";
 
+/** Menú del celular: las cuatro secciones principales como tarjetas con su personaje */
+const MENU_TARJETAS: { href: string; label: string; pista: string; personaje: AsistenteId }[] = [
+  { href: "/como-funciona", label: "Cómo funciona", pista: "En seis pasos", personaje: "tic" },
+  { href: "/funciones", label: "Funciones", pista: "Las seis áreas", personaje: "tuerca" },
+  { href: "/personajes", label: "Personajes", pista: "Conoce a los seis", personaje: "antojo" },
+  { href: "/instalar", label: "Instalar", pista: "En un minuto", personaje: "centavo" },
+];
+
 export function Logo({ onClick }: { onClick?: () => void }) {
   return (
     <Link href="/" onClick={onClick} className="focus-ring flex items-center gap-2.5 rounded-full" aria-label="Poku Poku, inicio">
@@ -81,7 +89,9 @@ export function Encabezado() {
       </a>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-[transform,background-color] duration-300 ease-(--ease-os)",
+          // Con el menú abierto la barra queda encima de él: se ven el logo y el botón Cerrar
+          "fixed inset-x-0 top-0 transition-[transform,background-color] duration-300 ease-(--ease-os)",
+          abierto ? "z-[60]" : "z-50",
           oculto && !abierto ? "-translate-y-full" : "translate-y-0",
           conFondo && !abierto ? "bg-canvas/90" : "bg-transparent",
           sobreOscuro ? "text-on-fg" : "text-fg",
@@ -134,27 +144,49 @@ export function Encabezado() {
         aria-label="Menú"
         inert={!abierto}
         className={cn(
-          "fixed inset-0 z-[55] flex flex-col overflow-hidden bg-canvas transition-[transform,opacity] duration-500 ease-(--ease-os) lg:hidden",
+          "seccion-verde fixed inset-0 z-[55] flex flex-col overflow-hidden transition-[transform,opacity] duration-500 ease-(--ease-os) lg:hidden",
           abierto ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-full opacity-0",
         )}
       >
-        <nav aria-label="Menú" className="contenedor flex flex-1 flex-col justify-center gap-1 pb-40 pt-24">
-          {[...NAV_PRINCIPAL, ...AYUDA].map((n, i) => (
-            <Link
-              key={n.href}
-              ref={i === 0 ? primerEnlace : undefined}
-              href={n.href}
-              onClick={cerrar}
-              className={cn(
-                "focus-ring titular w-fit rounded-[12px] py-1 text-[clamp(40px,11vw,72px)] transition-[transform,opacity] duration-500 ease-(--ease-os)",
-                abierto ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0",
-              )}
-              style={{ transitionDelay: abierto ? `${120 + i * 50}ms` : "0ms" }}
-            >
-              {n.label}
-            </Link>
-          ))}
-          <BotonEnlace href={urlApp()} variante="primary" tamano="lg" magnetico={false} className="mt-6 w-fit">
+        <nav aria-label="Menú" className="contenedor flex flex-1 flex-col gap-3 overflow-y-auto pb-36 pt-[92px]">
+          {/* Cuatro tarjetas: cada sección con su personaje y una pista de qué hay adentro */}
+          <ul className="grid grid-cols-2 gap-3">
+            {MENU_TARJETAS.map((t, i) => (
+              <li key={t.href}>
+                <Link
+                  ref={i === 0 ? primerEnlace : undefined}
+                  href={t.href}
+                  onClick={cerrar}
+                  aria-current={ruta.startsWith(t.href) ? "page" : undefined}
+                  className={cn(
+                    "focus-ring flex h-full flex-col rounded-[24px] bg-bg p-4 transition-[transform,opacity] duration-500 ease-(--ease-os) aria-[current=page]:bg-fg aria-[current=page]:text-on-fg",
+                    abierto ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0",
+                  )}
+                  style={{ transitionDelay: abierto ? `${100 + i * 60}ms` : "0ms" }}
+                >
+                  <span className="flex items-start justify-between">
+                    <span className="block w-[64px]">{abierto ? <Personaje id={t.personaje} momento="saludo" fluido interactivo={false} /> : null}</span>
+                    <span className="grid h-9 w-9 place-items-center rounded-full bg-card text-fg">
+                      <ArrowUpRight size={17} aria-hidden />
+                    </span>
+                  </span>
+                  <span className="mt-3 text-[20px] font-bold leading-tight tracking-[-0.02em]">{t.label}</span>
+                  <span className="mt-0.5 text-[13.5px] opacity-70">{t.pista}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div
+            className={cn("flex flex-wrap gap-2 transition-opacity duration-500", abierto ? "opacity-100" : "opacity-0")}
+            style={{ transitionDelay: abierto ? "360ms" : "0ms" }}
+          >
+            {AYUDA.map((n) => (
+              <Link key={n.href} href={n.href} onClick={cerrar} className="focus-ring rounded-full bg-fg/10 px-4 py-2.5 text-[15px] font-medium">
+                {n.label}
+              </Link>
+            ))}
+          </div>
+          <BotonEnlace href={urlApp()} variante="primary" tamano="lg" magnetico={false} className="mt-2 w-full">
             Abrir Poku Poku <ArrowUpRight size={18} aria-hidden />
           </BotonEnlace>
         </nav>
@@ -163,7 +195,7 @@ export function Encabezado() {
           {ORDEN_PERSONAJES.map((id, i) => (
             <div
               key={id}
-              className={cn("w-[15%] max-w-[120px] transition-transform duration-500 ease-(--ease-os)", abierto ? "translate-y-[22%]" : "translate-y-full")}
+              className={cn("w-[14%] max-w-[96px] transition-transform duration-500 ease-(--ease-os)", abierto ? "translate-y-[22%]" : "translate-y-full")}
               style={{ transitionDelay: abierto ? `${260 + i * 60}ms` : "0ms" }}
             >
               {abierto ? <Personaje id={id} momento="asomado" fluido interactivo={false} /> : null}

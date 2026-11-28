@@ -4,7 +4,12 @@
  */
 import type { Pregunta } from "~/inicio/preguntas-datos";
 
-export const URL_SITIO = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:5231";
+// Sin la variable, en Vercel se usa su propia URL (de producción o del deploy); en local, el servidor de desarrollo
+export const URL_SITIO =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "") ||
+  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "") ||
+  "http://localhost:5231";
 
 export function JsonLd({ datos }: { datos: Record<string, unknown> }) {
   // Se escapa "<" para que el contenido nunca cierre la etiqueta
