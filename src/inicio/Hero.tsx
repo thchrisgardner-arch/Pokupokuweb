@@ -34,6 +34,8 @@ export function Hero() {
   const { reducido, gamaBaja } = useMotion();
   const c = useCaptura({ frases: FRASES_GUIADAS, activo: activo && lista, reducido, libreAlFinal: false });
   const entrada = reducido ? undefined : "caer";
+  // Los que el loader trajo volando ya están en su puesto: aparecen sin otra animación
+  const volo = (id: AsistenteId) => lista && !!window.__pokuVuelo?.includes(id);
 
   return (
     <section className="seccion-verde relative overflow-hidden pb-16 pt-[96px] md:pb-24 md:pt-[min(120px,13dvh)]" aria-labelledby="hero-titulo">
@@ -78,21 +80,21 @@ export function Hero() {
             celular={<FinanzasCelular c={c} />}
             escritorio={<FinanzasEscritorio c={c} />}
             adornosCelular={
-              lista ? (
-                <Personaje id="centavo" momento="asomado" fluido entrada={reducido ? undefined : "asomarse"} className="pointer-events-none absolute -top-[15%] left-[10%] w-[46%]" />
-              ) : null
+              <div data-hero-pj="centavo" className="pointer-events-none absolute -top-[15%] left-[10%] w-[46%]">
+                {lista ? <Personaje id="centavo" momento="asomado" fluido entrada={reducido || volo("centavo") ? undefined : "asomarse"} /> : null}
+              </div>
             }
             adornosEscritorio={
-              lista ? <Personaje id="antojo" momento="saludo" fluido entrada={entrada} className="absolute -top-[13.5%] left-[14%] w-[13%]" /> : null
+              <div data-hero-pj="antojo" className="absolute -top-[13.5%] left-[14%] w-[13%]">
+                {lista ? <Personaje id="antojo" momento="saludo" fluido entrada={volo("antojo") ? undefined : entrada} /> : null}
+              </div>
             }
           />
-          {lista
-            ? ALREDEDOR.filter((p) => !(gamaBaja && p.soloAncho)).map((p) => (
-                <div key={p.id} className={`absolute hidden md:block ${p.clase}`}>
-                  <Personaje id={p.id} momento={p.momento} fluido entrada={entrada} />
-                </div>
-              ))
-            : null}
+          {ALREDEDOR.filter((p) => !(gamaBaja && p.soloAncho)).map((p) => (
+            <div key={p.id} data-hero-pj={p.id} className={`absolute hidden md:block ${p.clase}`}>
+              {lista ? <Personaje id={p.id} momento={p.momento} fluido entrada={volo(p.id) ? undefined : entrada} /> : null}
+            </div>
+          ))}
         </div>
       </div>
     </section>

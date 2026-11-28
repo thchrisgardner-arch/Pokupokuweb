@@ -13,6 +13,8 @@ export const CLAVE_SESION = "poku-loader-visto";
 declare global {
   interface Window {
     __pokuEntrada?: boolean;
+    /** Personajes que el loader llevó volando hasta su puesto en el hero (entran sin animación propia) */
+    __pokuVuelo?: string[];
   }
 }
 

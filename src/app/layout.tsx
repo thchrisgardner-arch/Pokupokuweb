@@ -5,6 +5,7 @@ import { MotionProvider } from "~/motion/MotionProvider";
 import { SCRIPT_LOADER } from "~/motion/entrada";
 import { Encabezado } from "~/sitio/Encabezado";
 import { Pie } from "~/sitio/Pie";
+import { WhatsApp } from "~/sitio/WhatsApp";
 import { Loader } from "~/sitio/Loader";
 import { URL_SITIO } from "~/sitio/seo";
 import { TransicionPersonajes } from "~/personajes/Transicion";
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Encabezado />
             <div id="contenido">{children}</div>
             <Pie />
+            <WhatsApp />
           </TransicionPersonajes>
         </MotionProvider>
       </body>

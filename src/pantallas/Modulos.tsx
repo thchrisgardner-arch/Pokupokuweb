@@ -122,6 +122,7 @@ const HABITOS = [
 ];
 
 export function PantallaHabitos() {
+  if (useFormatoPantalla() === "escritorio") return <HabitosEscritorio />;
   return (
     <Marco titulo="Salud y hábitos" pestanas={["Hábitos", "Entrenamiento", "Alimentación"]} nav={3}>
       <ul className="flex flex-col gap-2">
@@ -274,6 +275,7 @@ const TAREAS = [
 ];
 
 export function PantallaProyecto() {
+  if (useFormatoPantalla() === "escritorio") return <ProyectoEscritorio />;
   return (
     <Marco titulo="Monni" subtitulo="Proyecto · branding" pestanas={["Tareas", "Notas", "Reuniones", "Dinero"]} nav={2}>
       <div className="card p-4">
@@ -410,6 +412,7 @@ const SEMANA = [
 ];
 
 function PantallaSemana() {
+  if (useFormatoPantalla() === "escritorio") return <CalendarioEscritorio />;
   return (
     <Marco titulo="Calendario" subtitulo="Eventos, entrenamientos, pagos, vencimientos, tareas y metas." pestanas={["Mes", "Semana", "Día"]} activa={1} navEscritorio={6}>
       <ul className="flex flex-col gap-2">
@@ -521,6 +524,7 @@ const AREAS = [
 ];
 
 export function PantallaObjetivos() {
+  if (useFormatoPantalla() === "escritorio") return <ObjetivosEscritorio />;
   const objetivos = [
     { o: "Ahorrar el fondo de emergencia", area: "Finanzas", pct: 62 },
     { o: "Correr una 10K", area: "Salud", pct: 70 },
@@ -636,6 +640,7 @@ const DESEOS = [
 ];
 
 function PantallaListaDeseos() {
+  if (useFormatoPantalla() === "escritorio") return <WishlistEscritorio />;
   return (
     <Marco navEscritorio={4} titulo="Wishlist" subtitulo="Tu biblioteca de compras y deseos.">
       <ul className="flex flex-col gap-2">
@@ -828,5 +833,378 @@ export function PantallaProgreso() {
         </ul>
       </div>
     </Marco>
+  );
+}
+
+/* ═════════ Vistas propias de escritorio ═════════ */
+
+/** Marco de escritorio con encabezado de módulo y contenido libre (sin la cuadrícula de dos columnas) */
+function MarcoLibre({ titulo, subtitulo, pestanas, activa = 0, nav, children }: { titulo: string; subtitulo?: string; pestanas?: string[]; activa?: number; nav: number; children: ReactNode }) {
+  return (
+    <MarcoEscritorio activo={nav}>
+      <div className="flex min-h-0 flex-1 flex-col overflow-hidden px-8 pt-7">
+        <div className="flex items-end justify-between gap-6">
+          <div>
+            <p className="text-[44px] font-bold leading-none tracking-[-0.03em]">{titulo}</p>
+            {subtitulo ? <p className="mt-2.5 text-[15px] text-muted">{subtitulo}</p> : null}
+          </div>
+          {pestanas ? <Pestanas opciones={pestanas} activa={activa} /> : null}
+        </div>
+        <div className="mt-6 min-h-0 flex-1">{children}</div>
+      </div>
+    </MarcoEscritorio>
+  );
+}
+
+function HabitosEscritorio() {
+  return (
+    <MarcoLibre titulo="Salud y hábitos" subtitulo="Hábitos, rutina de entrenamiento y alimentación." pestanas={["Hábitos", "Entrenamiento", "Alimentación"]} nav={3}>
+      <div className="grid grid-cols-[1fr_340px] items-start gap-5">
+        <div className="card p-6">
+          <div className="grid grid-cols-[1.6fr_repeat(7,52px)_90px] items-center gap-y-4 text-[15px]">
+            <span className="text-[13px] text-muted">Hábito</span>
+            {DIAS.map((d, i) => (
+              <span key={i} className="text-center text-[13px] text-muted">
+                {d}
+              </span>
+            ))}
+            <span className="text-right text-[13px] text-muted">Racha</span>
+            {HABITOS.map((h, n) => (
+              <div key={h.nombre} className="contents">
+                <span className="font-medium">{h.nombre}</span>
+                {DIAS.map((_, i) => {
+                  const toca = h.dias.includes(i);
+                  const hecho = h.hechos.includes(i);
+                  return (
+                    <span key={i} className="grid place-items-center">
+                      <span className={cn("grid h-10 w-10 place-items-center rounded-full", hecho ? "bg-brand" : toca ? "bg-bg ring-1 ring-line-strong" : "")}>
+                        {hecho ? <Check size={16} strokeWidth={3} aria-hidden /> : null}
+                      </span>
+                    </span>
+                  );
+                })}
+                <span className="num text-right font-bold">{[14, 9, 5, 3][n]} días</span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="flex flex-col gap-4">
+          <div className="card card-inverse p-5">
+            <p className="text-[14px] font-bold">Hoy</p>
+            <p className="figure mt-4 text-[52px]">2 / 4</p>
+            <p className="mt-1 text-[13px] opacity-70">hábitos cumplidos</p>
+          </div>
+          <Burbuja id="brote" nombre="Brote" momento="feliz">
+            Te quedan 2 hábitos. Sin afán, pero constante.
+          </Burbuja>
+        </div>
+      </div>
+      <div className="mt-5 grid grid-cols-3 gap-5">
+        <div className="card p-5">
+          <p className="text-[14px] font-bold">Rutina de la semana</p>
+          <ul className="mt-3 flex flex-col gap-2 text-[14px]">
+            {RUTINA.map((r) => (
+              <li key={r.dia} className={cn("flex items-center justify-between rounded-[12px] px-3 py-2.5", r.hoy ? "bg-fg text-on-fg" : "bg-bg")}>
+                <span>
+                  <span className="font-medium">{r.dia}</span> · {r.que}
+                </span>
+                {r.hecho ? <Check size={15} strokeWidth={3} aria-hidden /> : r.hoy ? <span className="text-[12px] text-brand">Hoy</span> : null}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="card p-5">
+          <p className="text-[14px] font-bold">Agua de hoy</p>
+          <p className="figure mt-3 text-[40px]">6 / 8</p>
+          <div className="mt-4 flex gap-2">
+            {Array.from({ length: 8 }, (_, i) => (
+              <span key={i} className={cn("grid h-11 flex-1 place-items-center rounded-[12px]", i < 6 ? "bg-brand" : "bg-bg")}>
+                <Droplet size={16} aria-hidden />
+              </span>
+            ))}
+          </div>
+        </div>
+        <div className="card p-5">
+          <p className="text-[14px] font-bold">Racha</p>
+          <p className="figure mt-3 text-[40px]">14 días</p>
+          <div className="mt-4 flex h-[60px] items-end gap-2">
+            {[3, 4, 2, 4, 3, 4, 2].map((v, i) => (
+              <span key={i} className="flex-1 rounded-[6px] bg-fg" style={{ height: `${v * 25}%` }} />
+            ))}
+          </div>
+        </div>
+      </div>
+    </MarcoLibre>
+  );
+}
+
+const COLUMNAS_TABLERO = [
+  { t: "Por hacer", tareas: ["Ajustes finales", "Manual de marca"] },
+  { t: "En curso", tareas: ["Presentación al cliente"] },
+  { t: "Hecho", tareas: ["Definir paleta y tipografía", "Bocetos del logo"] },
+];
+
+function ProyectoEscritorio() {
+  return (
+    <MarcoLibre titulo="Monni" subtitulo="Proyecto · branding" pestanas={["Tareas", "Notas", "Reuniones", "Dinero"]} nav={2}>
+      <div className="grid grid-cols-[1fr_1fr_1fr_300px] items-start gap-4">
+        {COLUMNAS_TABLERO.map((c) => (
+          <div key={c.t} className="card p-3">
+            <p className="flex items-center justify-between px-2 pb-2.5 pt-1 text-[14px] font-bold">
+              {c.t} <span className="rounded-full bg-bg px-2.5 text-[12px] font-medium text-muted">{c.tareas.length}</span>
+            </p>
+            <ul className="flex flex-col gap-2">
+              {c.tareas.map((t) => (
+                <li key={t} className={cn("rounded-[16px] p-4 text-[14px]", c.t === "En curso" ? "bg-fg text-on-fg" : "bg-bg", c.t === "Hecho" && "text-muted line-through")}>
+                  {t}
+                  {c.t === "En curso" ? <span className="mt-2.5 block w-fit rounded-full bg-brand px-2.5 py-0.5 text-[11px] font-medium text-fg">Lo siguiente</span> : null}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <div className="flex flex-col gap-3">
+          <div className="card p-4">
+            <p className="text-[14px] font-bold">Dinero del proyecto</p>
+            <p className="figure mt-3 text-[32px]">{formatCOP(4_500_000)}</p>
+            <p className="text-[12.5px] text-muted">Presupuesto · gastado {formatCOP(3_825_000)}</p>
+            <div className="mt-3">
+              <Barra pct={85} alerta />
+            </div>
+            <p className="mt-1.5 text-[12px] font-medium text-warn">85 % del presupuesto</p>
+          </div>
+          <Burbuja id="tuerca" nombre="Tuerca" momento="senalando">
+            Lo siguiente: la presentación al cliente.
+          </Burbuja>
+        </div>
+      </div>
+      <div className="mt-4 grid grid-cols-[1fr_1fr_1fr_300px] gap-4">
+        <div className="card col-span-2 p-5">
+          <p className="text-[14px] font-bold">Notas</p>
+          <div className="mt-3 grid grid-cols-2 gap-3 text-[13.5px] leading-snug">
+            <p className="rounded-[14px] bg-bg p-3.5">
+              <span className="font-medium">Referencias de color.</span> El cliente prefiere tonos cálidos y una tipografía redonda.
+            </p>
+            <p className="flex gap-2.5 rounded-[14px] bg-bg p-3.5">
+              <Mic size={16} aria-hidden className="mt-0.5 shrink-0" />
+              <span>
+                <span className="font-medium">Nota de voz · 0:42.</span> Mandar la propuesta antes del jueves.
+              </span>
+            </p>
+          </div>
+        </div>
+        <div className="card p-5">
+          <p className="text-[14px] font-bold">Próxima reunión</p>
+          <p className="mt-3 text-[18px] font-bold leading-tight">Lunes 30 · 10:00</p>
+          <p className="mt-1 flex items-center gap-1.5 text-[13px] text-muted">
+            <Users size={14} aria-hidden /> Revisión con el cliente
+          </p>
+        </div>
+        <div className="card p-5">
+          <p className="text-[14px] font-bold">Enfoque</p>
+          <p className="figure mt-3 text-[34px]">6,5 h</p>
+          <p className="text-[12.5px] text-muted">en bloques de 25 minutos</p>
+        </div>
+      </div>
+    </MarcoLibre>
+  );
+}
+
+type TipoEvento = "evento" | "pago" | "entreno" | "tarea" | "reunion";
+const EVENTOS_MES: Record<number, { t: string; tipo: TipoEvento }[]> = {
+  2: [{ t: "Gym", tipo: "entreno" }],
+  4: [{ t: "Gym", tipo: "entreno" }],
+  5: [{ t: "Arriendo", tipo: "pago" }],
+  11: [{ t: "Gym", tipo: "entreno" }],
+  12: [{ t: "Cita médica", tipo: "evento" }],
+  15: [{ t: "Aporte viaje", tipo: "pago" }],
+  18: [{ t: "Reunión Monni", tipo: "reunion" }],
+  23: [{ t: "Gym", tipo: "entreno" }, { t: "Reunión Monni", tipo: "reunion" }],
+  24: [{ t: "Pago arriendo", tipo: "pago" }],
+  25: [{ t: "Gym", tipo: "entreno" }, { t: "Odontólogo", tipo: "evento" }],
+  26: [{ t: "Entregar propuesta", tipo: "tarea" }],
+  27: [{ t: "4 pendientes", tipo: "tarea" }],
+};
+const COLOR_EVENTO: Record<TipoEvento, string> = {
+  evento: "bg-elev",
+  pago: "bg-warn-fill",
+  entreno: "bg-brand",
+  tarea: "bg-line-strong",
+  reunion: "bg-fg text-on-fg",
+};
+
+function CalendarioEscritorio() {
+  // Noviembre de 2026 empieza en domingo: seis casillas vacías antes del 1 (semana de lunes a domingo)
+  const casillas = [...Array.from({ length: 6 }, () => 0), ...Array.from({ length: 30 }, (_, i) => i + 1)];
+  return (
+    <MarcoLibre titulo="Calendario" subtitulo="Noviembre de 2026" pestanas={["Mes", "Semana", "Día"]} nav={6}>
+      <div className="grid grid-cols-[1fr_290px] items-start gap-5">
+        <div className="card p-4">
+          <div className="grid grid-cols-7 gap-1.5">
+            {["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"].map((d) => (
+              <span key={d} className="px-2 pb-1 text-[12.5px] text-muted">
+                {d}
+              </span>
+            ))}
+            {casillas.map((d, i) => (
+              <div key={i} className={cn("h-[86px] rounded-[12px] p-2", d && "bg-bg", d === 28 && "ring-2 ring-fg")}>
+                {d ? <span className={cn("text-[13px]", d === 28 ? "font-bold" : "font-medium")}>{d}</span> : null}
+                <div className="mt-1 flex flex-col gap-1">
+                  {(EVENTOS_MES[d] ?? []).map((e) => (
+                    <span key={e.t} className={cn("truncate rounded-[6px] px-1.5 py-0.5 text-[11px] font-medium", COLOR_EVENTO[e.tipo])}>
+                      {e.t}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="flex flex-col gap-3">
+          <div className="card p-4">
+            <p className="text-[14px] font-bold">Hoy · sábado 28</p>
+            <ul className="mt-3 flex flex-col gap-2 text-[13.5px]">
+              <li className="rounded-[12px] bg-bg px-3 py-2.5">8:00 · Gym</li>
+              <li className="rounded-[12px] bg-bg px-3 py-2.5">15:00 · Cumpleaños de Ana</li>
+            </ul>
+          </div>
+          <Burbuja id="tic" nombre="Tic" momento="senalando">
+            El viernes 27 está lleno. ¿Movemos una tarea al lunes?
+          </Burbuja>
+        </div>
+      </div>
+    </MarcoLibre>
+  );
+}
+
+const DESEOS_ESCRITORIO = [
+  ...DESEOS,
+  { n: "Clases de cerámica", precio: 420_000, ahorrado: 420_000, tienda: "Experiencia" },
+  { n: "Bicicleta", precio: 1_800_000, ahorrado: 540_000, tienda: "Almacén" },
+  { n: "Libro de diseño", precio: 120_000, ahorrado: 0, tienda: "Librería" },
+];
+
+function WishlistEscritorio() {
+  return (
+    <MarcoLibre titulo="Wishlist" subtitulo="Tu biblioteca de compras y deseos." pestanas={["Todos", "Con meta", "Comprados"]} nav={4}>
+      <div className="grid grid-cols-[1fr_290px] items-start gap-5">
+        <ul className="grid grid-cols-3 gap-3">
+          {DESEOS_ESCRITORIO.map((d) => {
+            const pct = Math.round((d.ahorrado / d.precio) * 100);
+            return (
+              <li key={d.n} className="card p-4">
+                <div className="flex items-start justify-between gap-2">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-[14px] bg-bg text-[20px] font-bold">{d.n.charAt(0)}</span>
+                  <span className="rounded-full bg-bg px-2.5 py-1 text-[11.5px] text-muted">{d.tienda}</span>
+                </div>
+                <p className="mt-4 text-[15px] font-medium leading-snug">{d.n}</p>
+                <p className="num mt-0.5 text-[15px] font-bold">{formatCOP(d.precio)}</p>
+                <div className="mt-3">
+                  <Barra pct={pct} />
+                </div>
+                <p className="mt-1.5 text-[12px] text-muted">{pct >= 100 ? "Lista para comprar" : pct ? `${pct} % ahorrado` : "Sin meta de ahorro"}</p>
+              </li>
+            );
+          })}
+        </ul>
+        <div className="flex flex-col gap-3">
+          <div className="card card-inverse p-5">
+            <p className="text-[14px] font-bold">Ahorrado para deseos</p>
+            <p className="figure mt-4 text-[36px]">{formatCOP(DESEOS_ESCRITORIO.reduce((s, d) => s + d.ahorrado, 0))}</p>
+          </div>
+          <Burbuja id="antojo" nombre="Antojo" momento="enamorado">
+            Si esperas al 15, compras los audífonos sin tocar el ahorro.
+          </Burbuja>
+        </div>
+      </div>
+      <div className="mt-5 grid grid-cols-[1fr_1fr_290px] gap-5">
+        <div className="card col-span-2 p-5">
+          <p className="text-[14px] font-bold">Cuándo comprar</p>
+          <div className="mt-3 grid grid-cols-3 gap-3 text-[13.5px]">
+            {[
+              { n: "Clases de cerámica", c: "Ya puedes", on: true },
+              { n: "Audífonos inalámbricos", c: "Después del 15" },
+              { n: "Bicicleta", c: "En 4 meses" },
+            ].map((x) => (
+              <div key={x.n} className={cn("rounded-[14px] p-3.5", x.on ? "bg-brand" : "bg-bg")}>
+                <p className="font-medium leading-snug">{x.n}</p>
+                <p className={cn("mt-1", !x.on && "text-muted")}>{x.c}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="card p-5">
+          <p className="text-[14px] font-bold">Comprados este año</p>
+          <p className="figure mt-3 text-[40px]">4</p>
+          <p className="text-[12.5px] text-muted">sin tocar el ahorro</p>
+        </div>
+      </div>
+    </MarcoLibre>
+  );
+}
+
+const OBJETIVO_AREA: Record<string, string> = {
+  Finanzas: "Ahorrar el fondo de emergencia",
+  Profesional: "Lanzar mi portafolio",
+  Salud: "Correr una 10K",
+  Personal: "Leer 12 libros",
+  Aprendizaje: "Terminar el curso de inglés",
+  Experiencias: "Viajar a Cartagena",
+};
+
+function ObjetivosEscritorio() {
+  const total = Math.round(AREAS.reduce((s, x) => s + x.pct, 0) / AREAS.length);
+  return (
+    <MarcoLibre titulo="Objetivos 2027" subtitulo="Tu planificación anual por áreas de vida." nav={5}>
+      <div className="grid grid-cols-[1fr_290px] items-start gap-5">
+        <ul className="grid grid-cols-3 gap-3">
+          {AREAS.map((a) => (
+            <li key={a.a} className="card p-5">
+              <p className="text-[13px] text-muted">{a.a}</p>
+              <p className="mt-1 min-h-[44px] text-[16px] font-bold leading-snug">{OBJETIVO_AREA[a.a]}</p>
+              <p className="figure mt-4 text-[40px]">{a.pct} %</p>
+              <div className="mt-2">
+                <Barra pct={a.pct} />
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div className="flex flex-col gap-3">
+          <div className="card card-inverse p-5">
+            <p className="text-[14px] font-bold">Cumplimiento del año</p>
+            <p className="figure mt-4 text-[52px]">{total} %</p>
+          </div>
+          <Burbuja id="cima" nombre="Cima" momento="orgulloso">
+            Experiencias va quedando atrás. Paso a paso.
+          </Burbuja>
+        </div>
+      </div>
+      <div className="mt-5 grid grid-cols-[1fr_1fr_290px] gap-5">
+        <div className="card p-5">
+          <p className="text-[14px] font-bold">Próximos pasos</p>
+          <ul className="mt-3 flex flex-col gap-2 text-[14px]">
+            {["Correr 5 km el domingo", "Terminar la unidad 6 de inglés", "Subir 3 proyectos al portafolio"].map((t) => (
+              <li key={t} className="flex items-center gap-2.5 rounded-[12px] bg-bg px-3 py-2.5">
+                <span className="h-4 w-4 shrink-0 rounded-full ring-2 ring-line-strong" />
+                {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="card col-span-2 flex items-center gap-5 p-5">
+          <Personaje id="centavo" momento="aprobando" size={84} interactivo={false} />
+          <div className="min-w-0 flex-1">
+            <p className="text-[14px] font-bold">Viajar a Cartagena · con Centavo</p>
+            <p className="mt-1 text-[13px] text-muted">El ahorro del viaje sale de tus finanzas: cada aporte mueve la meta.</p>
+            <div className="mt-3">
+              <Barra pct={40} />
+            </div>
+            <p className="num mt-1.5 text-[12.5px] text-muted">
+              {formatCOP(1_200_000)} de {formatCOP(3_000_000)}
+            </p>
+          </div>
+        </div>
+      </div>
+    </MarcoLibre>
   );
 }

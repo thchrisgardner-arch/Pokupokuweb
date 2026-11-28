@@ -8,6 +8,7 @@ import { Conexiones } from "~/inicio/Conexiones";
 import { Selector } from "~/inicio/Selector";
 import { CelularEscritorio } from "~/inicio/CelularEscritorio";
 import { Crecen } from "~/inicio/Crecen";
+import { Closet } from "~/inicio/Closet";
 import { Privacidad } from "~/inicio/Privacidad";
 import { Preguntas } from "~/inicio/Preguntas";
 import { Cierre } from "~/inicio/Cierre";
@@ -47,6 +48,9 @@ export default function Inicio() {
       </Suspense>
       <Suspense>
         <Crecen />
+      </Suspense>
+      <Suspense>
+        <Closet />
       </Suspense>
       <Suspense>
         <Privacidad />

@@ -12,7 +12,7 @@
  */
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { Asistente } from "@/components/asistentes/Asistente";
-import type { AsistenteId, Momento } from "@/lib/asistentes/tipos";
+import type { Accesorio, AsistenteId, Momento } from "@/lib/asistentes/tipos";
 import type { EtapaCrecimiento } from "@/lib/asistentes/crecimiento";
 import { cn } from "@/utils/cn";
 import { useMotion } from "~/motion/MotionProvider";
@@ -42,6 +42,8 @@ export interface PersonajeProps {
   etiqueta?: string;
   entrada?: "pop" | "asomarse" | "caer";
   crecimiento?: EtapaCrecimiento;
+  /** Accesorio del clóset de la App */
+  accesorio?: Accesorio;
   /** Mira hacia este elemento (en celular reemplaza seguir el cursor) */
   mirarHacia?: RefObject<HTMLElement | null>;
   /** Mira a `mirarHacia` también con cursor (p. ej. los demás miran al personaje elegido) */
@@ -57,7 +59,7 @@ export interface PersonajeProps {
 }
 
 export const Personaje = forwardRef<PersonajeHandle, PersonajeProps>(function Personaje(
-  { id, momento = "base", size = 120, etiqueta, entrada, crecimiento, mirarHacia, forzarMirada, interactivo = true, fluido, quieto, className, style },
+  { id, momento = "base", size = 120, etiqueta, entrada, crecimiento, accesorio, mirarHacia, forzarMirada, interactivo = true, fluido, quieto, className, style },
   ref,
 ) {
   const caja = useRef<HTMLDivElement>(null);
@@ -107,6 +109,7 @@ export const Personaje = forwardRef<PersonajeHandle, PersonajeProps>(function Pe
         momento={momento}
         entrada={reducido ? undefined : entrada}
         crecimiento={crecimiento}
+        accesorio={accesorio}
         mirarHacia={tactil || forzarMirada ? mirarHacia : undefined}
         animado={visible && !gamaBaja && !quieto}
         interactivo={interactivo && !tactil && visible && !quieto}

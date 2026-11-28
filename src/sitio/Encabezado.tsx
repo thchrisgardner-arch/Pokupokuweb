@@ -8,12 +8,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { cn } from "@/utils/cn";
 import { Isotipo } from "@/components/layout/Isotipo";
 import { BotonEnlace, urlApp } from "~/ui";
 import { ORDEN_PERSONAJES, Personaje } from "~/personajes/Personaje";
-import { AYUDA, NAV_PRINCIPAL } from "./rutas";
+import { AYUDA, FUNCIONES, NAV_PRINCIPAL } from "./rutas";
 import { FICHAS } from "~/personajes/fichas";
 import type { AsistenteId } from "@/lib/asistentes/tipos";
 
@@ -100,7 +100,10 @@ export function Encabezado() {
         <div className="contenedor flex h-[72px] items-center justify-between gap-4 md:h-[80px]">
           <Logo onClick={cerrar} />
           <nav aria-label="Principal" className="hidden items-center gap-1 lg:flex">
-            {NAV_PRINCIPAL.map((n) => (
+            {NAV_PRINCIPAL.map((n) =>
+              n.href === "/funciones" ? (
+                <MenuFunciones key={n.href} ruta={ruta} sobreOscuro={sobreOscuro} />
+              ) : (
               <Link
                 key={n.href}
                 href={n.href}
@@ -112,7 +115,8 @@ export function Encabezado() {
               >
                 {n.label}
               </Link>
-            ))}
+              ),
+            )}
           </nav>
           <div className="flex items-center gap-2">
             <BotonEnlace href={urlApp()} variante="primary" className="hidden h-12 px-6 text-[16px] sm:inline-flex">
@@ -206,5 +210,78 @@ export function Encabezado() {
         </div>
       </div>
     </>
+  );
+}
+
+/** Funciones en escritorio: al pasar el cursor o con el foco se despliega un panel con los seis módulos */
+function MenuFunciones({ ruta, sobreOscuro }: { ruta: string; sobreOscuro: boolean }) {
+  // Los personajes del panel se montan la primera vez que se abre; Escape o un clic lo cierran
+  const [visto, setVisto] = useState(false);
+  const [cerrado, setCerrado] = useState(false);
+  const abrir = () => {
+    setVisto(true);
+    setCerrado(false);
+  };
+  return (
+    <div
+      className="group/fn relative"
+      onMouseEnter={abrir}
+      onFocus={abrir}
+      onKeyDown={(e) => e.key === "Escape" && setCerrado(true)}
+      data-cerrado={cerrado || undefined}
+    >
+      <Link
+        href="/funciones"
+        aria-current={ruta.startsWith("/funciones") ? "page" : undefined}
+        aria-haspopup="true"
+        onClick={() => setCerrado(true)}
+        className={cn(
+          "focus-ring flex items-center gap-1.5 rounded-full px-4 py-2.5 text-[16px] transition-colors aria-[current=page]:font-medium xl:px-5 xl:text-[17px]",
+          sobreOscuro ? "hover:bg-on-fg/15 aria-[current=page]:bg-on-fg/15" : "hover:bg-card aria-[current=page]:bg-card",
+        )}
+      >
+        Funciones
+        <ChevronDown size={16} aria-hidden className="transition-transform duration-200 group-hover/fn:rotate-180 group-focus-within/fn:rotate-180" />
+      </Link>
+      {/* El pt-3 hace de puente: el cursor no pierde el panel al bajar */}
+      <div
+        className={cn(
+          "invisible absolute left-1/2 top-full w-[620px] -translate-x-1/2 translate-y-1 pt-3 opacity-0 transition-[opacity,transform,visibility] duration-200 ease-(--ease-os)",
+          "group-hover/fn:visible group-hover/fn:translate-y-0 group-hover/fn:opacity-100",
+          "group-focus-within/fn:visible group-focus-within/fn:translate-y-0 group-focus-within/fn:opacity-100",
+          "group-data-[cerrado]/fn:!invisible group-data-[cerrado]/fn:!opacity-0",
+        )}
+      >
+        <div className="rounded-[28px] bg-canvas p-3 text-fg shadow-[0_24px_60px_-20px_rgb(0_0_0/0.35)] ring-1 ring-line">
+          <ul className="grid grid-cols-2 gap-1">
+            {FUNCIONES.map((f) => (
+              <li key={f.href}>
+                <Link
+                  href={f.href}
+                  aria-current={ruta === f.href ? "page" : undefined}
+                  onClick={() => setCerrado(true)}
+                  className="focus-ring group/item flex items-center gap-3 rounded-[20px] p-2.5 transition-colors duration-200 hover:bg-card aria-[current=page]:bg-card"
+                >
+                  <span className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-[16px] bg-card transition-colors duration-200 group-hover/item:bg-brand">
+                    {visto ? <Personaje id={f.personaje} momento="feliz" size={52} interactivo={false} /> : null}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-[16px] font-bold leading-tight">{f.label}</span>
+                    <span className="block text-[13.5px] text-muted">{f.pista}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link
+            href="/funciones"
+            onClick={() => setCerrado(true)}
+            className="focus-ring mt-2 flex items-center justify-between rounded-[20px] bg-fg px-5 py-3.5 text-[15px] font-medium text-on-fg transition-colors duration-200 hover:bg-fg/85"
+          >
+            Ver todas las funciones <ArrowUpRight size={17} aria-hidden />
+          </Link>
+        </div>
+      </div>
+    </div>
   );
 }

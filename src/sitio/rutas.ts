@@ -7,13 +7,13 @@ export const NAV_PRINCIPAL = [
   { href: "/instalar", label: "Instalar" },
 ] as const;
 
-export const FUNCIONES: { href: string; label: string; personaje: AsistenteId }[] = [
-  { href: "/funciones/finanzas", label: "Finanzas", personaje: "centavo" },
-  { href: "/funciones/habitos", label: "Hábitos", personaje: "brote" },
-  { href: "/funciones/proyectos", label: "Proyectos", personaje: "tuerca" },
-  { href: "/funciones/calendario", label: "Calendario", personaje: "tic" },
-  { href: "/funciones/objetivos", label: "Objetivos", personaje: "cima" },
-  { href: "/funciones/wishlist", label: "Wishlist", personaje: "antojo" },
+export const FUNCIONES: { href: string; label: string; personaje: AsistenteId; pista: string }[] = [
+  { href: "/funciones/finanzas", label: "Finanzas", personaje: "centavo", pista: "Gastos, cuentas y ahorro" },
+  { href: "/funciones/habitos", label: "Hábitos", personaje: "brote", pista: "Rachas, entreno y comida" },
+  { href: "/funciones/proyectos", label: "Proyectos", personaje: "tuerca", pista: "Tareas, notas y dinero" },
+  { href: "/funciones/calendario", label: "Calendario", personaje: "tic", pista: "Mes, semana y día" },
+  { href: "/funciones/objetivos", label: "Objetivos", personaje: "cima", pista: "Tus metas del año" },
+  { href: "/funciones/wishlist", label: "Wishlist", personaje: "antojo", pista: "Deseos con meta de ahorro" },
 ];
 
 export const AYUDA = [

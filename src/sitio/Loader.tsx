@@ -4,7 +4,9 @@
  * Loader de la primera visita de la sesión (máx. 2,5 s).
  * 1. Los seis personajes aparecen uno por uno (pop-in 0.6 → 1.08 → 1) formando una fila.
  * 2. Un contador sube de 0 a 100 mientras rotan frases en la voz de cada uno.
- * 3. En 100 se agachan y saltan a la vez; la cortina se abre (solo transform) y el sitio entra.
+ * 3. En 100 se agachan y saltan; si su puesto en el hero está a la vista (data-hero-pj), vuelan hasta él
+ *    (FLIP: se mide el destino antes de animar) y el hero los recibe sin otra entrada. Los demás caen.
+ *    La cortina se abre (solo transform) y el sitio entra.
  * Se salta con clic, Enter o Escape. Con movimiento reducido: un fundido de 300 ms.
  * El hero ya está en el HTML debajo: el loader nunca bloquea el contenido.
  */
@@ -69,11 +71,25 @@ export function Loader() {
 
     import("~/motion/gsap").then(({ gsap }) => {
       if (terminado) return;
-      const personajes = el.querySelectorAll("[data-personaje]");
+      const personajes = el.querySelectorAll<HTMLElement>("[data-personaje]");
       const estado = { n: 0 };
+      // FLIP: destino de cada uno en el hero (el hero ya está pintado debajo, sin animar, con el scroll arriba)
+      const alto = window.innerHeight;
+      const vuelos = [...personajes].map((p) => {
+        const destino = document.querySelector<HTMLElement>(`[data-hero-pj="${p.dataset.personaje}"]`);
+        const d = destino?.getBoundingClientRect();
+        if (!d || !d.width || d.top > alto || d.top + d.width < 0) return null;
+        const o = p.getBoundingClientRect();
+        // Origen abajo al centro: se alinea el pie del personaje con el pie del destino (cuadrado: alto = ancho)
+        return { x: d.left + d.width / 2 - (o.left + o.width / 2), y: d.top + d.width - o.bottom, s: d.width / o.width };
+      });
+      const vuelan = [...personajes].filter((_, i) => vuelos[i]);
+      const caen = [...personajes].filter((_, i) => !vuelos[i]);
+      window.__pokuVuelo = vuelan.map((p) => p.dataset.personaje!);
       rotar = setInterval(() => setFrase((f) => (f + 1) % FRASES.length), 300);
-      tl = gsap.timeline({ onComplete: fin });
-      tl.set(personajes, { transformOrigin: "50% 100%" })
+      const linea = gsap.timeline({ onComplete: fin });
+      tl = linea;
+      linea.set(personajes, { transformOrigin: "50% 100%" })
         .fromTo(
           personajes,
           { scale: 0.6, opacity: 0 },
@@ -100,16 +116,29 @@ export function Loader() {
         )
         // En 100: anticipación y salto de todos a la vez
         .to(personajes, { ...SQUASH.agachado, duration: DURACION.micro, ease: "power2.out" }, 1.68)
-        .to(personajes, { ...SQUASH.estirado, y: -70, duration: DURACION.corto, ease: "power2.out" }, ">")
-        .to(personajes, { y: "60vh", opacity: 0, ...SQUASH.normal, duration: 0.4, ease: CURVA.salida }, ">")
+        .addLabel("salto", ">");
+      if (caen.length)
+        linea.to(caen, { ...SQUASH.estirado, y: -70, duration: DURACION.corto, ease: "power2.out" }, "salto").to(
+          caen,
+          { y: "60vh", opacity: 0, ...SQUASH.normal, duration: 0.4, ease: CURVA.salida },
+          ">",
+        );
+      vuelan.forEach((p) => {
+        const v = vuelos[[...personajes].indexOf(p)]!;
+        linea.to(p, { x: v.x, duration: 0.62, ease: "power2.inOut" }, "salto")
+          .to(p, { scaleX: v.s, scaleY: v.s, duration: 0.62, ease: "power2.inOut" }, "salto")
+          // Arco: sube y luego baja a su puesto
+          .to(p, { y: Math.min(-60, v.y - 60), duration: 0.24, ease: "power2.out" }, "salto")
+          .to(p, { y: v.y, duration: 0.38, ease: "power2.in" }, "salto+=0.24")
+          .to(p, { opacity: 0, duration: 0.12 }, "salto+=0.6");
+      });
+      linea
         // Cortina: se abre hacia arriba y hacia abajo
         .to(el.querySelector("[data-cortina=arriba]"), { yPercent: -100, duration: 0.5, ease: "power3.inOut" }, 1.95)
         .to(el.querySelector("[data-cortina=abajo]"), { yPercent: 100, duration: 0.5, ease: "power3.inOut" }, 1.95)
-        .to(el.querySelector("[data-contenido]"), { opacity: 0, duration: DURACION.micro }, 1.95)
-        .call(() => {
-          // El hero empieza a entrar mientras la cortina se abre
-          marcarEntrada();
-        }, [], 2.0);
+        .to(el.querySelectorAll("[data-texto]"), { opacity: 0, duration: DURACION.micro }, 1.95)
+        // El hero entra mientras la cortina se abre; si hay vuelos, justo cuando aterrizan
+        .call(() => marcarEntrada(), [], vuelan.length ? "salto+=0.58" : 2.0);
     });
 
     // Saltar: clic, Enter o Escape
@@ -140,18 +169,18 @@ export function Loader() {
       <div data-contenido className="relative flex h-full flex-col items-center justify-center gap-6 px-4">
         <div className="flex items-end justify-center gap-[2vw]">
           {ORDEN_PERSONAJES.map((id) => (
-            <div key={id} data-personaje className="w-[13vw] max-w-[104px] opacity-0">
+            <div key={id} data-personaje={id} className="relative z-10 w-[13vw] max-w-[104px] opacity-0">
               <Personaje id={id} momento="feliz" fluido interactivo={false} />
             </div>
           ))}
         </div>
-        <p className="titular num text-[clamp(72px,18vw,180px)] tabular-nums">
+        <p data-texto className="titular num text-[clamp(72px,18vw,180px)] tabular-nums">
           <span ref={contador}>0</span>
         </p>
-        <p className="h-6 text-[15px] text-muted">
+        <p data-texto className="h-6 text-[15px] text-muted">
           <span className="font-medium text-fg">{FRASES[frase].quien}:</span> {FRASES[frase].texto}
         </p>
-        <p className="absolute bottom-6 text-[12.5px] text-dim">Toca o presiona Enter para saltar</p>
+        <p data-texto className="absolute bottom-6 text-[12.5px] text-dim">Toca o presiona Enter para saltar</p>
       </div>
     </div>
   );

@@ -9,27 +9,22 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Lock } from "lucide-react";
 import { MOMENTO_LABEL, type AsistenteId, type Momento } from "@/lib/asistentes/tipos";
 import { CRECIMIENTO_LABEL, ETAPAS_CRECIMIENTO, crecimientoDeVinculo } from "@/lib/asistentes/crecimiento";
 import { Segmented } from "@/components/ui/misc";
+import { Dispositivo } from "~/pantallas/formato";
+import { PantallaDe } from "./Poderes";
 import { cn } from "@/utils/cn";
-import { Iphone } from "~/dispositivos/Iphone";
-import { Macbook } from "~/dispositivos/Macbook";
-import { useEnPantalla } from "~/motion/hooks";
+
 import { useMotion } from "~/motion/MotionProvider";
 import { Personaje, type PersonajeHandle } from "~/personajes/Personaje";
 import { FICHAS, type Ficha } from "~/personajes/fichas";
 import { EnlacePersonaje } from "~/personajes/Transicion";
-import { useCaptura } from "~/pantallas/captura";
-import { FinanzasCelular, FinanzasEscritorio } from "~/pantallas/Finanzas";
-import { etiquetaCaptura } from "~/pantallas/DemoCaptura";
 import { BotonEnlace, urlApp } from "~/ui";
 
 /* ═════════ Así se ve en tu celular y en tu computador ═════════ */
 
 export function EnTusDispositivos({ ficha }: { ficha: Ficha }) {
   const [disp, setDisp] = useState<"celular" | "escritorio">("celular");
-  const caja = useRef<HTMLDivElement>(null);
-  const visible = useEnPantalla(caja, "0px");
-  const { reducido } = useMotion();
-  const c = useCaptura({ frases: ["Almuerzo 25 mil nequi", "Me pagaron 3,2 millones"], activo: visible, reducido, libreAlFinal: true });
+  // La pantalla del módulo de este personaje (su primer poder), en celular o en computador
+  const principal = ficha.poderes?.[0];
 
   return (
     <section aria-labelledby="dispositivos-titulo" className="seccion-verde overflow-hidden py-20 md:py-28">
@@ -49,32 +44,12 @@ export function EnTusDispositivos({ ficha }: { ficha: Ficha }) {
             ]}
           />
         </div>
-        <div ref={caja} className="relative mt-12 grid place-items-center">
-          {/* Los dos están montados (mismo estado): cambia cuál se ve, con giro y escala */}
-          <div
-            aria-hidden={disp !== "celular"}
-            inert={disp !== "celular"}
-            className={cn(
-              "col-start-1 row-start-1 w-full max-w-[340px] transition-[opacity,transform] duration-700 ease-(--ease-os)",
-              disp === "celular" ? "scale-100 opacity-100" : "pointer-events-none scale-75 rotate-[-8deg] opacity-0",
-            )}
-          >
-            <Iphone etiqueta={etiquetaCaptura("celular", c)} interactivo={disp === "celular"}>
-              <FinanzasCelular c={c} />
-            </Iphone>
-          </div>
-          <div
-            aria-hidden={disp !== "escritorio"}
-            inert={disp !== "escritorio"}
-            className={cn(
-              "col-start-1 row-start-1 w-full max-w-[1000px] transition-[opacity,transform] duration-700 ease-(--ease-os)",
-              disp === "escritorio" ? "scale-100 opacity-100" : "pointer-events-none scale-50 opacity-0",
-            )}
-          >
-            <Macbook etiqueta={etiquetaCaptura("escritorio", c)} interactivo={disp === "escritorio"}>
-              <FinanzasEscritorio c={c} />
-            </Macbook>
-          </div>
+        <div className="mx-auto mt-12 w-full max-w-[1000px]">
+          {principal ? (
+            <Dispositivo forzar={disp} interactivo etiqueta={`${disp === "celular" ? "En el celular" : "En el computador"}: ${ficha.area}, ${principal.titulo.toLowerCase()}`}>
+              <PantallaDe poder={principal} activa />
+            </Dispositivo>
+          ) : null}
         </div>
         <p className="mt-8 text-center text-[15px] text-muted">
           Es la misma App de {ficha.area.toLowerCase()}: lo que anotas en uno aparece en el otro.
