@@ -62,7 +62,7 @@ export function Crecen() {
         <h2 id="crecen-titulo" className="sr-only">
           Cada cosa que anotas suma. Y ellos lo notan.
         </h2>
-        <TextoRevelado como="p" lineas={["Cada cosa que anotas suma.", "Y ellos lo notan."]} className="titular mt-4 text-[clamp(38px,6vw,96px)]" />
+        <TextoRevelado como="p" lineas={["Cada cosa que anotas suma.", "Y ellos lo notan."]} className="titular mt-4 text-[clamp(30px,8.8vw,96px)] md:text-[clamp(38px,6vw,96px)]" />
 
         <div className="mt-14 grid gap-4 lg:grid-cols-[1fr_1.25fr]">
           <div className="grid gap-4 sm:grid-cols-2">
