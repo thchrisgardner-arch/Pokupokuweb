@@ -2,8 +2,8 @@
 
 /**
  * Botón flotante para escribir por WhatsApp. El número sale de NEXT_PUBLIC_WHATSAPP (solo dígitos, con
- * indicativo: 57…), nunca fijo en el código. Sin la variable: en producción no se muestra; en desarrollo se
- * ve para revisar el diseño, con un enlace de aviso.
+ * indicativo: 57…), nunca fijo en el código. Sin la variable el botón se ve igual, con un enlace de aviso,
+ * mientras se define el número (como «Abrir Poku Poku» sin NEXT_PUBLIC_APP_URL).
  * Ícono genérico de chat (no el logo de WhatsApp: el sitio no usa logos de terceros).
  */
 import { MessageCircle } from "lucide-react";
@@ -15,7 +15,6 @@ const MENSAJE = "Hola, quiero saber más de Poku Poku.";
 export function WhatsApp() {
   const lista = useEntrada();
   const numero = (process.env.NEXT_PUBLIC_WHATSAPP ?? "").replace(/\D/g, "");
-  if (!numero && process.env.NODE_ENV === "production") return null;
   const href = numero ? `https://wa.me/${numero}?text=${encodeURIComponent(MENSAJE)}` : "#configura-NEXT_PUBLIC_WHATSAPP";
 
   return (
