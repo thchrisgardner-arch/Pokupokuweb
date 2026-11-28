@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import { AccesosDirectos, GuiaInstalar } from "~/instalar/GuiaInstalar";
+import { BannerTiendas } from "~/instalar/BannerTiendas";
 import { Preguntas } from "~/inicio/Preguntas";
-import { Confirmar } from "~/sitio/Confirmar";
 import { PersonajeCliente } from "~/sitio/PersonajeCliente";
 import { BotonEnlace, urlApp } from "~/ui";
 
@@ -49,12 +49,7 @@ export default function Instalar() {
       </section>
       <GuiaInstalar />
       <AccesosDirectos />
-      <Confirmar nota="¿Se publican los instaladores nativos (Windows .exe y APK de Android)? Hoy llevan el nombre «LIFE for LIFE»." bloque>
-        <section className="contenedor py-16">
-          <p className="text-[20px] font-bold">También hay App para Windows y para Android (APK)</p>
-          <p className="mt-2 text-[15px] text-muted">Enlaces de descarga pendientes.</p>
-        </section>
-      </Confirmar>
+      <BannerTiendas />
       <Preguntas preguntas={PREGUNTAS} titulo="Antes de instalar" personaje="tic" nombre="Tic" frase="Un minuto. Lo cronometré." abiertaInicial={0} />
     </main>
   );
