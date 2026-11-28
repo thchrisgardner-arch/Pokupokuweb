@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function Personajes() {
   return (
     <main>
-      <section aria-labelledby="personajes-titulo" className="pb-6 pt-[120px] md:pt-[150px]">
+      <section aria-labelledby="personajes-titulo" className="seccion-verde pb-6 pt-[120px] md:pt-[150px]">
         <div className="contenedor">
           <h1 id="personajes-titulo" className="titular text-[clamp(56px,12vw,190px)]">
             Elige a tu
