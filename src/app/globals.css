@@ -225,3 +225,28 @@ html.cargando {
     opacity: 1;
   }
 }
+
+/* ── Celular: títulos centrados en todo el sitio (los textos legales y los mockups no cambian) ── */
+@media (max-width: 767px) {
+  main h1,
+  main h2,
+  main .titular {
+    text-align: center;
+    margin-inline: auto;
+  }
+  main .uppercase {
+    text-align: center;
+  }
+  /* El texto pegado al título (antes o después) también va al centro */
+  main :is(h1, h2, .titular) + p {
+    text-align: center;
+    margin-inline: auto;
+  }
+  main p:has(+ :is(h1, h2, .titular)) {
+    text-align: center;
+  }
+  main article h2 {
+    text-align: start;
+    margin-inline: 0;
+  }
+}
