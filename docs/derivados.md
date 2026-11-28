@@ -12,3 +12,4 @@ token con opacidad o mezcla. Esta es la lista completa; nada fuera de ella.
 | `--reflejo` | `--color-bg` al 14 % | Reflejo del vidrio en las pantallas |
 | `bg-fg/35`, `bg-fg/30` | `--color-fg` con opacidad | Fondo oscurecido detrás de la captura rápida (igual que el modal de la app) |
 | Base del MacBook | degradado entre `--color-elev` y `--color-line-strong` | Aluminio |
+| Texto secundario en secciones verdes | `--color-fg` al 78 % | `--color-muted` sobre `--color-brand` no llega a contraste AA |

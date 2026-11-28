@@ -63,7 +63,7 @@ export const Macbook = forwardRef<HTMLElement, MacbookProps>(function Macbook(
             background: fondo ?? "var(--color-canvas)",
           }}
         >
-          <Pantalla ancho={MACBOOK.ancho} alto={MACBOOK.alto} fondo={fondo}>
+          <Pantalla ancho={MACBOOK.ancho} alto={MACBOOK.alto} fondo={fondo} interactiva={interactivo}>
             {children}
           </Pantalla>
           <span

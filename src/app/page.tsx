@@ -1,20 +1,62 @@
-import Link from "next/link";
+import { Suspense } from "react";
+import type { Metadata } from "next";
+import { Hero } from "~/inicio/Hero";
+import { Ticker } from "~/inicio/Ticker";
+import { Intro } from "~/inicio/Intro";
+import { EscribeComoHablas } from "~/inicio/EscribeComoHablas";
+import { Conexiones } from "~/inicio/Conexiones";
+import { Selector } from "~/inicio/Selector";
+import { CelularEscritorio } from "~/inicio/CelularEscritorio";
+import { Crecen } from "~/inicio/Crecen";
+import { Privacidad } from "~/inicio/Privacidad";
+import { Preguntas } from "~/inicio/Preguntas";
+import { Cierre } from "~/inicio/Cierre";
+import { JsonLd, faqPage, softwareApplication } from "~/sitio/seo";
+import { PREGUNTAS_INICIO } from "~/inicio/preguntas-datos";
 
-// Inicio provisional (Fase 1). El Inicio real llega en la Fase 2.
+export const metadata: Metadata = {
+  title: { absolute: "Poku Poku · Tu vida en orden, poco a poco" },
+  description:
+    "Tu plata, tus hábitos, tus proyectos y tus metas en una sola App. Escribe como hablas y seis personajes se encargan del resto. Hecha para Colombia.",
+};
+
 export default function Inicio() {
   return (
-    <main className="contenedor flex min-h-dvh flex-col justify-center gap-6 py-16">
-      <h1 className="titular text-[clamp(48px,11vw,160px)]">
-        Tu vida en orden.
-        <br />
-        Poku a poku.
-      </h1>
-      <p className="max-w-[52ch] text-[17px] text-muted">Sitio en construcción. Las fundaciones (tokens, componentes, motion y mockups) están en el kit.</p>
-      {process.env.NODE_ENV !== "production" ? (
-        <Link href="/dev/kit" className="focus-ring inline-flex h-11 w-fit items-center rounded-full bg-fg px-5 text-[14px] font-medium text-on-fg">
-          Ver el kit
-        </Link>
-      ) : null}
+    <main>
+      <JsonLd datos={softwareApplication} />
+      <JsonLd datos={faqPage(PREGUNTAS_INICIO)} />
+      <Hero />
+      {/* Cada sección en su propio límite de Suspense: React las hidrata por partes y no en una sola tarea larga */}
+      <Suspense>
+        <Ticker />
+      </Suspense>
+      <Suspense>
+        <Intro />
+      </Suspense>
+      <Suspense>
+        <EscribeComoHablas />
+      </Suspense>
+      <Suspense>
+        <Conexiones />
+      </Suspense>
+      <Suspense>
+        <Selector />
+      </Suspense>
+      <Suspense>
+        <CelularEscritorio />
+      </Suspense>
+      <Suspense>
+        <Crecen />
+      </Suspense>
+      <Suspense>
+        <Privacidad />
+      </Suspense>
+      <Suspense>
+        <Preguntas />
+      </Suspense>
+      <Suspense>
+        <Cierre />
+      </Suspense>
     </main>
   );
 }

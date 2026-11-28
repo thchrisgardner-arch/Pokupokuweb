@@ -30,12 +30,13 @@ export function DispositivoDoble({
   className?: string;
 }) {
   return (
+    // Los dos aparatos completos en cualquier tamaño: el MacBook atrás y el iPhone adelante, a la derecha
     <div className={cn("relative mx-auto w-full max-w-[1200px] pb-[4%]", className)}>
       <Macbook
         etiqueta={etiquetaEscritorio}
         interactivo={interactivo}
         adornos={adornosEscritorio}
-        className="w-[82%] md:w-[88%]"
+        className="w-[80%] md:w-[88%]"
       >
         {escritorio}
       </Macbook>
@@ -43,7 +44,7 @@ export function DispositivoDoble({
         etiqueta={etiquetaCelular}
         interactivo={interactivo}
         adornos={adornosCelular}
-        className="!absolute bottom-0 right-0 w-[25%] md:w-[21%]"
+        className="!absolute bottom-0 right-0 w-[31%] md:w-[21%]"
       >
         {celular}
       </Iphone>

@@ -27,10 +27,12 @@ export interface IphoneProps {
   /** Barra de estado del sistema arriba de la pantalla */
   barraEstado?: boolean;
   fondo?: string;
+  /** Celular Android genérico: cámara perforada en vez de isla dinámica, sin botón de acción */
+  android?: boolean;
 }
 
 export const Iphone = forwardRef<HTMLElement, IphoneProps>(function Iphone(
-  { children, adornos, etiqueta, interactivo, className, style, barraEstado = true, fondo },
+  { children, adornos, etiqueta, interactivo, className, style, barraEstado = true, fondo, android },
   ref,
 ) {
   return (
@@ -51,12 +53,18 @@ export const Iphone = forwardRef<HTMLElement, IphoneProps>(function Iphone(
         }}
       >
         {/* Botones laterales: acción y volumen a la izquierda, encendido a la derecha */}
-        {[
-          { lado: "left", top: 164, alto: 34 },
-          { lado: "left", top: 224, alto: 62 },
-          { lado: "left", top: 300, alto: 62 },
-          { lado: "right", top: 252, alto: 100 },
-        ].map((b, i) => (
+        {(android
+          ? [
+              { lado: "right", top: 200, alto: 110 },
+              { lado: "right", top: 340, alto: 60 },
+            ]
+          : [
+              { lado: "left", top: 164, alto: 34 },
+              { lado: "left", top: 224, alto: 62 },
+              { lado: "left", top: 300, alto: 62 },
+              { lado: "right", top: 252, alto: 100 },
+            ]
+        ).map((b, i) => (
           <span
             key={i}
             aria-hidden
@@ -77,7 +85,7 @@ export const Iphone = forwardRef<HTMLElement, IphoneProps>(function Iphone(
           className="absolute overflow-hidden"
           style={{ inset: u(IPHONE.bisel), borderRadius: u(55), background: fondo ?? "var(--color-canvas)" }}
         >
-          <Pantalla ancho={IPHONE.ancho} alto={IPHONE.alto} fondo={fondo}>
+          <Pantalla ancho={IPHONE.ancho} alto={IPHONE.alto} fondo={fondo} interactiva={interactivo}>
             {barraEstado ? <BarraEstado /> : null}
             {children}
           </Pantalla>
@@ -89,11 +97,15 @@ export const Iphone = forwardRef<HTMLElement, IphoneProps>(function Iphone(
           />
         </div>
 
-        {/* Isla dinámica */}
+        {/* Isla dinámica (iPhone) o cámara perforada (Android) */}
         <span
           aria-hidden
           className="absolute left-1/2 -translate-x-1/2 rounded-full"
-          style={{ top: u(IPHONE.bisel + 11), width: u(126), height: u(37), background: "var(--color-fg)" }}
+          style={
+            android
+              ? { top: u(IPHONE.bisel + 16), width: u(26), height: u(26), background: "var(--color-fg)" }
+              : { top: u(IPHONE.bisel + 11), width: u(126), height: u(37), background: "var(--color-fg)" }
+          }
         />
       </div>
       {adornos}

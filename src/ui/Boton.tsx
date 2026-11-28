@@ -1,8 +1,8 @@
 /**
- * Botones píldora del sitio, idénticos a los de la app.
- * - <Button> (acciones): es el componente de la app tal cual.
- * - <BotonEnlace> (navegación): mismas clases que el Button de la app (src/components/ui/Button.tsx),
- *   pero como enlace, porque los CTA del sitio llevan a otra página o a la app.
+ * Botones píldora del sitio, idénticos a los de la App.
+ * - <Button> (acciones): es el componente de la App tal cual.
+ * - <BotonEnlace> (navegación): mismas clases que el Button de la App (src/components/ui/Button.tsx),
+ *   pero como enlace, porque los CTA del sitio llevan a otra página o a la App.
  */
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
@@ -14,7 +14,7 @@ export { Button } from "@/components/ui/Button";
 type Variante = "primary" | "secondary" | "ghost";
 type Tamano = "sm" | "md" | "lg";
 
-// Copiado de las clases del Button de la app; "lg" es propio del sitio (CTA grandes del hero)
+// Copiado de las clases del Button de la App; "lg" es propio del sitio (CTA grandes del hero)
 const VARIANTES: Record<Variante, string> = {
   primary: "bg-fg text-on-fg hover:bg-fg/85 font-medium",
   secondary: "bg-card text-fg hover:bg-elev",

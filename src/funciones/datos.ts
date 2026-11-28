@@ -1,0 +1,114 @@
+/**
+ * Páginas de funciones: una por módulo de la App. Los pasos son los poderes de su personaje
+ * (src/personajes/fichas.ts); las conexiones son las reglas reales de la app
+ * (src/lib/asistentes/conexiones.ts, textos del modo demo) y las preguntas solo dicen lo que la App hace hoy.
+ */
+import type { AsistenteId } from "@/lib/asistentes/tipos";
+import { soloPublicadas } from "~/inicio/preguntas-datos";
+
+export interface Funcion {
+  slug: string;
+  personaje: AsistenteId;
+  modulo: string;
+  titulo: string;
+  subtitulo: string;
+  conexiones: { par: [AsistenteId, AsistenteId]; texto: string }[];
+  preguntas: { p: string; r: string; confirmar?: string }[];
+}
+
+const TODAS: Funcion[] = [
+  {
+    slug: "finanzas",
+    personaje: "centavo",
+    modulo: "Finanzas",
+    titulo: "Sabe en qué se va tu plata sin hacer cuentas.",
+    subtitulo: "Gastos, ingresos, cuentas, ahorros y deudas. Anotas en una frase y Centavo hace el resto.",
+    conexiones: [
+      { par: ["antojo", "centavo"], texto: "Si esperas al 15, compras los audífonos sin tocar el ahorro." },
+      { par: ["centavo", "tuerca"], texto: "Monni lleva 60 % del presupuesto y 30 % de las tareas. Vale la pena revisar." },
+    ],
+    preguntas: [
+      { p: "¿Se conecta a mi banco?", r: "No. Anotas con una frase o importas el extracto de tu banco en CSV o Excel. El archivo se lee en tu navegador: no se sube a ningún lado." },
+      { p: "¿Puedo manejar varias cuentas?", r: "Sí: Nequi, cuentas de banco, efectivo y tarjetas de crédito, cada una con su saldo." },
+      { p: "¿Sirve para los gastos fijos?", r: "Sí. «Arriendo 1.200.000 el 5 de cada mes» queda como gasto fijo y cada mes te lo deja pendiente para confirmar." },
+    ],
+  },
+  {
+    slug: "habitos",
+    personaje: "brote",
+    modulo: "Salud y hábitos",
+    titulo: "Hábitos que se quedan, sin presión.",
+    subtitulo: "Hábitos por días, rachas, entrenamiento y alimentación. Brote no te apura: te espera mañana.",
+    conexiones: [
+      { par: ["brote", "tuerca"], texto: "Las semanas que cumples el gym terminas un 30 % más de tareas." },
+      { par: ["brote", "centavo"], texto: "Este mes gastaste 40 % menos en domicilios desde que cocinas 3 veces por semana." },
+    ],
+    preguntas: [
+      { p: "¿Qué pasa si fallo un día?", r: "Nada grave. La racha se puede reparar con XP, y Brote te avisa cuando una está por romperse." },
+      { p: "¿Puedo elegir qué días hacer cada hábito?", r: "Sí. Cada hábito tiene sus días, y lo marcas desde Salud y hábitos o desde el inicio." },
+      { p: "¿Cómo calcula la alimentación?", r: "Con tu perfil físico: calorías, proteína, carbohidratos, grasas y agua para tu día." },
+    ],
+  },
+  {
+    slug: "proyectos",
+    personaje: "tuerca",
+    modulo: "Proyectos",
+    titulo: "Tus proyectos, con la siguiente tarea siempre a la vista.",
+    subtitulo: "Tareas, notas, reuniones, imágenes y dinero de cada proyecto en un solo lugar.",
+    conexiones: [
+      { par: ["centavo", "tuerca"], texto: "Monni lleva 60 % del presupuesto y 30 % de las tareas. Vale la pena revisar." },
+      { par: ["tuerca", "tic"], texto: "Tienes 3 tareas para el viernes y el viernes ya está lleno de eventos." },
+    ],
+    preguntas: [
+      { p: "¿Puedo ver cuánto me cuesta un proyecto?", r: "Sí. El panel de dinero usa los mismos movimientos de Finanzas que asignas al proyecto: cuánto cuesta, cuánto deja y si va dentro del presupuesto." },
+      { p: "¿El presupuesto bloquea plata de mis cuentas?", r: "No. Es informativo: no separa ni bloquea dinero de ninguna cuenta." },
+      { p: "¿Qué es el modo enfoque?", r: "Bloques de trabajo y descanso (25 y 5 minutos) unidos a una tarea. Cada bloque completo suma XP y horas al proyecto." },
+    ],
+  },
+  {
+    slug: "calendario",
+    personaje: "tic",
+    modulo: "Calendario",
+    titulo: "Todo lo que tiene hora, en un solo lugar.",
+    subtitulo: "Eventos, entrenamientos, pagos, vencimientos, tareas y metas, en vista de mes, semana o día.",
+    conexiones: [
+      { par: ["tic", "centavo"], texto: "Mañana sale el arriendo y la cuenta tiene $80.000 menos de lo necesario." },
+      { par: ["tuerca", "tic"], texto: "Tienes 3 tareas para el viernes y el viernes ya está lleno de eventos." },
+    ],
+    preguntas: [
+      { p: "¿Las reuniones de mis proyectos salen en el calendario?", r: "Sí. Cada reunión es un evento del calendario: lo que cambies en uno se ve en el otro." },
+      { p: "¿Aparecen los pagos?", r: "Sí: pagos, vencimientos, entrenamientos y metas, junto con tus eventos y tareas." },
+      { p: "¿Me avisa antes de un evento?", r: "Sí, Tic te avisa antes de cada evento.", confirmar: "Avisos push activos en producción" },
+    ],
+  },
+  {
+    slug: "objetivos",
+    personaje: "cima",
+    modulo: "Objetivos",
+    titulo: "Tus metas del año, paso a paso hacia arriba.",
+    subtitulo: "Tu planificación anual por áreas de vida: finanzas, profesional, salud, personal, aprendizaje y experiencias.",
+    conexiones: [{ par: ["cima", "centavo"], texto: "Al ritmo actual, tu meta de viaje llega en marzo. Con $50.000 más al mes, en enero." }],
+    preguntas: [
+      { p: "¿Qué áreas de vida hay?", r: "Seis: finanzas, profesional, salud, personal, aprendizaje y experiencias." },
+      { p: "¿Los objetivos se actualizan solos?", r: "Los que son una compra sí: se unen a su meta de ahorro y avanzan cada vez que abonas en Finanzas." },
+      { p: "¿Cumplir objetivos da algo?", r: "XP para ti y para Cima, y logros como «Primera cumbre»." },
+    ],
+  },
+  {
+    slug: "wishlist",
+    personaje: "antojo",
+    modulo: "Wishlist",
+    titulo: "Compra lo que quieres sin tocar el ahorro.",
+    subtitulo: "Tu biblioteca de compras y deseos: productos, viajes o experiencias, cada uno con su precio y su meta.",
+    conexiones: [{ par: ["antojo", "centavo"], texto: "Si esperas al 15, compras los audífonos sin tocar el ahorro." }],
+    preguntas: [
+      { p: "¿La App compra por mí?", r: "No. La App no compra ni mueve dinero: te ayuda a saber cuándo puedes comprar sin tocar el ahorro." },
+      { p: "¿Cómo lee el enlace de un producto?", r: "Al pegar el enlace, la App consulta esa página para traer el nombre, el precio y la imagen." },
+      { p: "¿Puedo guardar viajes o experiencias?", r: "Sí: productos, viajes o experiencias, con su precio y su meta de ahorro." },
+    ],
+  },
+];
+
+export const FUNCIONES_PAGINAS: Funcion[] = TODAS.map((f) => ({ ...f, preguntas: soloPublicadas(f.preguntas) }));
+
+export const FUNCION_POR_SLUG = Object.fromEntries(FUNCIONES_PAGINAS.map((f) => [f.slug, f])) as Record<string, Funcion>;

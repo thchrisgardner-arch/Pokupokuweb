@@ -1,8 +1,8 @@
 "use client";
 
 /**
- * Piezas de la interfaz de la app, en versión ligera para los mockups: mismas clases, tokens y
- * medidas que la app (a tamaño de diseño), sin el store ni los formularios reales.
+ * Piezas de la interfaz de la App, en versión ligera para los mockups: mismas clases, tokens y
+ * medidas que la App (a tamaño de diseño), sin el store ni los formularios reales.
  */
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import {
@@ -28,10 +28,9 @@ import {
 import { cn } from "@/utils/cn";
 import { formatCOP, formatKpiCOP } from "@/utils/money";
 import { Isotipo } from "@/components/layout/Isotipo";
-import { TIPO_CAPTURA_LABEL } from "@/lib/captura/interpretar";
 import { Personaje, type PersonajeHandle } from "~/personajes/Personaje";
 import { USUARIO, type MovimientoEjemplo } from "./datos";
-import { nombreAsistente, type EstadoCaptura } from "./captura";
+import { nombreAsistente, TIPO_LABEL, type EstadoCaptura } from "./captura";
 
 export const NAV = [
   { label: "Inicio", Icono: LayoutDashboard },
@@ -101,7 +100,7 @@ export function ListaMovimientos({ movimientos, compacta }: { movimientos: Movim
   );
 }
 
-/** Fila de Centavo bajo el título del módulo, como en la app */
+/** Fila de Centavo bajo el título del módulo, como en la App */
 export function FilaAsistente({ mensaje, salud }: { mensaje: string; salud: number }) {
   return (
     <div className="flex items-center gap-3">
@@ -150,12 +149,12 @@ function Campo({ etiqueta, valor, icono }: { etiqueta: string; valor: ReactNode;
 
 /**
  * Hoja de captura rápida (celular: hoja inferior; escritorio: ventana centrada).
- * En modo libre el campo es un input real: quien visita escribe y el parser de la app responde.
+ * En modo libre el campo es un input real: quien visita escribe y el parser de la App responde.
  */
 export function HojaCaptura({ c, variante }: { c: EstadoCaptura; variante: "hoja" | "ventana" }) {
   const personaje = useRef<PersonajeHandle>(null);
   const input = useRef<HTMLInputElement>(null);
-  const p = c.propuesta;
+  const p = c.modo === "guiado" && c.fase === "escribiendo" ? null : c.propuesta;
   const libre = c.modo === "libre";
   const id = useId();
 
@@ -167,7 +166,7 @@ export function HojaCaptura({ c, variante }: { c: EstadoCaptura; variante: "hoja
   const campos: { e: string; v: ReactNode; i?: ReactNode }[] = !p
     ? []
     : [
-        { e: "Tipo", v: TIPO_CAPTURA_LABEL[p.tipo], i: <ChevronDown size={16} aria-hidden /> },
+        { e: "Tipo", v: TIPO_LABEL[p.tipo], i: <ChevronDown size={16} aria-hidden /> },
         { e: p.tipo === "evento" ? "Título" : esMov ? "Descripción" : "Nombre", v: p.descripcion || "—" },
         ...(esMov
           ? [
@@ -209,14 +208,14 @@ export function HojaCaptura({ c, variante }: { c: EstadoCaptura; variante: "hoja
         <label htmlFor={id} className="mb-2 block text-[13px] text-muted">
           {libre ? "Ahora tú: ¿qué pasó?" : "¿Qué pasó?"}
         </label>
-        <div className={cn("flex h-12 items-center rounded-[16px] bg-elev px-4 ring-1", libre ? "ring-fg" : "ring-line-strong")}>
+        <div className={cn("flex h-12 items-center rounded-[16px] bg-elev px-4 ring-1 focus-within:ring-2 focus-within:ring-fg", libre ? "ring-fg" : "ring-line-strong")}>
           <input
             id={id}
             ref={input}
             value={c.texto}
             onChange={(e) => c.setTexto(e.target.value)}
             onFocus={() => c.modo === "guiado" && c.probarYo()}
-            placeholder={libre ? "Por ejemplo: taxi 18 mil" : ""}
+            placeholder={libre ? "Por ejemplo: Taxi 18 mil" : ""}
             autoComplete="off"
             className="h-full min-w-0 flex-1 bg-transparent text-[16px] outline-none placeholder:text-dim"
             aria-describedby={`${id}-r`}
@@ -282,7 +281,7 @@ export function AvisoGuardado({ c, className }: { c: EstadoCaptura; className?: 
   );
 }
 
-/* ═════════ Marcos de la app ═════════ */
+/* ═════════ Marcos de la App ═════════ */
 
 export function CabeceraCelular() {
   return (

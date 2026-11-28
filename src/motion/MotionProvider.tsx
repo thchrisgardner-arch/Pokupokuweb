@@ -10,6 +10,13 @@
  * Además monta Lenis (scroll suave) conectado a ScrollTrigger cuando corresponde.
  */
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
+
+declare global {
+  interface Window {
+    __lenis?: { scrollTo: (destino: number, opciones?: { immediate?: boolean }) => void };
+  }
+}
 
 export interface PreferenciasMotion {
   reducido: boolean;
@@ -61,6 +68,7 @@ export function MotionProvider({ children }: { children: ReactNode }) {
       const [{ default: Lenis }, { gsap, ScrollTrigger }] = await Promise.all([import("lenis"), import("./gsap")]);
       if (cancelado) return;
       const lenis = new Lenis({ lerp: 0.12, smoothWheel: true });
+      window.__lenis = lenis;
       lenis.on("scroll", ScrollTrigger.update);
       const tick = (t: number) => lenis.raf(t * 1000);
       gsap.ticker.add(tick);
@@ -68,6 +76,7 @@ export function MotionProvider({ children }: { children: ReactNode }) {
       limpiar = () => {
         gsap.ticker.remove(tick);
         lenis.destroy();
+        window.__lenis = undefined;
       };
     })();
     return () => {
@@ -75,6 +84,13 @@ export function MotionProvider({ children }: { children: ReactNode }) {
       limpiar();
     };
   }, [pref.completo]);
+
+  // Al cambiar de página: arriba de una vez (Lenis guarda su propia posición) y recalcular los ScrollTrigger
+  const ruta = usePathname();
+  useEffect(() => {
+    window.__lenis?.scrollTo(0, { immediate: true });
+    import("./gsap").then(({ ScrollTrigger }) => requestAnimationFrame(() => ScrollTrigger.refresh()));
+  }, [ruta]);
 
   return <Ctx.Provider value={pref}>{children}</Ctx.Provider>;
 }

@@ -53,9 +53,10 @@ export function TextoRevelado({
   }, [reducido, retraso, alEntrar]);
 
   return (
-    <Etiqueta ref={ref} className={className} aria-label={lineas.join(" ")}>
+    <Etiqueta ref={ref} className={className}>
+      <span className="sr-only">{lineas.join(" ")}</span>
       {lineas.map((l, i) => (
-        <span key={i} aria-hidden className="block overflow-hidden pb-[0.06em]">
+        <span key={i} aria-hidden className="-mt-[0.2em] block overflow-hidden pb-[0.06em] pt-[0.2em]">
           <span data-linea className={cn("block will-change-transform")}>
             {l}
           </span>

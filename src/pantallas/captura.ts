@@ -1,20 +1,20 @@
 "use client";
 
 /**
- * Lógica de la captura rápida en los mockups: usa el parser real de la app (interpretarLocal, que corre
- * en el navegador) y repite la frase con la que el asistente confirma en la app.
+ * Lógica de la captura rápida en los mockups: usa el parser real de la App (interpretarLocal, que corre
+ * en el navegador) y repite la frase con la que el asistente confirma en la App.
  *
  * Modo guiado: escribe solas las frases de ejemplo, muestra la vista previa, "guarda" y pasa a la siguiente.
  * Modo "pruébalo tú": quien visita escribe y ve el resultado en vivo; Enter guarda.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { interpretarLocal, type Propuesta, type TipoCaptura } from "@/lib/captura/interpretar";
+import type { ContextoCaptura, Propuesta, TipoCaptura } from "@/lib/captura/interpretar";
 import type { AsistenteId } from "@/lib/asistentes/tipos";
 import { formatCOP } from "@/utils/money";
 import { relativeDay, todayISO } from "@/utils/dates";
 import { contextoCaptura, MOVIMIENTOS, type MovimientoEjemplo } from "./datos";
 
-// Igual que en la app (src/modules/captura/PanelCaptura.tsx)
+// Igual que en la App (src/modules/captura/PanelCaptura.tsx)
 export const ASISTENTE_DE: Record<TipoCaptura, AsistenteId> = {
   gasto: "centavo",
   ingreso: "centavo",
@@ -32,7 +32,7 @@ function listaDias(dias: number[]) {
   return n.length > 1 ? `${n.slice(0, -1).join(", ")} y ${n[n.length - 1]}` : (n[0] ?? "Sin días");
 }
 
-/** La frase del asistente en la vista previa, copiada de la app para que diga exactamente lo mismo */
+/** La frase del asistente en la vista previa, copiada de la App para que diga exactamente lo mismo */
 export function fraseAsistente(p: Propuesta | null, hoy = todayISO()): string {
   if (!p) return "";
   const monto = p.monto ? formatCOP(p.monto) : "";
@@ -53,6 +53,36 @@ export function fraseAsistente(p: Propuesta | null, hoy = todayISO()): string {
     case "deseo":
       return monto ? `A la lista de deseos: ${monto}. Sin culpa.` : "A la lista de deseos. ¿Cuánto cuesta más o menos?";
   }
+}
+
+// Etiquetas de tipo, iguales a TIPO_CAPTURA_LABEL de la App (aquí para no cargar el parser en el JS inicial)
+export const TIPO_LABEL: Record<TipoCaptura, string> = {
+  gasto: "Gasto",
+  ingreso: "Ingreso",
+  "pago-fijo": "Gasto fijo",
+  habito: "Hábito",
+  evento: "Evento",
+  tarea: "Tarea",
+  deseo: "Deseo",
+};
+
+/** El parser de la App se carga aparte, apenas el navegador queda libre (no pesa en el JS inicial) */
+type Parser = (texto: string, ctx: ContextoCaptura) => Propuesta;
+let parserCargado: Parser | null = null;
+function useParser(): Parser | null {
+  const [parser, setParser] = useState<Parser | null>(() => parserCargado);
+  useEffect(() => {
+    if (parserCargado) return;
+    let activo = true;
+    import("@/lib/captura/interpretar").then((m) => {
+      parserCargado = m.interpretarLocal;
+      if (activo) setParser(() => m.interpretarLocal);
+    });
+    return () => {
+      activo = false;
+    };
+  }, []);
+  return parser;
 }
 
 export const nombreAsistente = (id: AsistenteId) => NOMBRE[id];
@@ -96,7 +126,8 @@ export function useCaptura({
   const paso = useRef({ frase: 0, letra: 0 });
   const ctx = useMemo(() => contextoCaptura(), []);
 
-  const propuesta = useMemo(() => (texto.trim().length >= 2 ? interpretarLocal(texto, ctx) : null), [texto, ctx]);
+  const interpretar = useParser();
+  const propuesta = useMemo(() => (interpretar && texto.trim().length >= 2 ? interpretar(texto, ctx) : null), [interpretar, texto, ctx]);
   const asistente = ASISTENTE_DE[propuesta?.tipo ?? "gasto"];
 
   const guardar = useCallback(() => {

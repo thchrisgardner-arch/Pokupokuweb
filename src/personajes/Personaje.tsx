@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Personaje del sitio: el <Asistente> de la app (mismo SVG por capas, momentos, ángulos y crecimiento)
+ * Personaje del sitio: el <Asistente> de la App (mismo SVG por capas, momentos, ángulos y crecimiento)
  * envuelto en una capa de motion del sistema. El arte no se toca: el squash & stretch y los saltos se
  * aplican al contenedor, con origen en los pies.
  *
@@ -10,7 +10,7 @@
  *   los hace el propio Asistente (`animado`, `interactivo`), que ya respeta prefers-reduced-motion.
  * - Fuera de pantalla se apaga el idle para no gastar.
  */
-import { forwardRef, useEffect, useImperativeHandle, useRef, type CSSProperties, type RefObject } from "react";
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { Asistente } from "@/components/asistentes/Asistente";
 import type { AsistenteId, Momento } from "@/lib/asistentes/tipos";
 import type { EtapaCrecimiento } from "@/lib/asistentes/crecimiento";
@@ -44,8 +44,12 @@ export interface PersonajeProps {
   crecimiento?: EtapaCrecimiento;
   /** Mira hacia este elemento (en celular reemplaza seguir el cursor) */
   mirarHacia?: RefObject<HTMLElement | null>;
+  /** Mira a `mirarHacia` también con cursor (p. ej. los demás miran al personaje elegido) */
+  forzarMirada?: boolean;
   /** Sigue el cursor con la mirada y reacciona al pasar el mouse */
   interactivo?: boolean;
+  /** Sin idle ni mirada (p. ej. la galería de momentos: se anima solo al pasar el cursor) */
+  quieto?: boolean;
   /** Ocupa el ancho de su contenedor (className define el ancho, p. ej. w-[40%]) en vez de `size` fijo */
   fluido?: boolean;
   className?: string;
@@ -53,11 +57,16 @@ export interface PersonajeProps {
 }
 
 export const Personaje = forwardRef<PersonajeHandle, PersonajeProps>(function Personaje(
-  { id, momento = "base", size = 120, etiqueta, entrada, crecimiento, mirarHacia, interactivo = true, fluido, className, style },
+  { id, momento = "base", size = 120, etiqueta, entrada, crecimiento, mirarHacia, forzarMirada, interactivo = true, fluido, quieto, className, style },
   ref,
 ) {
   const caja = useRef<HTMLDivElement>(null);
   const visible = useEnPantalla(caja);
+  // Se monta (y se hidrata) solo al acercarse a la pantalla, y ya no se desmonta: el arte es decorativo y así
+  // la carga inicial no paga los ~60 personajes de una página. Mientras tanto queda una caja del mismo tamaño.
+  const cerca = useEnPantalla(caja, "400px");
+  const [montado, setMontado] = useState(false);
+  if (cerca && !montado) setMontado(true);
   const { reducido, tactil, gamaBaja } = useMotion();
 
   useImperativeHandle(ref, () => ({
@@ -83,19 +92,29 @@ export const Personaje = forwardRef<PersonajeHandle, PersonajeProps>(function Pe
       className={cn(fluido ? "block" : "inline-block", "will-change-transform", className)}
       style={{ transformOrigin: "50% 100%", ...style }}
     >
+      {!montado ? (
+        <span
+          role={etiqueta ? "img" : undefined}
+          aria-label={etiqueta}
+          aria-hidden={etiqueta ? undefined : true}
+          className={cn("block", fluido && "aspect-square w-full")}
+          style={fluido ? undefined : { width: size, height: size }}
+        />
+      ) : (
       <Asistente
         id={id}
         size={size}
         momento={momento}
         entrada={reducido ? undefined : entrada}
         crecimiento={crecimiento}
-        mirarHacia={tactil ? mirarHacia : undefined}
-        animado={visible && !gamaBaja}
-        interactivo={interactivo && !tactil && visible}
+        mirarHacia={tactil || forzarMirada ? mirarHacia : undefined}
+        animado={visible && !gamaBaja && !quieto}
+        interactivo={interactivo && !tactil && visible && !quieto}
         nombre={etiqueta}
         decorativo={!etiqueta}
         className={fluido ? "!block !h-auto !w-full aspect-square [&>svg]:!h-full [&>svg]:!w-full" : undefined}
       />
+      )}
     </div>
   );
 });

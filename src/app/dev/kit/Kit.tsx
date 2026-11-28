@@ -17,7 +17,7 @@ import { DemoCaptura } from "~/pantallas/DemoCaptura";
 
 const COLORES_APP = [
   ["canvas", "Fondo exterior"],
-  ["bg", "Fondo de la app"],
+  ["bg", "Fondo de la App"],
   ["card", "Tarjeta"],
   ["elev", "Barras, inputs"],
   ["warm", "Tarjeta cálida"],
@@ -92,7 +92,7 @@ export function Kit() {
         </p>
       </header>
 
-      <Seccion titulo="Tipografía" nota="Inter, la de la app. Titulares en 900, mayúsculas, interlineado 0,88 y tracking −0,045 em, revelados por líneas con máscara.">
+      <Seccion titulo="Tipografía" nota="Inter, la de la App. Titulares en 900, mayúsculas, interlineado 0,88 y tracking −0,045 em, revelados por líneas con máscara.">
         <TextoRevelado
           como="p"
           alEntrar={false}
@@ -102,13 +102,13 @@ export function Kit() {
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           <p className="text-[clamp(28px,4vw,48px)] font-bold leading-[1.05] tracking-[-0.03em]">Título de sección, 700</p>
           <p className="text-[18px] leading-relaxed text-muted">
-            Subtítulo y texto corrido en 400, color muted. Tu plata, tus hábitos, tus proyectos y tus metas en una sola app.
+            Subtítulo y texto corrido en 400, color muted. Tu plata, tus hábitos, tus proyectos y tus metas en una sola App.
           </p>
           <p className="figure text-[64px]">$25.000</p>
         </div>
       </Seccion>
 
-      <Seccion titulo="Colores" nota="Exactamente los tokens de la app (src/app-poku/tokens.css, sincronizados). Abajo, los colores de los personajes (--char-*).">
+      <Seccion titulo="Colores" nota="Exactamente los tokens de la App (src/app-poku/tokens.css, sincronizados). Abajo, los colores de los personajes (--char-*).">
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6">
           {COLORES_APP.map(([t, n]) => (
             <div key={t} className="card overflow-hidden p-0">
@@ -130,7 +130,7 @@ export function Kit() {
         </div>
       </Seccion>
 
-      <Seccion titulo="Componentes base" nota="Botón píldora, chip y segmented control son los de la app tal cual; la tarjeta usa la misma clase .card.">
+      <Seccion titulo="Componentes base" nota="Botón píldora, chip y segmented control son los de la App tal cual; la tarjeta usa la misma clase .card.">
         <div className="flex flex-wrap items-center gap-3">
           <BotonEnlace href={urlApp()} variante="primary" tamano="lg">
             Abrir Poku Poku <ArrowUpRight size={18} aria-hidden />
@@ -138,8 +138,8 @@ export function Kit() {
           <BotonEnlace href="/como-funciona" tamano="lg">
             Ver cómo funciona
           </BotonEnlace>
-          <Button variant="primary">Primario (app)</Button>
-          <Button>Secundario (app)</Button>
+          <Button variant="primary">Primario (App)</Button>
+          <Button>Secundario (App)</Button>
           <Button variant="ghost">Fantasma</Button>
           <Chip>Chip</Chip>
           <Chip tone="brand" dot>
@@ -175,7 +175,7 @@ export function Kit() {
 
       <Seccion
         titulo="Sistema de motion"
-        nota="Duraciones y curvas únicas para todo el sitio. Los personajes saltan con anticipación, squash & stretch (0,92 / 1,06 / 1) y aterrizaje elástico; miran el cursor y respiran con el sistema de la app."
+        nota="Duraciones y curvas únicas para todo el sitio. Los personajes saltan con anticipación, squash & stretch (0,92 / 1,06 / 1) y aterrizaje elástico; miran el cursor y respiran con el sistema de la App."
       >
         <div className="mb-8 flex flex-wrap gap-2">
           {Object.entries(MS).map(([k, v]) => (
@@ -197,7 +197,7 @@ export function Kit() {
 
       <Seccion
         titulo="Mockups con pantalla viva"
-        nota="Marcos propios en CSS. Adentro, la pantalla de Finanzas con la captura rápida: se escriben solas tres frases, el parser real de la app las interpreta, el asistente confirma y el gasto entra a la lista. Al final, «Ahora tú»: escribe tu frase (o haz clic en el campo en cualquier momento)."
+        nota="Marcos propios en CSS. Adentro, la pantalla de Finanzas con la captura rápida: se escriben solas tres frases, el parser real de la App las interpreta, el asistente confirma y el gasto entra a la lista. Al final, «Ahora tú»: escribe tu frase (o haz clic en el campo en cualquier momento)."
       >
         <div className="grid items-end gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)]">
           <div className="mx-auto w-full max-w-[360px] pt-[18%]">

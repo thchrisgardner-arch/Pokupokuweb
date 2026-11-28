@@ -1,0 +1,85 @@
+/**
+ * Imágenes Open Graph (1200 × 630) con los personajes de verdad.
+ * Los personajes son SVG exportados del mismo componente de la App (scripts/svg-personajes.mjs →
+ * src/og/personajes/). Los colores salen de los tokens: nada de colores nuevos.
+ */
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { ImageResponse } from "next/og";
+import type { AsistenteId, Momento } from "@/lib/asistentes/tipos";
+
+export const TAMANO_OG = { width: 1200, height: 630 };
+
+let tokens: Record<string, string> | null = null;
+/** Valor hexadecimal de un token (var(--char-yellow), var(--color-brand)…) leído de los CSS de la App */
+export function colorDeToken(valor: string): string {
+  if (!tokens) {
+    tokens = {};
+    for (const archivo of ["src/app-poku/components/asistentes/asistentes.css", "src/app-poku/tokens.css"]) {
+      const texto = readFileSync(join(/* turbopackIgnore: true */ process.cwd(), archivo), "utf8");
+      // Primera aparición de cada token (tema claro)
+      for (const m of texto.matchAll(/--((?:char|color)-[a-z-]+):\s*(#[0-9a-fA-F]{3,8})/g)) tokens[m[1]] ??= m[2];
+    }
+  }
+  const nombre = valor.match(/var\(--([a-z-]+)\)/)?.[1];
+  return (nombre && tokens[nombre]) || valor;
+}
+
+/** Inter de la App (pesos 700 y 900) para el texto de las imágenes */
+function fuentes() {
+  const leer = (peso: number) => readFileSync(join(/* turbopackIgnore: true */ process.cwd(), "node_modules/@fontsource/inter/files", `inter-latin-${peso}-normal.woff`));
+  return [
+    { name: "Inter", data: leer(700), weight: 700 as const, style: "normal" as const },
+    { name: "Inter", data: leer(900), weight: 900 as const, style: "normal" as const },
+  ];
+}
+
+function svgPersonaje(id: AsistenteId, momento: Momento): string {
+  const svg = readFileSync(join(/* turbopackIgnore: true */ process.cwd(), "src/og/personajes", `${id}-${momento}.svg`), "utf8");
+  return `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
+}
+
+/** Imagen OG: fondo de color, titular grande y uno o varios personajes */
+export function imagenOg({
+  titulo,
+  antetitulo,
+  fondo = "var(--color-brand)",
+  tinta = "var(--color-fg)",
+  personajes,
+}: {
+  titulo: string;
+  antetitulo: string;
+  fondo?: string;
+  tinta?: string;
+  personajes: { id: AsistenteId; momento: Momento }[];
+}) {
+  const solo = personajes.length === 1;
+  return new ImageResponse(
+    (
+      <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", background: colorDeToken(fondo), color: colorDeToken(tinta), padding: 64, fontFamily: "Inter" }}>
+        <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: solo ? 660 : 1072, gap: solo ? 0 : 36 }}>
+          <div style={{ display: "flex", fontSize: 28, fontWeight: 700, letterSpacing: 1, textTransform: "uppercase", opacity: 0.75 }}>{antetitulo}</div>
+          <div style={{ display: "flex", fontSize: solo ? 104 : 80, fontWeight: 900, lineHeight: 0.92, letterSpacing: -4, textTransform: "uppercase" }}>{titulo}</div>
+          <div style={{ display: "flex", fontSize: 30, fontWeight: 700 }}>Poku Poku</div>
+        </div>
+        {solo ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={svgPersonaje(personajes[0].id, personajes[0].momento)} width={520} height={520} alt="" style={{ position: "absolute", right: 30, bottom: 30 }} />
+        ) : (
+          <div style={{ position: "absolute", right: 48, bottom: 36, display: "flex" }}>
+            {personajes.map((p) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={p.id} src={svgPersonaje(p.id, p.momento)} width={140} height={140} alt="" />
+            ))}
+          </div>
+        )}
+      </div>
+    ),
+    { ...TAMANO_OG, fonts: fuentes() },
+  );
+}
+
+export const SEIS_SALUDANDO: { id: AsistenteId; momento: Momento }[] = (["centavo", "brote", "tuerca", "tic", "cima", "antojo"] as const).map((id) => ({
+  id,
+  momento: "saludo",
+}));

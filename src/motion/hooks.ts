@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useState, type RefObject } from "react";
+import { useEffect, useLayoutEffect, useState, useSyncExternalStore, type RefObject } from "react";
 
 /** useLayoutEffect sin aviso en el servidor */
 export const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
@@ -18,4 +18,10 @@ export function useEnPantalla(ref: RefObject<Element | null>, margen = "120px"):
     return () => io.disconnect();
   }, [ref, margen]);
   return visible;
+}
+
+const sinSuscripcion = () => () => {};
+/** false en el servidor y en la hidratación, true en el cliente (sin setState en un efecto) */
+export function useMontado(): boolean {
+  return useSyncExternalStore(sinSuscripcion, () => true, () => false);
 }

@@ -57,7 +57,7 @@ export function revelarLineas(lineas: Objetivo, { retraso = 0 } = {}) {
   );
 }
 
-/** Contador numérico que sube (para cifras de la app). Escribe en textContent con el formato dado. */
+/** Contador numérico que sube (para cifras de la App). Escribe en textContent con el formato dado. */
 export function contar(el: HTMLElement, hasta: number, formato: (n: number) => string, duracion = DURACION.largo) {
   const estado = { n: 0 };
   return gsap.to(estado, {

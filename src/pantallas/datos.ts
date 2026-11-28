@@ -1,5 +1,5 @@
 /**
- * Datos de ejemplo para las pantallas vivas (inventados, como los del modo demo de la app).
+ * Datos de ejemplo para las pantallas vivas (inventados, como los del modo demo de la App).
  * Persona ficticia, cifras en pesos colombianos.
  */
 import type { ContextoCaptura } from "@/lib/captura/interpretar";
@@ -46,5 +46,5 @@ export const MOVIMIENTOS: MovimientoEjemplo[] = [
   { id: "m4", descripcion: "Gimnasio", categoria: "Salud", cuenta: "Bancolombia", monto: 95_000, tipo: "gasto", cuando: "Lunes" },
 ];
 
-/** Frases de ejemplo del modo guiado (las mismas que sugiere la app en la captura rápida) */
-export const FRASES_GUIADAS = ["almuerzo 25 mil nequi", "reunión con Ana mañana 3pm", "gym lunes miércoles viernes"];
+/** Frases de ejemplo del modo guiado (las mismas que sugiere la App en la captura rápida) */
+export const FRASES_GUIADAS = ["Almuerzo 25 mil nequi", "Reunión con Ana mañana 3pm", "Gym lunes miércoles viernes"];

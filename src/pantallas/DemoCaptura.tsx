@@ -11,12 +11,16 @@ import { useEnPantalla } from "~/motion/hooks";
 import { Iphone } from "~/dispositivos/Iphone";
 import { Macbook } from "~/dispositivos/Macbook";
 import { DispositivoDoble } from "~/dispositivos/DispositivoDoble";
-import { useCaptura } from "./captura";
+import { nombreAsistente, useCaptura, type EstadoCaptura } from "./captura";
 import { FRASES_GUIADAS } from "./datos";
 import { FinanzasCelular, FinanzasEscritorio } from "./Finanzas";
 
-const ETIQUETA_CEL = "En el celular, Centavo registra un almuerzo de $25.000 escrito en una frase";
-const ETIQUETA_ESC = "En el computador, la misma captura rápida de Poku Poku registra la frase en Finanzas";
+/** aria-label del mockup: describe lo que está pasando en la pantalla (cambia con cada frase) */
+export function etiquetaCaptura(dispositivo: "celular" | "escritorio", c: EstadoCaptura): string {
+  const donde = dispositivo === "celular" ? "En el celular" : "En el computador";
+  if (!c.propuesta) return `${donde}, la captura rápida de Poku Poku espera una frase`;
+  return `${donde}, ${nombreAsistente(c.asistente)} interpreta «${c.texto}»: ${c.frase}`;
+}
 
 export function DemoCaptura({
   dispositivo = "celular",
@@ -41,18 +45,18 @@ export function DemoCaptura({
   return (
     <div ref={caja} className={className}>
       {dispositivo === "celular" ? (
-        <Iphone etiqueta={ETIQUETA_CEL} interactivo adornos={adornosCelular}>
+        <Iphone etiqueta={etiquetaCaptura("celular", c)} interactivo adornos={adornosCelular}>
           <FinanzasCelular c={c} />
         </Iphone>
       ) : dispositivo === "escritorio" ? (
-        <Macbook etiqueta={ETIQUETA_ESC} interactivo adornos={adornosEscritorio}>
+        <Macbook etiqueta={etiquetaCaptura("escritorio", c)} interactivo adornos={adornosEscritorio}>
           <FinanzasEscritorio c={c} />
         </Macbook>
       ) : (
         <DispositivoDoble
           interactivo
-          etiquetaCelular={ETIQUETA_CEL}
-          etiquetaEscritorio={ETIQUETA_ESC}
+          etiquetaCelular={etiquetaCaptura("celular", c)}
+          etiquetaEscritorio={etiquetaCaptura("escritorio", c)}
           celular={<FinanzasCelular c={c} />}
           escritorio={<FinanzasEscritorio c={c} />}
           adornosCelular={adornosCelular}
