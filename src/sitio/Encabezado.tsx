@@ -124,11 +124,12 @@ export function Encabezado() {
               aria-expanded={abierto}
               aria-controls="menu-movil"
               onClick={() => setAbierto((a) => !a)}
-              className="focus-ring relative z-[60] flex h-11 items-center gap-2 rounded-full bg-card px-4 text-[14px] font-medium text-fg lg:hidden"
+              // Menú / Cerrar: píldora negra; al pasar el cursor, blanca
+              className="focus-ring relative z-[60] flex h-11 items-center gap-2 rounded-full bg-fg px-4 text-[14px] font-medium text-on-fg transition-colors duration-200 hover:bg-bg hover:text-fg lg:hidden"
             >
               <span aria-hidden className="relative block h-3 w-4">
-                <span className={cn("absolute left-0 top-0 h-[2px] w-4 rounded bg-fg transition-transform duration-300", abierto && "translate-y-[5px] rotate-45")} />
-                <span className={cn("absolute bottom-0 left-0 h-[2px] w-4 rounded bg-fg transition-transform duration-300", abierto && "-translate-y-[5px] -rotate-45")} />
+                <span className={cn("absolute left-0 top-0 h-[2px] w-4 rounded bg-current transition-transform duration-300", abierto && "translate-y-[5px] rotate-45")} />
+                <span className={cn("absolute bottom-0 left-0 h-[2px] w-4 rounded bg-current transition-transform duration-300", abierto && "-translate-y-[5px] -rotate-45")} />
               </span>
               {abierto ? "Cerrar" : "Menú"}
             </button>

@@ -18,7 +18,12 @@ for (const [w, h] of [
   const p = await ctx.newPage();
   await p.goto(`${process.env.SITIO_URL ?? "http://localhost:5231"}/`, { waitUntil: "load" });
   await p.waitForTimeout(1500);
-  await p.getByRole("button", { name: "Menú" }).click();
+  const boton = p.getByRole("button", { name: "Menú" });
+  await p.screenshot({ path: join(salida, `menu-boton-${w}.png`), clip: { x: w - 170, y: 0, width: 170, height: 90 } });
+  await boton.hover();
+  await p.waitForTimeout(400);
+  await p.screenshot({ path: join(salida, `menu-boton-hover-${w}.png`), clip: { x: w - 170, y: 0, width: 170, height: 90 } });
+  await boton.click();
   await p.waitForTimeout(1600);
   await p.screenshot({ path: join(salida, `menu-movil-${w}x${h}.png`) });
   // Con el cursor sobre la segunda tarjeta
