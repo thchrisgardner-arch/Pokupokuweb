@@ -41,7 +41,7 @@ export default function Instalar() {
             <p className="max-w-[30ch] rounded-[22px] bg-bg px-5 py-4 text-[16px] leading-snug">
               <span className="font-medium">Centavo:</span> ¿Me instalas? Abro más rápido y funciono sin internet.
             </p>
-            <div className="w-[min(60vw,320px)]">
+            <div className="-mt-2 w-[min(84vw,500px)] md:-mb-6">
               <PersonajeCliente id="centavo" momento="saludo" />
             </div>
           </div>
