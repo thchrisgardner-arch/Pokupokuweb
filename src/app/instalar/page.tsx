@@ -38,10 +38,10 @@ export default function Instalar() {
             </div>
           </div>
           <div className="flex flex-col items-center gap-4">
-            <p className="max-w-[30ch] rounded-[22px] bg-bg px-5 py-4 text-[16px] leading-snug">
+            <p className="relative z-10 max-w-[30ch] rounded-[22px] bg-bg px-5 py-4 text-[16px] leading-snug">
               <span className="font-medium">Centavo:</span> ¿Me instalas? Abro más rápido y funciono sin internet.
             </p>
-            <div className="-mt-2 w-[min(84vw,500px)] md:-mb-6">
+            <div className="-mt-12 w-[min(84vw,500px)] md:-mb-6 md:-mt-20">
               <PersonajeCliente id="centavo" momento="saludo" />
             </div>
           </div>
