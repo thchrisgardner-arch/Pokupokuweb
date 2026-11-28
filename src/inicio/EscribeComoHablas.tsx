@@ -32,16 +32,16 @@ export function EscribeComoHablas() {
 
   // Toda la sección en una vista: el titular y el celular se ajustan también a la altura
   return (
-    <section aria-labelledby="escribe-titulo" className="flex min-h-dvh items-center py-20 lg:py-10">
+    <section aria-labelledby="escribe-titulo" className="flex min-h-dvh items-center bg-fg py-20 text-on-fg lg:py-10">
       <div className="contenedor grid items-center gap-12 lg:grid-cols-[1fr_auto] lg:gap-16">
         <div>
-          <p className="text-[13px] font-bold uppercase tracking-[0.08em] text-muted">Captura rápida</p>
+          <p className="text-[13px] font-bold uppercase tracking-[0.08em] text-brand">Captura rápida</p>
           <TextoRevelado
             como="h2"
             lineas={["Escribe", "como hablas."]}
             className="titular mt-4 text-[clamp(44px,min(7.4vw,12dvh),124px)]"
           />
-          <p className="mt-6 max-w-[40ch] text-[clamp(17px,1.5vw,20px)] leading-relaxed text-muted">
+          <p className="mt-6 max-w-[40ch] text-[clamp(17px,1.5vw,20px)] leading-relaxed text-on-fg/70">
             <span id="escribe-titulo" className="sr-only">
               Escribe como hablas.
             </span>
@@ -56,7 +56,7 @@ export function EscribeComoHablas() {
                 onClick={() => c.setTexto(e)}
                 className={cn(
                   "focus-ring min-h-10 cursor-pointer rounded-full border px-4 py-2 text-[14px] transition-colors",
-                  c.texto === e ? "border-fg bg-fg text-on-fg" : "border-line-strong text-fg hover:bg-card",
+                  c.texto === e ? "border-brand bg-brand text-fg" : "border-on-fg/25 text-on-fg hover:bg-on-fg/10",
                 )}
               >
                 {e}
@@ -66,22 +66,22 @@ export function EscribeComoHablas() {
 
           <div className="mt-8 flex items-center gap-4" aria-live="polite">
             <Personaje ref={grande} key={c.asistente} id={c.asistente} momento={c.fase === "guardado" ? "celebrando" : "aprobando"} size={96} entrada="pop" />
-            <p className="max-w-[34ch] text-[15px] leading-snug text-muted">
+            <p className="max-w-[34ch] text-[15px] leading-snug text-on-fg/70">
               {c.modo === "libre" ? (
                 <>
-                  <span className="font-bold text-fg">Ahora tú.</span> Escribe tu propia frase en el celular y mira qué entiende {nombreAsistente(c.asistente)}.
+                  <span className="font-bold text-on-fg">Ahora tú.</span> Escribe tu propia frase en el celular y mira qué entiende {nombreAsistente(c.asistente)}.
                 </>
               ) : (
                 <>
-                  Gastos e ingresos los aprueba <span className="font-medium text-fg">Centavo</span>, los eventos <span className="font-medium text-fg">Tic</span> y los hábitos{" "}
-                  <span className="font-medium text-fg">Brote</span>.
+                  Gastos e ingresos los aprueba <span className="font-medium text-on-fg">Centavo</span>, los eventos <span className="font-medium text-on-fg">Tic</span> y los hábitos{" "}
+                  <span className="font-medium text-on-fg">Brote</span>.
                 </>
               )}
             </p>
           </div>
         </div>
 
-        <div ref={caja} className="mx-auto w-[min(400px,calc((100dvh-96px)*0.48),calc(100vw-32px))]">
+        <div ref={caja} className="mx-auto w-[min(400px,calc((100dvh-96px)*0.48),calc(100vw-32px))] text-fg">
           <Iphone etiqueta={etiquetaCaptura("celular", c)} interactivo>
             <FinanzasCelular c={c} />
           </Iphone>
