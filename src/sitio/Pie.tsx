@@ -16,8 +16,8 @@ export function Pie() {
       <div className="contenedor grid grid-cols-2 gap-x-6 gap-y-10 py-14 md:grid-cols-[1.4fr_repeat(4,1fr)]">
         <div className="col-span-2 md:col-span-1">
           <div className="flex items-center gap-2">
-            <Isotipo size={44} />
-            <span className="text-[22px] font-bold tracking-[0.01em]">Poku Poku</span>
+            <Isotipo size={64} className="h-auto w-[52px] md:w-[64px]" />
+            <span className="text-[26px] font-bold tracking-[0.01em] md:text-[32px]">Poku Poku</span>
           </div>
           <p className="mt-4 max-w-[30ch] text-[14.5px] leading-relaxed text-on-fg/70">Tu vida en orden, poco a poco. Hecha en Colombia, con tus datos en tu dispositivo.</p>
         </div>
