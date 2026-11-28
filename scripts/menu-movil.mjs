@@ -21,6 +21,10 @@ for (const [w, h] of [
   await p.getByRole("button", { name: "Menú" }).click();
   await p.waitForTimeout(1600);
   await p.screenshot({ path: join(salida, `menu-movil-${w}x${h}.png`) });
+  // Con el cursor sobre la segunda tarjeta
+  await p.locator("#menu-movil a[href=\"/funciones\"]").first().hover();
+  await p.waitForTimeout(700);
+  await p.screenshot({ path: join(salida, `menu-movil-${w}x${h}-hover.png`) });
   await ctx.close();
 }
 await b.close();

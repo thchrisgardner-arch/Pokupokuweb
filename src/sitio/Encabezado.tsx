@@ -150,7 +150,8 @@ export function Encabezado() {
       >
         <nav aria-label="Menú" className="contenedor flex flex-1 flex-col gap-3 overflow-y-auto pb-36 pt-[92px]">
           {/* Cuatro tarjetas: cada sección con su personaje y una pista de qué hay adentro */}
-          <ul className="grid grid-cols-2 gap-3">
+          {/* auto-rows-fr: las dos filas miden lo mismo, así todas las tarjetas quedan del mismo tamaño */}
+          <ul className="grid auto-rows-fr grid-cols-2 gap-3">
             {MENU_TARJETAS.map((t, i) => (
               <li key={t.href}>
                 <Link
@@ -159,14 +160,14 @@ export function Encabezado() {
                   onClick={cerrar}
                   aria-current={ruta.startsWith(t.href) ? "page" : undefined}
                   className={cn(
-                    "focus-ring flex h-full flex-col rounded-[24px] bg-bg p-4 transition-[transform,opacity] duration-500 ease-(--ease-os) aria-[current=page]:bg-fg aria-[current=page]:text-on-fg",
+                    "focus-ring group flex h-full flex-col rounded-[24px] bg-bg p-4 transition-[transform,opacity,background-color,color] duration-500 ease-(--ease-os) hover:bg-fg hover:text-on-fg focus-visible:bg-fg focus-visible:text-on-fg aria-[current=page]:bg-fg aria-[current=page]:text-on-fg",
                     abierto ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0",
                   )}
                   style={{ transitionDelay: abierto ? `${100 + i * 60}ms` : "0ms" }}
                 >
                   <span className="flex items-start justify-between">
                     <span className="block w-[64px]">{abierto ? <Personaje id={t.personaje} momento="saludo" fluido interactivo={false} /> : null}</span>
-                    <span className="grid h-9 w-9 place-items-center rounded-full bg-card text-fg">
+                    <span className="grid h-9 w-9 place-items-center rounded-full bg-card text-fg transition-transform duration-300 group-hover:rotate-45 group-hover:bg-brand">
                       <ArrowUpRight size={17} aria-hidden />
                     </span>
                   </span>
