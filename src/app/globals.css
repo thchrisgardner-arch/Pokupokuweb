@@ -1,0 +1,124 @@
+@import "tailwindcss" source(none);
+/* Tokens de la app (copiados con npm run sincronizar): colores, .card, .num, .figure, .focus-ring */
+@import "../app-poku/tokens.css";
+@source "../";
+
+/* ═════════════ Sitio · tokens propios ═════════════
+   Ningún color nuevo: todo sale de los tokens de la app. Derivados (documentados en docs/derivados.md):
+   --sombra-*  → --color-fg con opacidad (la app no usa sombras; los mockups necesitan una muy sutil)
+   --borde-dispositivo → mezcla de --color-fg con --color-line-strong (canto del marco del iPhone)
+   ═══════════════════════════════════════════════════ */
+:root {
+  --sombra-dispositivo: 0 40px 80px -30px color-mix(in oklab, var(--color-fg) 35%, transparent),
+    0 18px 36px -18px color-mix(in oklab, var(--color-fg) 25%, transparent);
+  --sombra-suave: 0 12px 30px -16px color-mix(in oklab, var(--color-fg) 30%, transparent);
+  --borde-dispositivo: color-mix(in oklab, var(--color-fg) 70%, var(--color-line-strong));
+  --reflejo: color-mix(in oklab, var(--color-bg) 14%, transparent);
+  --gutter: 16px;
+}
+@media (min-width: 768px) {
+  :root {
+    --gutter: 32px;
+  }
+}
+
+html,
+body {
+  background: var(--color-canvas);
+  color: var(--color-fg);
+}
+body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+::selection {
+  background: color-mix(in oklab, var(--color-accent) 45%, transparent);
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-weight: 700;
+  }
+}
+
+@layer components {
+  /* Titular gigante: Inter 900 en mayúsculas, interlineado y tracking ajustados */
+  .titular {
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 0.88;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+  .contenedor {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+}
+
+/* Lenis: el scroll suave lo maneja JS; sin JS o con movimiento reducido queda el nativo */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Pantallas vivas: microanimaciones (solo transform y opacity) ── */
+@keyframes sitio-entrada {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animar-entrada {
+  animation: sitio-entrada 500ms var(--ease-os) both;
+}
+@keyframes sitio-cursor {
+  50% {
+    opacity: 0;
+  }
+}
+.cursor-texto {
+  animation: sitio-cursor 1s steps(1) infinite;
+}
+@keyframes sitio-presionar {
+  0%,
+  60% {
+    transform: none;
+  }
+  75% {
+    transform: scale(0.94);
+  }
+  100% {
+    transform: none;
+  }
+}
+.boton-presionado {
+  animation: sitio-presionar 1.5s var(--ease-os) both;
+}

@@ -1,0 +1,156 @@
+/* Copiado de la app Poku Poku (src/app/globals.css, commit 34fa3d0). No editar aquí: npm run sincronizar */
+
+/* Tokens de color, tema claro/oscuro, clases base (.card, .num, .figure, .focus-ring) y foco visible. */
+
+/* ═════════════ Poku Poku · Sistema de diseño ═════════════
+   Planos de color en vez de bordes y sombras. Cifras protagonistas.
+   Un solo acento (lima) usado con moderación. Todo en píldora o muy redondeado.
+
+   Tokens del rediseño          Alias que usan los componentes
+   --bg       fondo de la app    bg-bg
+   --canvas   fondo exterior     bg-canvas
+   --surface  tarjetas           bg-card / bg-surface
+   --surface-2 barras, inputs    bg-elev / bg-surface-2
+   (blanco dentro de tarjeta)    bg-bg-2
+   --surface-warm tarjeta cálida bg-warm
+   --ink / --ink-muted / --ink-faint   text-fg / text-muted / text-dim
+   --accent   lima               bg-brand / bg-accent
+   ═══════════════════════════════════════════════════════════════ */
+@theme {
+  --color-canvas: #f4f4f2;
+  --color-bg: #ffffff;
+  --color-card: #f2f2f2;
+  --color-surface: #f2f2f2;
+  --color-elev: #e6e6e6;
+  --color-surface-2: #e6e6e6;
+  --color-bg-2: #ffffff;
+  --color-warm: #fbf8ec;
+  --color-line: #e6e6e6;
+  --color-line-strong: #d4d4d4;
+  --color-card-border: transparent;
+  --color-on-fg: #ffffff;
+
+  --color-brand: #5ce65c;
+  --color-accent: #5ce65c;
+  --color-brand-soft: #126f35;
+  --color-warn-fill: #ffd84d;
+  --color-violet: #6a48e0;
+  --color-warn: #9a5205;
+  --color-info: #1f55d6;
+  --color-danger: #b8242a;
+
+  --color-fg: #0a0a0a;
+  --color-muted: #575757;
+  --color-dim: #666666;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-inter), ui-monospace, monospace;
+
+  --ease-os: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* dark: en Tailwind sigue a Configuración → Apariencia, no al sistema */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+  /* Series de gráficos con la paleta de la app: verde marca, negro y grises (orden fijo).
+     --tinta-*: color del ícono/texto encima de cada serie */
+  --serie-1: var(--color-brand);
+  --serie-2: #0a0a0a;
+  --serie-3: #6b6b6b;
+  --serie-4: #a3a3a3;
+  --serie-5: #c7c7c7;
+  --serie-otras: #dcdcdc;
+  --tinta-1: #0a0a0a;
+  --tinta-2: #ffffff;
+  --tinta-3: #ffffff;
+  --tinta-4: #0a0a0a;
+  --tinta-5: #0a0a0a;
+  --tinta-otras: #0a0a0a;
+}
+
+/* ── Modo oscuro (Configuración → Apariencia) ── */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --serie-1: #5ce65c;
+  --serie-2: #f5f5f5;
+  --serie-3: #a3a3a3;
+  --serie-4: #737373;
+  --serie-5: #4d4d4d;
+  --serie-otras: #333333;
+  --tinta-1: #0a0a0a;
+  --tinta-2: #0a0a0a;
+  --tinta-3: #0a0a0a;
+  --tinta-4: #f5f5f5;
+  --tinta-5: #f5f5f5;
+  --tinta-otras: #f5f5f5;
+  --color-canvas: #000000;
+  --color-bg: #0e0e0e;
+  --color-card: #1a1a1a;
+  --color-surface: #1a1a1a;
+  --color-elev: #262626;
+  --color-surface-2: #262626;
+  --color-bg-2: #222222;
+  --color-warm: #1e1c14;
+  --color-line: #262626;
+  --color-line-strong: #333333;
+  --color-on-fg: #0a0a0a;
+
+  --color-brand-soft: #5ce65c;
+  --color-warn-fill: #e6c23a;
+  --color-violet: #a78bfa;
+  --color-warn: #f5a54a;
+  --color-info: #60a5fa;
+  --color-danger: #ff6369;
+
+  --color-fg: #f5f5f5;
+  --color-muted: #9a9a9a;
+  --color-dim: #8a8a8a;
+}
+
+@layer components {
+  /* Tarjeta: plano gris, sin borde ni sombra */
+  .card {
+    background: var(--color-card);
+    border-radius: 24px;
+  }
+  .card-inverse {
+    background: var(--color-fg);
+    color: var(--color-on-fg);
+  }
+  .card-warm {
+    background: var(--color-warm);
+  }
+  .label {
+    font-size: 13px;
+    color: var(--color-muted);
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+  /* Cifras protagonistas: grandes y finas */
+  .figure {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1;
+  }
+  .focus-ring {
+    outline: none;
+  }
+  .focus-ring:focus-visible {
+    box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-fg);
+  }
+}
+
+/* Foco visible en todo lo interactivo que no use .focus-ring */
+:where(a, button, [role="button"], [tabindex]):focus-visible {
+  outline: 2px solid var(--color-fg);
+  outline-offset: 2px;
+}
+.focus-ring:focus-visible {
+  outline: none;
+}
+

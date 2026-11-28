@@ -1,0 +1,112 @@
+/**
+ * Trae de la app Poku Poku los archivos que el sitio reutiliza tal cual: los personajes (SVG por capas,
+ * momentos, crecimiento), el parser de la captura rápida, botones y controles, utilidades de fechas y
+ * dinero, y los tokens de color. Así el arte nunca se redibuja ni se desincroniza.
+ *
+ * Uso:  npm run sincronizar            (busca la app en ../2027)
+ *       POKU_APP_DIR=/ruta/app npm run sincronizar
+ *
+ * Los archivos quedan en src/app-poku/ con la misma ruta que tienen en la app (el alias "@/" del sitio
+ * apunta ahí, por eso los imports de la app funcionan sin cambios). No se editan a mano.
+ */
+import { execSync } from "node:child_process";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, join, relative, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const raiz = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const app = resolve(process.env.POKU_APP_DIR ?? join(raiz, "..", "2027"));
+const destino = join(raiz, "src", "app-poku");
+
+const ARCHIVOS = [
+  "components/asistentes/Asistente.tsx",
+  "components/asistentes/asistentes.css",
+  "components/asistentes/figuras.tsx",
+  "components/asistentes/momentos.ts",
+  "components/asistentes/crecimiento.tsx",
+  "lib/asistentes/tipos.ts",
+  "lib/asistentes/crecimiento.ts",
+  "lib/captura/interpretar.ts",
+  "lib/captura/categorias.ts",
+  "lib/monedas.ts",
+  "lib/almacenLocal.ts",
+  "components/layout/Isotipo.tsx",
+  "components/ui/Button.tsx",
+  "components/ui/misc.tsx",
+  "utils/cn.ts",
+  "utils/dates.ts",
+  "utils/money.ts",
+  "utils/teclado.ts",
+];
+
+if (!existsSync(join(app, "src", "app", "globals.css"))) {
+  console.error(`No encontré la app en ${app}. Indica la ruta con POKU_APP_DIR.`);
+  process.exit(1);
+}
+
+let commit = "desconocido";
+try {
+  commit = execSync("git rev-parse --short HEAD", { cwd: app }).toString().trim();
+} catch {}
+
+rmSync(destino, { recursive: true, force: true });
+
+const aviso = (ruta, css) =>
+  css
+    ? `/* Copiado de la app Poku Poku (src/${ruta}, commit ${commit}). No editar aquí: npm run sincronizar */\n`
+    : `// Copiado de la app Poku Poku (src/${ruta}, commit ${commit}). No editar aquí: npm run sincronizar\n`;
+
+for (const ruta of ARCHIVOS) {
+  const origen = join(app, "src", ruta);
+  let texto = readFileSync(origen, "utf8");
+  const css = ruta.endsWith(".css");
+  // "use client" tiene que seguir siendo la primera línea
+  const directiva = texto.match(/^\s*["']use client["'];?\s*\n/);
+  if (directiva) texto = directiva[0] + aviso(ruta, css) + texto.slice(directiva[0].length);
+  else texto = aviso(ruta, css) + texto;
+  const salida = join(destino, ruta);
+  mkdirSync(dirname(salida), { recursive: true });
+  writeFileSync(salida, texto);
+}
+
+/* ── Tokens: se extraen de globals.css por marcadores ── */
+const globals = readFileSync(join(app, "src", "app", "globals.css"), "utf8").replace(/\r\n/g, "\n");
+
+function bloque(desde, opciones = {}) {
+  const i = globals.indexOf(desde);
+  if (i < 0) throw new Error(`No encontré «${desde}» en globals.css; revisa el script de sincronización.`);
+  if (opciones.hasta) {
+    const j = globals.indexOf(opciones.hasta, i);
+    if (j < 0) throw new Error(`No encontré «${opciones.hasta}» en globals.css.`);
+    return globals.slice(i, j + opciones.hasta.length);
+  }
+  // Hasta cerrar la llave que abre el bloque
+  let nivel = 0;
+  for (let k = globals.indexOf("{", i); k < globals.length; k++) {
+    if (globals[k] === "{") nivel++;
+    if (globals[k] === "}" && --nivel === 0) return globals.slice(i, k + 1);
+  }
+  throw new Error(`Bloque sin cerrar: ${desde}`);
+}
+
+const inicioTokens = globals.indexOf("/* ═════════════ Poku Poku");
+const oscuro = bloque(':root[data-theme="dark"]');
+const finTokens = globals.indexOf(oscuro) + oscuro.length;
+if (inicioTokens < 0) throw new Error("No encontré el encabezado del sistema de diseño en globals.css.");
+
+const tokens = [
+  aviso("app/globals.css", true).trim(),
+  "/* Tokens de color, tema claro/oscuro, clases base (.card, .num, .figure, .focus-ring) y foco visible. */",
+  globals.slice(inicioTokens, finTokens),
+  bloque("@layer components {"),
+  bloque("/* Foco visible en todo", { hasta: ".focus-ring:focus-visible {\n  outline: none;\n}" }),
+  "",
+].join("\n\n");
+writeFileSync(join(destino, "tokens.css"), tokens);
+
+writeFileSync(
+  join(destino, "ORIGEN.json"),
+  JSON.stringify({ app: relative(raiz, app).split("\\").join("/"), commit, fecha: new Date().toISOString(), archivos: [...ARCHIVOS, "tokens.css (de app/globals.css)"] }, null, 2) + "\n",
+);
+
+console.log(`Listo: ${ARCHIVOS.length + 1} archivos de la app (commit ${commit}) en src/app-poku/`);
