@@ -19,7 +19,7 @@ export function Pie() {
             <Isotipo size={64} className="h-auto w-[52px] md:w-[64px]" />
             <span className="text-[26px] font-bold tracking-[0.01em] md:text-[32px]">Poku Poku</span>
           </div>
-          <p className="mt-4 max-w-[30ch] text-[14.5px] leading-relaxed text-on-fg/70">Tu vida en orden, poco a poco. Hecha en Colombia, con tus datos en tu dispositivo.</p>
+          <p className="mt-5 max-w-[30ch] text-[17px] font-bold leading-snug text-on-fg/85 md:text-[18px]">Tu vida en orden, poco a poco. Hecha en Colombia, con tus datos en tu dispositivo.</p>
         </div>
         {COLUMNAS.map((c) => (
           <nav key={c.titulo} aria-label={c.titulo}>
