@@ -12,13 +12,13 @@ export default function Personajes() {
   return (
     <main>
       <section aria-labelledby="personajes-titulo" className="seccion-verde pb-6 pt-[120px] md:pt-[150px]">
-        <div className="contenedor">
+        <div className="contenedor text-center">
           <h1 id="personajes-titulo" className="titular text-[clamp(56px,12vw,190px)]">
             Elige a tu
             <br />
             asistente.
           </h1>
-          <p className="mt-6 max-w-[52ch] text-[clamp(17px,1.6vw,21px)] leading-relaxed text-muted">
+          <p className="mx-auto mt-6 max-w-[52ch] text-[clamp(17px,1.6vw,21px)] leading-relaxed text-muted">
             Cada uno cuida un área de tu vida, tiene su carácter y crece contigo. En la App eliges a uno como principal, pero los seis trabajan en equipo.
           </p>
         </div>
