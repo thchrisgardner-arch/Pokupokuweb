@@ -59,8 +59,7 @@ export function BannerTiendas() {
       <div className="contenedor">
         <div className="relative overflow-hidden rounded-[40px] bg-fg px-6 pb-0 pt-12 text-on-fg md:px-14 md:pt-16 lg:pb-16">
           <div className="relative z-10 max-w-[560px] text-center lg:text-left">
-            <p className="text-[13px] font-bold uppercase tracking-[0.08em] text-brand">También en las tiendas</p>
-            <h2 id="tiendas-titulo" className="titular mt-4 text-[clamp(40px,5.4vw,84px)]">
+            <h2 id="tiendas-titulo" className="titular text-[clamp(40px,5.4vw,84px)]">
               Descárgala
               <br />
               donde prefieras.
@@ -79,14 +78,15 @@ export function BannerTiendas() {
           </div>
 
           {/* Personajes asomados por el borde inferior */}
-          <div aria-hidden className="pointer-events-none mx-auto mt-10 flex w-full max-w-[520px] items-end justify-center gap-2 lg:absolute lg:bottom-0 lg:right-6 lg:mt-0 lg:w-[46%] lg:max-w-[700px]">
-            <div className="w-[34%] translate-y-[12%]">
+          {/* En escritorio ocupan la mitad derecha y se montan un poco entre sí para no dejar aire */}
+          <div aria-hidden className="pointer-events-none mx-auto mt-10 flex w-full max-w-[520px] items-end justify-center gap-2 lg:absolute lg:bottom-0 lg:right-4 lg:mt-0 lg:w-[54%] lg:max-w-[780px] lg:gap-0">
+            <div className="w-[32%] shrink-0 translate-y-[12%] lg:w-[34%] lg:translate-y-[10%]">
               <PersonajeCliente id="antojo" momento="enamorado" />
             </div>
-            <div className="w-[44%] translate-y-[6%]">
+            <div className="relative z-10 -mx-[6%] w-[56%] shrink-0 translate-y-[4%] lg:-mx-[9%] lg:w-[62%] lg:translate-y-[3%]">
               <PersonajeCliente id="centavo" momento="celebrando" />
             </div>
-            <div className="w-[34%] translate-y-[12%]">
+            <div className="w-[32%] shrink-0 translate-y-[12%] lg:w-[34%] lg:translate-y-[10%]">
               <PersonajeCliente id="tic" momento="senalando" />
             </div>
           </div>
