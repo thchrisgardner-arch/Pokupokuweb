@@ -41,11 +41,11 @@ export function Privacidad() {
             Tus datos viven en tu dispositivo.
           </h2>
           <p className="mt-6 max-w-[44ch] text-[18px] leading-relaxed text-on-fg/75">
-            Tu plata, tus hábitos y tus planes son tuyos. Por eso Poku Poku los guarda donde tú los tienes: en tu celular o en tu computador.
+            Son tuyos, así que se quedan en tu celular o tu computador.
           </p>
           <Confirmar nota="¿La sincronización (Supabase), Pregúntale a Centavo con IA y los avisos push están activos en producción? Explicarlo con honestidad.">
             <p className="mt-4 max-w-[44ch] text-[15px] leading-relaxed text-on-fg/60">
-              Si activas la sincronización entre dispositivos o le preguntas algo a Centavo con IA, solo viaja lo necesario para eso, y te lo decimos antes.
+              Si sincronizas o usas la IA de Centavo, solo viaja lo necesario, y te avisamos antes.
             </p>
           </Confirmar>
           <ul className="mt-10 grid gap-5 sm:grid-cols-2">
