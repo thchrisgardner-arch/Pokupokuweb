@@ -2,15 +2,14 @@
 
 /**
  * Privacidad: solo lo que la App hace hoy (verificado en el código): guarda en el dispositivo, abre sin
- * conexión, los extractos se leen en el navegador y se pueden exportar los datos. Lo que depende de
- * funciones en la nube (sincronización, IA de Centavo, avisos push) va marcado CONFIRMAR y no se publica.
+ * conexión, los extractos se leen en el navegador y se pueden exportar los datos. La sincronización y la IA
+ * de Centavo se mencionan en una sola frase (aprobado por el cliente).
  */
 import { useRef } from "react";
 import { HardDrive, FileSpreadsheet, WifiOff, Download } from "lucide-react";
 import { Personaje } from "~/personajes/Personaje";
 import { useGsap } from "~/motion/useGsap";
 import { CURVA, DURACION } from "~/motion/tokens";
-import { Confirmar } from "~/sitio/Confirmar";
 
 const PUNTOS = [
   { Icono: HardDrive, titulo: "Se guarda en tu dispositivo", texto: "Lo que anotas queda en tu celular o tu computador." },
@@ -41,13 +40,9 @@ export function Privacidad() {
             Tus datos viven en tu dispositivo.
           </h2>
           <p className="mt-6 max-w-[44ch] text-[18px] leading-relaxed text-on-fg/75">
-            Son tuyos, así que se quedan en tu celular o tu computador.
+            Son tuyos, así que se quedan en tu celular o tu computador.{" "}
+            Si sincronizas o usas la IA de Centavo, solo viaja lo necesario, y te avisamos antes.
           </p>
-          <Confirmar nota="¿La sincronización (Supabase), Pregúntale a Centavo con IA y los avisos push están activos en producción? Explicarlo con honestidad.">
-            <p className="mt-4 max-w-[44ch] text-[15px] leading-relaxed text-on-fg/60">
-              Si sincronizas o usas la IA de Centavo, solo viaja lo necesario, y te avisamos antes.
-            </p>
-          </Confirmar>
           <ul className="mt-10 grid gap-5 sm:grid-cols-2">
             {PUNTOS.map(({ Icono, titulo, texto }) => (
               <li key={titulo} className="flex gap-3">
