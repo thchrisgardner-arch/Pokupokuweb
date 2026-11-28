@@ -31,7 +31,7 @@ export function Cierre() {
         <h2 id="cierre-titulo" className="sr-only">
           Bueno, ya fue mucha página.
         </h2>
-        <TextoRevelado como="p" lineas={["Bueno, ya fue", "mucha página."]} className="titular mx-auto text-[clamp(46px,10vw,168px)]" />
+        <TextoRevelado como="p" lineas={["Bueno, ya fue", "mucha página."]} className="titular mx-auto whitespace-nowrap text-[clamp(30px,9.4vw,168px)] md:text-[clamp(46px,10vw,168px)]" />
         <p className="mx-auto mt-6 max-w-[38ch] text-[clamp(17px,1.6vw,21px)] leading-relaxed">Ábrela y anota tu primer gasto. Centavo te está esperando.</p>
         <div className="mt-8 flex justify-center">
           <BotonEnlace href={urlApp()} variante="primary" tamano="lg">

@@ -12,14 +12,14 @@ const COLUMNAS = [
 export function Pie() {
   return (
     <footer className="bg-fg text-on-fg">
-      {/* En celular, los enlaces en dos columnas; el logo arriba a todo el ancho */}
-      <div className="contenedor grid grid-cols-2 gap-x-6 gap-y-10 py-14 md:grid-cols-[1.4fr_repeat(4,1fr)]">
+      {/* En celular, todo centrado: el logo arriba a todo el ancho y los enlaces en dos columnas */}
+      <div className="contenedor grid grid-cols-2 gap-x-6 gap-y-10 py-14 text-center md:text-left md:grid-cols-[1.4fr_repeat(4,1fr)]">
         <div className="col-span-2 md:col-span-1">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center justify-center gap-2 md:justify-start">
             <Isotipo size={64} className="h-auto w-[52px] md:w-[64px]" />
             <span className="text-[26px] font-bold tracking-[0.01em] md:text-[32px]">Poku Poku</span>
           </div>
-          <p className="mt-4 max-w-[30ch] text-[14.5px] leading-relaxed text-on-fg/70">Tu vida en orden, poco a poco. Hecha en Colombia, con tus datos en tu dispositivo.</p>
+          <p className="mx-auto mt-4 max-w-[30ch] text-[14.5px] md:mx-0 leading-relaxed text-on-fg/70">Tu vida en orden, poco a poco. Hecha en Colombia, con tus datos en tu dispositivo.</p>
         </div>
         {COLUMNAS.map((c) => (
           <nav key={c.titulo} aria-label={c.titulo}>
@@ -36,7 +36,7 @@ export function Pie() {
           </nav>
         ))}
       </div>
-      <div className="contenedor flex flex-wrap justify-between gap-2 border-t border-on-fg/15 py-6 text-[13px] text-on-fg/60">
+      <div className="contenedor flex flex-wrap justify-center gap-x-4 gap-y-1 border-t text-center md:justify-between border-on-fg/15 py-6 text-[13px] text-on-fg/60">
         <p>© {new Date().getFullYear()} Poku Poku</p>
         <p>Sin afán, pero hoy.</p>
       </div>
