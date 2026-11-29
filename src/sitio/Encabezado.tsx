@@ -25,7 +25,21 @@ const MENU_TARJETAS: { href: string; label: string; pista: string; personaje: As
   { href: "/instalar", label: "Instalar", pista: "En un minuto", personaje: "centavo" },
 ];
 
-export function Logo({ onClick }: { onClick?: () => void }) {
+export /** «Mi Poku Empresa»: todavía sin página, se muestra con la etiqueta «Pronto» y no lleva a ningún lado */
+function MiPokuEmpresa({ sobreOscuro }: { sobreOscuro: boolean }) {
+  return (
+    <span
+      aria-disabled="true"
+      title="Muy pronto"
+      className="flex cursor-default items-center gap-2 rounded-full px-3 py-2.5 text-[15px] xl:px-5 xl:text-[17px]"
+    >
+      Mi Poku Empresa
+      <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-medium", sobreOscuro ? "bg-on-fg text-fg" : "bg-fg text-on-fg")}>Pronto</span>
+    </span>
+  );
+}
+
+function Logo({ onClick }: { onClick?: () => void }) {
   return (
     <Link href="/" onClick={onClick} className="focus-ring flex items-center gap-2.5 rounded-full" aria-label="Poku Poku, inicio">
       <Isotipo size={48} className="h-auto w-[40px] md:w-[48px]" />
@@ -97,9 +111,9 @@ export function Encabezado() {
           sobreOscuro ? "text-on-fg" : "text-fg",
         )}
       >
-        <div className="contenedor flex h-[72px] items-center justify-between gap-4 md:h-[80px]">
+        <div className="contenedor flex h-[72px] items-center justify-between gap-4 whitespace-nowrap md:h-[80px]">
           <Logo onClick={cerrar} />
-          <nav aria-label="Principal" className="hidden items-center gap-1 lg:flex">
+          <nav aria-label="Principal" className="hidden items-center gap-1 xl:flex">
             {NAV_PRINCIPAL.map((n) =>
               n.href === "/funciones" ? (
                 <MenuFunciones key={n.href} ruta={ruta} sobreOscuro={sobreOscuro} />
@@ -109,7 +123,7 @@ export function Encabezado() {
                 href={n.href}
                 aria-current={ruta.startsWith(n.href) ? "page" : undefined}
                 className={cn(
-                  "focus-ring rounded-full px-4 py-2.5 text-[16px] transition-colors aria-[current=page]:font-medium xl:px-5 xl:text-[17px]",
+                  "focus-ring rounded-full px-3 py-2.5 text-[15px] transition-colors aria-[current=page]:font-medium xl:px-5 xl:text-[17px]",
                   sobreOscuro ? "hover:bg-on-fg/15 aria-[current=page]:bg-on-fg/15" : "hover:bg-card aria-[current=page]:bg-card",
                 )}
               >
@@ -117,6 +131,7 @@ export function Encabezado() {
               </Link>
               ),
             )}
+            <MiPokuEmpresa sobreOscuro={sobreOscuro} />
           </nav>
           <div className="flex items-center gap-2">
             <BotonEnlace href={urlApp()} variante="primary" className="hidden h-12 px-6 text-[16px] sm:inline-flex">
@@ -129,7 +144,7 @@ export function Encabezado() {
               aria-controls="menu-movil"
               onClick={() => setAbierto((a) => !a)}
               // Menú / Cerrar: píldora negra; al pasar el cursor, blanca
-              className="focus-ring relative z-[60] flex h-11 items-center gap-2 rounded-full bg-fg px-4 text-[14px] font-medium text-on-fg transition-colors duration-200 hover:bg-bg hover:text-fg lg:hidden"
+              className="focus-ring relative z-[60] flex h-11 items-center gap-2 rounded-full bg-fg px-4 text-[14px] font-medium text-on-fg transition-colors duration-200 hover:bg-bg hover:text-fg xl:hidden"
             >
               <span aria-hidden className="relative block h-3 w-4">
                 <span className={cn("absolute left-0 top-0 h-[2px] w-4 rounded bg-current transition-transform duration-300", abierto && "translate-y-[5px] rotate-45")} />
@@ -149,7 +164,7 @@ export function Encabezado() {
         aria-label="Menú"
         inert={!abierto}
         className={cn(
-          "seccion-verde fixed inset-0 z-[55] flex flex-col overflow-hidden transition-[transform,opacity] duration-500 ease-(--ease-os) lg:hidden",
+          "seccion-verde fixed inset-0 z-[55] flex flex-col overflow-hidden transition-[transform,opacity] duration-500 ease-(--ease-os) xl:hidden",
           abierto ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-full opacity-0",
         )}
       >
@@ -182,6 +197,17 @@ export function Encabezado() {
               </li>
             ))}
           </ul>
+          <p
+            aria-disabled="true"
+            className={cn(
+              "flex items-center justify-between rounded-[24px] bg-bg/60 px-4 py-4 transition-[transform,opacity] duration-500 ease-(--ease-os)",
+              abierto ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0",
+            )}
+            style={{ transitionDelay: abierto ? "340ms" : "0ms" }}
+          >
+            <span className="text-[20px] font-bold leading-tight tracking-[-0.02em]">Mi Poku Empresa</span>
+            <span className="rounded-full bg-fg px-3 py-1 text-[12px] font-medium text-on-fg">Pronto</span>
+          </p>
           <div
             className={cn("flex flex-wrap gap-2 transition-opacity duration-500", abierto ? "opacity-100" : "opacity-0")}
             style={{ transitionDelay: abierto ? "360ms" : "0ms" }}
@@ -236,7 +262,7 @@ function MenuFunciones({ ruta, sobreOscuro }: { ruta: string; sobreOscuro: boole
         aria-haspopup="true"
         onClick={() => setCerrado(true)}
         className={cn(
-          "focus-ring flex items-center gap-1.5 rounded-full px-4 py-2.5 text-[16px] transition-colors aria-[current=page]:font-medium xl:px-5 xl:text-[17px]",
+          "focus-ring flex items-center gap-1.5 rounded-full px-3 py-2.5 text-[15px] transition-colors aria-[current=page]:font-medium xl:px-5 xl:text-[17px]",
           sobreOscuro ? "hover:bg-on-fg/15 aria-[current=page]:bg-on-fg/15" : "hover:bg-card aria-[current=page]:bg-card",
         )}
       >
