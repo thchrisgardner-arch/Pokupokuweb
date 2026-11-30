@@ -130,7 +130,7 @@ export function HistoriaDia({ cual }: { cual: "tiendas" | "servicios" }) {
                   activo >= i ? "scale-110 bg-[var(--char-cobalt)]" : "bg-line-strong",
                 )}
               />
-              <div className={cn("transition-opacity duration-500 lg:opacity-50", activo === i && "lg:opacity-100")}>
+              <div>
                 <p className="num text-[18px] font-bold text-[var(--char-cobalt-ink)]">{m.hora}</p>
                 <h2 className="mt-2 text-[clamp(28px,3.8vw,52px)] font-bold leading-[1.04] tracking-[-0.03em]">{m.titulo}</h2>
                 <p className="mt-3 max-w-[44ch] text-[17px] leading-relaxed text-muted">{m.texto}</p>

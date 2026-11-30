@@ -7,7 +7,7 @@
  * La vista previa la da el intérprete REAL del negocio (sincronizado de la app): nunca muestra algo que la
  * app no entienda. Con movimiento reducido: las 4 frases ya resueltas, en lista.
  */
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Check } from "lucide-react";
 import { interpretarNegocio, resumenPropuesta } from "@/lib/negocio/captura/interpretar";
 import { Iphone } from "~/dispositivos/Iphone";
@@ -79,7 +79,8 @@ function useEscritura(frases: string[], activo: boolean) {
       }, 1100);
     return () => clearTimeout(t);
   }, [activo, fase, n, frase]);
-  return { texto: frase.slice(0, n), vista: fase === "escribiendo" ? null : vistaPrevia(frase), listo: fase === "listo", indice: i % frases.length };
+  const entendido = useMemo(() => vistaPrevia(frase), [frase]);
+  return { texto: frase.slice(0, n), vista: fase === "escribiendo" ? null : entendido, listo: fase === "listo", indice: i % frases.length };
 }
 
 function PantallaEscribe({ vende, captura }: { vende: Vende; captura: { texto?: string; vista?: string | null; listo?: boolean } }) {
@@ -105,6 +106,8 @@ export function EscribeNegocio() {
   const visible = useEnPantalla(caja, "0px");
   const frases = NEGOCIOS[vende].frases;
   const e = useEscritura(frases, visible && !reducido);
+  // Lo entendido de cada frase se calcula una vez por negocio, no en cada letra que se escribe
+  const previas = useMemo(() => frases.map(vistaPrevia), [frases]);
 
   return (
     <section aria-labelledby="escribe-negocio" className="overflow-hidden bg-fg py-24 text-on-fg md:py-36">
@@ -128,15 +131,15 @@ export function EscribeNegocio() {
               >
                 <span className="font-medium">«{f}»</span>
                 <span className="inline-flex items-center gap-1.5 text-on-fg/75">
-                  <Check size={15} aria-hidden className="text-[var(--char-cobalt)]" /> {vistaPrevia(f)}
+                  <Check size={15} aria-hidden className="text-[var(--char-cobalt)]" /> {previas[k]}
                 </span>
               </li>
             ))}
           </ul>
         </div>
         <div ref={caja} className="mx-auto w-[min(78vw,360px)] text-fg">
-          <Iphone etiqueta={`Escribe como hablas en el celular: «${frases[0]}» se anota como ${vistaPrevia(frases[0])}`}>
-            <PantallaEscribe vende={vende} captura={reducido ? { texto: frases[0], vista: vistaPrevia(frases[0]), listo: true } : e} />
+          <Iphone etiqueta={`Escribe como hablas en el celular: «${frases[0]}» se anota como ${previas[0]}`}>
+            <PantallaEscribe vende={vende} captura={reducido ? { texto: frases[0], vista: previas[0], listo: true } : e} />
           </Iphone>
         </div>
       </div>

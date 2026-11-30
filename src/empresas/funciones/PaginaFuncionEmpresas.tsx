@@ -139,7 +139,7 @@ export function PaginaFuncionEmpresas({ slug }: { slug: string }) {
       <section aria-labelledby="funcion-titulo" className="seccion-verde overflow-hidden pb-16 pt-[140px] md:pb-24 md:pt-[170px]">
         <div className="contenedor grid items-center gap-12 lg:grid-cols-[1.2fr_1fr]">
           <div>
-            <p className="inline-flex rounded-full bg-fg/10 px-3 py-1 text-[13px] font-bold">Funciones</p>
+            <p className="inline-flex rounded-full bg-bg px-3 py-1 text-[13px] font-bold">Funciones</p>
             <h1 id="funcion-titulo" className="sr-only">
               {f.nombre}: {f.linea}
             </h1>

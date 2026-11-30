@@ -15,10 +15,10 @@ export function PaginaCalculadora({ slug }: { slug: string }) {
       <section aria-labelledby="calc-titulo" className="seccion-verde pb-14 pt-[140px] md:pt-[170px]">
         <div className="contenedor grid items-end gap-8 md:grid-cols-[1.5fr_1fr]">
           <div>
-            <Link href={NAV_EMPRESAS.calculadoras.href} className="focus-ring inline-flex rounded-full bg-fg/10 px-3 py-1 text-[13px] font-bold">
+            <Link href={NAV_EMPRESAS.calculadoras.href} className="focus-ring inline-flex rounded-full bg-bg px-3 py-1 text-[13px] font-bold">
               Calculadoras gratis
             </Link>
-            <h1 id="calc-titulo" className="titular mt-5 text-[clamp(30px,6.4vw,104px)] hyphens-auto break-words">
+            <h1 id="calc-titulo" className="titular mt-5 text-[clamp(28px,6.4vw,104px)] break-words">
               {c.titulo}
             </h1>
             <p className="mt-5 max-w-[44ch] text-[clamp(18px,1.8vw,24px)] font-medium">{c.pregunta}</p>

@@ -89,7 +89,7 @@ export function RecorridoEmpresas() {
               data-indice={i}
               className="grid items-center gap-8 md:grid-cols-[1fr_minmax(0,320px)] lg:min-h-[80vh] lg:grid-cols-1"
             >
-              <div className={cn("transition-opacity duration-500", "lg:opacity-50", activo === i && "lg:opacity-100")}>
+              <div>
                 <p className="num text-[15px] font-bold text-muted">
                   <span className="text-fg">0{i + 1}</span>/05
                 </p>

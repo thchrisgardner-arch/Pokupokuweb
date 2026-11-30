@@ -418,3 +418,48 @@ Las horas son de trabajo efectivo. Cada fase termina con capturas (390 y 1440 px
 4. **Llave de Tuerca:** ¿accesorio solo del sitio o se agrega al clóset de la app?
 5. **Política de la lista de acceso anticipado:** ¿agrego la sección a `/politica-de-privacidad`? Te paso el borrador para aprobar.
 6. **En celular,** dentro de `/empresas`, ¿la barra «Probar el demo» reemplaza al botón de WhatsApp? Recomiendo que sí.
+
+---
+
+## 11. Estado al cerrar W1–W4 (29/11/2026)
+
+Hecho de corrido, sin pausas entre fases, como pediste. Todo está en commits locales y **sin subir**.
+
+### Decisiones que tomé por defecto (revísalas)
+
+| # | Decisión | Qué hice |
+|---|---|---|
+| 1 | Modo temporada / Carnaval | No existe como modo en la app. Sí existe «Varios locales» con el **Puesto del Carnaval** en el demo de la tienda. En «Para tiendas» se cuenta así, como un local aparte con su propia caja. |
+| 2 | Check-in del equipo | No lo encontré en el código, así que no aparece en ninguna página. |
+| 3 | SEO antes del lanzamiento | Opción (b): solo se indexan las calculadoras y Seguridad. El resto lleva `noindex`, y el sitemap se amplía solo cuando `EMPRESAS_LANZADO = true`. |
+| 4 | Llave de Tuerca | Accesorio SVG propio del sitio (en `LoaderEmpresas.tsx`), con los tokens del arte. No se tocó el clóset de la app. |
+| 5 | Política de la lista | La política personal no se tocó. Hay una página aparte, `/empresas/acceso-anticipado/datos`, con un texto base marcado [CONFIRMAR] (razón social, NIT y fecha). |
+| 6 | Celular | Dentro de `/empresas`, la barra fija «Probar el demo» reemplaza al botón de WhatsApp. |
+
+### Verificación
+
+- **Sitio personal:** idéntico en 19 de las 20 capturas (390 y 1440 px).
+  - La otra (inicio a 390 px) difiere en 43 píxeles dentro del mockup animado del hero: la frase que se está escribiendo queda un instante más adelante o más atrás. No hay ningún cambio de diseño.
+  - Único cambio a propósito: «Mi Poku Empresa · Pronto» ahora lleva a `/empresas`.
+- **Pruebas:** `npm test` corre 120 pruebas y todas pasan:
+  - 49 de las calculadoras de la app.
+  - 52 del intérprete del negocio.
+  - 8 de las frases de «Escribe como hablas».
+  - 11 propias de las calculadoras web.
+- **Calidad del código:** `tsc`, `eslint` y `next build` sin errores.
+- **Accesibilidad (axe, WCAG 2.1 AA):** las páginas de empresas pasan, con dos excepciones:
+  - Avisos que solo existen en desarrollo, por los envoltorios de `<Confirmar>` (en producción no salen).
+  - `nested-interactive` en `BarrasPastilla`, que es un componente de la app: hay que corregirlo allá, porque viene sincronizado.
+- **Lighthouse (build de producción, en este equipo):**
+  - Escritorio: 95–98 de rendimiento y 100 de accesibilidad.
+  - Celular: 55–76 de rendimiento, con mucha variación entre corridas. El inicio personal da 66–68 en este mismo equipo, así que la meta de 90 no se puede comprobar aquí. Hay que medirlo en el sitio publicado (PageSpeed).
+  - La calculadora de precio es la más pesada en celular (62).
+  - SEO da 63 en las páginas con `noindex`, por la decisión 3.
+
+### Pendiente
+
+- Confirmar los textos marcados [CONFIRMAR]: precios, preguntas de facturación, modo sin conexión, tratamiento de datos (borrador de la app) y la página de datos de la lista.
+- Poner `NEXT_PUBLIC_APP_URL` y `NEXT_PUBLIC_WHATSAPP` en Vercel y hacer Redeploy. Sin ellas, «Probar el demo» y el formulario no abren nada.
+- ¿El demo acepta un parámetro para abrir directamente la tienda o el estudio? Hoy los dos botones abren el demo general.
+- Rendimiento en celular: medir en producción y, si hace falta, cargar más tarde las secciones de abajo.
+- Comparar cada mockup con la app abierta en el demo (W4 del plan): los mockups usan los datos y las piezas reales, pero no los revisé uno por uno contra la app en vivo.

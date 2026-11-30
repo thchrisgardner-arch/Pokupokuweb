@@ -58,7 +58,7 @@ export default function Precios() {
               </li>
             ))}
           </ul>
-          <div className="relative mt-8 overflow-x-auto rounded-[28px] bg-card">
+          <div tabIndex={0} role="region" aria-label="Qué incluye cada plan (se puede desplazar)" className="focus-ring relative mt-8 overflow-x-auto rounded-[28px] bg-card">
             <table className="w-full min-w-[560px] text-left text-[15px]">
               <caption className="sr-only">Qué incluye cada plan</caption>
               <thead>

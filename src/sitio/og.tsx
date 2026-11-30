@@ -46,7 +46,10 @@ export function imagenOg({
   fondo = "var(--color-brand)",
   tinta = "var(--color-fg)",
   personajes,
+  marca = "Poku Poku",
 }: {
+  /** Nombre que va abajo (el subsitio de empresas usa NOMBRE_EMPRESAS) */
+  marca?: string;
   titulo: string;
   antetitulo: string;
   fondo?: string;
@@ -60,7 +63,7 @@ export function imagenOg({
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: solo ? 660 : 1072, gap: solo ? 0 : 36 }}>
           <div style={{ display: "flex", fontSize: 28, fontWeight: 700, letterSpacing: 1, textTransform: "uppercase", opacity: 0.75 }}>{antetitulo}</div>
           <div style={{ display: "flex", fontSize: solo ? 104 : 80, fontWeight: 900, lineHeight: 0.92, letterSpacing: -4, textTransform: "uppercase" }}>{titulo}</div>
-          <div style={{ display: "flex", fontSize: 30, fontWeight: 700 }}>Poku Poku</div>
+          <div style={{ display: "flex", fontSize: 30, fontWeight: 700 }}>{marca}</div>
         </div>
         {solo ? (
           // eslint-disable-next-line @next/next/no-img-element

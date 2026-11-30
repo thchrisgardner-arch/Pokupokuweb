@@ -8,7 +8,8 @@ import { VendeProvider } from "~/empresas/inicio/Vende";
 import { HeroEmpresas } from "~/empresas/inicio/Hero";
 import { EscribeNegocio, QueVendes } from "~/empresas/inicio/Escribe";
 import { CobraSinPerseguir, HoyTeToca } from "~/empresas/inicio/HoyCobra";
-import { AdelantoCalculadoras, CierreEmpresas, EquipoRoles, GraficasEnVivo, SeguridadFrase } from "~/empresas/inicio/Secciones";
+import { CierreEmpresas, EquipoRoles, GraficasEnVivo } from "~/empresas/inicio/Secciones";
+import { AdelantoCalculadoras, SeguridadFrase } from "~/empresas/inicio/SeccionesServidor";
 
 export const metadata: Metadata = {
   title: { absolute: `${NOMBRE_EMPRESAS} · Tu negocio en orden, poku a poku` },
@@ -38,9 +39,7 @@ export default function InicioEmpresas() {
           <GraficasEnVivo />
         </Suspense>
       </VendeProvider>
-      <Suspense>
-        <AdelantoCalculadoras />
-      </Suspense>
+      <AdelantoCalculadoras />
       <Suspense>
         <EquipoRoles />
       </Suspense>

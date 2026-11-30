@@ -13,3 +13,8 @@ token con opacidad o mezcla. Esta es la lista completa; nada fuera de ella.
 | `bg-fg/35`, `bg-fg/30` | `--color-fg` con opacidad | Fondo oscurecido detrás de la captura rápida (igual que el modal de la app) |
 | Base del MacBook | degradado entre `--color-elev` y `--color-line-strong` | Aluminio |
 | Texto secundario en secciones verdes | `--color-fg` al 78 % | `--color-muted` sobre `--color-brand` no llega a contraste AA |
+
+## Subsitio Empresas
+
+- `src/empresas/demo.ts`: datos de los mockups tomados del demo de la app (`lib/negocio/demo.ts`): negocios, clientes, fiados, cobros, proveedores y personas por rol. Las cifras de ventas del día y de la semana son ilustrativas, porque el demo de la app las genera al abrir. Si el demo cambia nombres o cifras, actualizar aquí.
+- `[data-sitio="empresas"]` en `globals.css`: mismos tokens de acento y de estado que `[data-espacio="negocio"]` de la app (cobalto y semáforo). El negro de la app al 88 % sobre cobalto (4,86:1) reemplaza al 78 %, que no llega a AA.

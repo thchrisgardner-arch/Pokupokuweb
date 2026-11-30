@@ -112,7 +112,7 @@ export function EncabezadoEmpresas() {
       >
         {/* Franja: volver al sitio personal y acceso anticipado */}
         <div className={cn("contenedor flex h-9 items-center justify-between text-[13px]", abierto && "invisible")}>
-          <EnlaceSitio href="/" hacia="personal" className="focus-ring inline-flex items-center gap-1.5 rounded-full py-1 pr-2 opacity-80 transition-opacity hover:opacity-100">
+          <EnlaceSitio href="/" hacia="personal" className="focus-ring inline-flex items-center gap-1.5 rounded-full py-1 pr-2 font-medium underline-offset-4 hover:underline">
             <ArrowLeft size={14} aria-hidden /> Poku Poku personal
           </EnlaceSitio>
           <Link href={RUTA_ACCESO} className="focus-ring hidden items-center gap-1 rounded-full py-1 pl-2 font-medium underline-offset-4 hover:underline sm:inline-flex">
@@ -204,14 +204,14 @@ export function EncabezadoEmpresas() {
               <ul className="mt-2.5 flex flex-wrap gap-2">
                 {g.items.map((f) => (
                   <li key={f.href}>
-                    <Link href={f.href} onClick={cerrar} aria-current={actual(f.href) && "page"} className="focus-ring inline-flex rounded-full bg-fg/10 px-4 py-2.5 text-[15px] font-medium aria-[current=page]:bg-fg aria-[current=page]:text-on-fg">
+                    <Link href={f.href} onClick={cerrar} aria-current={actual(f.href) && "page"} className="focus-ring inline-flex rounded-full bg-bg px-4 py-2.5 text-[15px] font-medium aria-[current=page]:bg-fg aria-[current=page]:text-on-fg">
                       {f.label}
                     </Link>
                   </li>
                 ))}
                 {k === 1 ? (
                   <li>
-                    <Link href={NAV_EMPRESAS.preguntas.href} onClick={cerrar} className="focus-ring inline-flex rounded-full bg-fg/10 px-4 py-2.5 text-[15px] font-medium">
+                    <Link href={NAV_EMPRESAS.preguntas.href} onClick={cerrar} className="focus-ring inline-flex rounded-full bg-bg px-4 py-2.5 text-[15px] font-medium">
                       Preguntas
                     </Link>
                   </li>

@@ -19,7 +19,7 @@ export default function Calculadoras() {
       <section aria-labelledby="calculadoras" className="seccion-verde pb-16 pt-[140px] md:pt-[170px]">
         <div className="contenedor grid items-end gap-8 md:grid-cols-[1.6fr_1fr]">
           <div>
-            <h1 id="calculadoras" className="titular text-[clamp(48px,8.6vw,140px)]">
+            <h1 id="calculadoras" className="titular text-[clamp(40px,8.6vw,140px)]">
               Calculadoras
               <br />
               gratis.

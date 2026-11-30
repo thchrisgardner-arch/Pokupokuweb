@@ -22,7 +22,10 @@ const informe = {};
 for (const ruta of rutas) {
   for (const ancho of [375, 1440]) {
     const ctx = await b.newContext({ viewport: { width: ancho, height: 900 } });
-    await ctx.addInitScript(() => sessionStorage.setItem("poku-loader-visto", "1"));
+    await ctx.addInitScript(() => {
+      sessionStorage.setItem("poku-loader-visto", "1");
+      sessionStorage.setItem("poku-empresas-loader-visto", "1");
+    });
     const p = await ctx.newPage();
     await p.goto(base + ruta, { waitUntil: "load" });
     await p.waitForTimeout(1500);

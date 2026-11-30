@@ -85,7 +85,7 @@ export default function Seguridad() {
             solo lo suyo.
           </h2>
           <p className="mt-5 max-w-[48ch] text-[clamp(17px,1.5vw,20px)] leading-relaxed text-on-fg/75">Los mismos permisos que usa la app. La base de datos los aplica: aunque alguien cambie la pantalla, no ve lo que su rol no puede ver.</p>
-          <div className="relative mt-10 overflow-x-auto rounded-[28px] bg-bg text-fg">
+          <div tabIndex={0} role="region" aria-label="Tabla de permisos por rol (se puede desplazar)" className="focus-ring relative mt-10 overflow-x-auto rounded-[28px] bg-bg text-fg">
             <table className="w-full min-w-[560px] text-left text-[15px]">
               <caption className="sr-only">Qué puede hacer cada rol</caption>
               <thead>

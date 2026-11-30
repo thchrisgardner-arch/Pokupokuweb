@@ -169,7 +169,8 @@ export function CobraSinPerseguir() {
               </Burbuja>
               {p === 2 ? (
                 <Burbuja visible>
-                  <span className="inline-flex gap-1" aria-label="escribiendo">
+                  <span className="sr-only">Escribiendo</span>
+                  <span className="inline-flex gap-1" aria-hidden>
                     {[0, 1, 2].map((k) => (
                       <span key={k} className="h-2 w-2 animate-bounce rounded-full bg-fg/50" style={{ animationDelay: `${k * 120}ms` }} />
                     ))}
