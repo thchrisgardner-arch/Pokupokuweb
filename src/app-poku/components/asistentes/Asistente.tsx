@@ -1,6 +1,6 @@
 "use client";
 
-// Copiado de la app Poku Poku (src/components/asistentes/Asistente.tsx, commit 34fa3d0). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/components/asistentes/Asistente.tsx, commit a8db74e). No editar aquí: npm run sincronizar
 import "./asistentes.css";
 import { useCallback, useEffect, useId, useRef, useState, type RefObject } from "react";
 import { cn } from "@/utils/cn";

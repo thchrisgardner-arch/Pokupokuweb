@@ -18,8 +18,11 @@ declare global {
   }
 }
 
+/** El subsitio de empresas tiene su propio loader y su propia "primera visita" (clave aparte) */
+export const CLAVE_SESION_EMPRESAS = "poku-empresas-loader-visto";
+
 /** Script que va en <head>: decide si se muestra el loader antes del primer pintado */
-export const SCRIPT_LOADER = `(function(){var d=document.documentElement,v="no";try{if(!sessionStorage.getItem("${CLAVE_SESION}"))v="si"}catch(e){}d.dataset.loader=v;if(v==="si")d.classList.add("cargando")})();`;
+export const SCRIPT_LOADER = `(function(){var d=document.documentElement,v="no",k=location.pathname.indexOf("/empresas")===0?"${CLAVE_SESION_EMPRESAS}":"${CLAVE_SESION}";try{if(!sessionStorage.getItem(k))v="si"}catch(e){}d.dataset.loader=v;if(v==="si")d.classList.add("cargando")})();`;
 
 export function marcarEntrada() {
   window.__pokuEntrada = true;

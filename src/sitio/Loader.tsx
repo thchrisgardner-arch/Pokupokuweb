@@ -30,7 +30,7 @@ export function Loader() {
   // En el servidor siempre se dibuja (el CSS lo esconde antes de pintar si no toca); en el cliente, según el script de <head>
   const toca = useSyncExternalStore(
     () => () => {},
-    () => document.documentElement.dataset.loader === "si",
+    () => document.documentElement.dataset.loader === "si" && !window.__pokuEntrada,
     () => true,
   );
   const [terminado, setTerminado] = useState(false);
@@ -41,7 +41,8 @@ export function Loader() {
 
   useEffect(() => {
     const html = document.documentElement;
-    if (html.dataset.loader !== "si") return;
+    // Al volver desde /empresas (navegación interna) el sitio ya entró: no hay loader
+    if (html.dataset.loader !== "si" || window.__pokuEntrada) return;
     try {
       sessionStorage.setItem(CLAVE_SESION, "1");
     } catch {}

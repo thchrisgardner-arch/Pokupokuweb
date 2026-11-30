@@ -3,12 +3,9 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { MotionProvider } from "~/motion/MotionProvider";
 import { SCRIPT_LOADER } from "~/motion/entrada";
-import { Encabezado } from "~/sitio/Encabezado";
-import { Pie } from "~/sitio/Pie";
-import { WhatsApp } from "~/sitio/WhatsApp";
-import { Loader } from "~/sitio/Loader";
 import { URL_SITIO } from "~/sitio/seo";
 import { TransicionPersonajes } from "~/personajes/Transicion";
+import { TransicionSitios } from "~/empresas/marco/Barrido";
 
 // Inter, la de la App, en su versión variable: un solo archivo trae todos los pesos (400 a 900)
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
@@ -40,13 +37,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="min-h-dvh">
         <MotionProvider>
-          <TransicionPersonajes>
-            <Loader />
-            <Encabezado />
-            <div id="contenido">{children}</div>
-            <Pie />
-            <WhatsApp />
-          </TransicionPersonajes>
+          {/* El marco (loader, header, pie) lo pone cada sitio: (personal)/layout.tsx y empresas/layout.tsx */}
+          <TransicionSitios>
+            <TransicionPersonajes>{children}</TransicionPersonajes>
+          </TransicionSitios>
         </MotionProvider>
       </body>
     </html>

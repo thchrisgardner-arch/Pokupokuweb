@@ -1,4 +1,4 @@
-// Copiado de la app Poku Poku (src/lib/asistentes/tipos.ts, commit 34fa3d0). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/lib/asistentes/tipos.ts, commit a8db74e). No editar aquí: npm run sincronizar
 /** Tipos base de los asistentes de Poku Poku. */
 
 export const ASISTENTE_IDS = ["centavo", "brote", "tuerca", "tic", "cima", "antojo"] as const;

@@ -250,3 +250,37 @@ html.cargando {
     margin-inline: 0;
   }
 }
+
+/* ═════════════ Subsitio Empresas (paleta Cobalto) ═════════════
+   Igual que la app con [data-espacio="negocio"]: misma base (tinta, crema, canvas), solo cambia el acento.
+   Todo vive bajo [data-sitio="empresas"] (lo pone app/empresas/layout.tsx): el sitio personal no cambia.
+   Texto sobre cobalto: siempre --char-ink (5,32:1); sobre cobalto suave: --char-cobalt-ink.
+   ══════════════════════════════════════════════════════════════ */
+[data-sitio="empresas"] {
+  --color-brand: var(--char-cobalt);
+  --color-accent: var(--char-cobalt);
+  --color-brand-soft: var(--char-cobalt-ink);
+  --serie-1: var(--char-cobalt);
+  /* Semáforo de cartera (los mismos de la app): solo para estados, siempre con texto o ícono */
+  --status-ok: #1fa34a;
+  --status-ok-soft: #dcf5e0;
+  --status-ok-ink: #17692a;
+  --status-warn: #f2a900;
+  --status-warn-soft: #ffefc2;
+  --status-warn-ink: #7a5200;
+  --status-late: #ff5a4e;
+  --status-late-soft: #ffe1de;
+  --status-late-ink: #a32018;
+}
+/* El negro al 78 % no llega a AA sobre el cobalto (4,27:1): al 88 % sí (4,86:1) */
+[data-sitio="empresas"] .seccion-verde .text-muted {
+  color: color-mix(in oklab, var(--color-fg) 88%, transparent);
+}
+[data-sitio="empresas"] .seccion-verde .card .text-muted {
+  color: var(--color-muted);
+}
+/* Cobalto suave con su tinta (tarjetas y bandas secundarias) */
+.seccion-cobalto-suave {
+  background: var(--char-cobalt-soft);
+  color: var(--char-cobalt-ink);
+}

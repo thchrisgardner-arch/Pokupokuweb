@@ -10,7 +10,7 @@
  * apunta ahí, por eso los imports de la app funcionan sin cambios). No se editan a mano.
  */
 import { execSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -37,7 +37,29 @@ const ARCHIVOS = [
   "utils/dates.ts",
   "utils/money.ts",
   "utils/teclado.ts",
+  // Subsitio Empresas: gráficas, «Escribe como hablas» del negocio, permisos por rol y calculadoras
+  ...listar("components/graficas", (n) => n !== "calculos.test.ts"),
+  "lib/negocio/tipos.ts",
+  "lib/negocio/permisos.ts",
+  "lib/negocio/cartera.ts",
+  "lib/negocio/fiado.ts",
+  "lib/negocio/captura/interpretar.ts",
+  "lib/negocio/captura/interpretar.test.ts",
+  ...listar("lib/calculadoras"),
 ];
+
+/** Archivos de una carpeta de la app (sin subcarpetas) */
+function listar(carpeta, filtro = () => true) {
+  const dir = join(app, "src", carpeta);
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir)
+    .filter((n) => /\.(tsx?|css)$/.test(n) && filtro(n))
+    .sort()
+    .map((n) => `${carpeta}/${n}`);
+}
+
+/** Rutas que cambian al copiar (el JSON de parámetros queda en src/app-poku/datos/) */
+const REESCRIBIR = [["../../../supabase/datos/parametros-legales.json", "../../datos/parametros-legales.json"]];
 
 if (!existsSync(join(app, "src", "app", "globals.css"))) {
   console.error(`No encontré la app en ${app}. Indica la ruta con POKU_APP_DIR.`);
@@ -59,6 +81,7 @@ const aviso = (ruta, css) =>
 for (const ruta of ARCHIVOS) {
   const origen = join(app, "src", ruta);
   let texto = readFileSync(origen, "utf8");
+  for (const [de, a] of REESCRIBIR) texto = texto.replaceAll(de, a);
   const css = ruta.endsWith(".css");
   // "use client" tiene que seguir siendo la primera línea
   const directiva = texto.match(/^\s*["']use client["'];?\s*\n/);
@@ -68,6 +91,10 @@ for (const ruta of ARCHIVOS) {
   mkdirSync(dirname(salida), { recursive: true });
   writeFileSync(salida, texto);
 }
+
+/* ── Parámetros legales: fuente única de las calculadoras, igual que en la app ── */
+mkdirSync(join(destino, "datos"), { recursive: true });
+writeFileSync(join(destino, "datos", "parametros-legales.json"), readFileSync(join(app, "supabase", "datos", "parametros-legales.json"), "utf8"));
 
 /* ── Tokens: se extraen de globals.css por marcadores ── */
 const globals = readFileSync(join(app, "src", "app", "globals.css"), "utf8").replace(/\r\n/g, "\n");
@@ -106,7 +133,7 @@ writeFileSync(join(destino, "tokens.css"), tokens);
 
 writeFileSync(
   join(destino, "ORIGEN.json"),
-  JSON.stringify({ app: relative(raiz, app).split("\\").join("/"), commit, fecha: new Date().toISOString(), archivos: [...ARCHIVOS, "tokens.css (de app/globals.css)"] }, null, 2) + "\n",
+  JSON.stringify({ app: relative(raiz, app).split("\\").join("/"), commit, fecha: new Date().toISOString(), archivos: [...ARCHIVOS, "tokens.css (de app/globals.css)", "datos/parametros-legales.json (de supabase/datos)"] }, null, 2) + "\n",
 );
 
 console.log(`Listo: ${ARCHIVOS.length + 1} archivos de la app (commit ${commit}) en src/app-poku/`);

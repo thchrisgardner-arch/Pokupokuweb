@@ -9,3 +9,4 @@ next-env.d.ts
 
 # Capturas y videos de revisión de fases (se generan con scripts/capturas.mjs)
 /docs/fase*/
+/docs/empresas-*/

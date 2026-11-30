@@ -16,6 +16,8 @@ import { ORDEN_PERSONAJES, Personaje } from "~/personajes/Personaje";
 import { AYUDA, FUNCIONES, NAV_PRINCIPAL } from "./rutas";
 import { FICHAS } from "~/personajes/fichas";
 import type { AsistenteId } from "@/lib/asistentes/tipos";
+import { EnlaceSitio } from "~/empresas/marco/Barrido";
+import { EMPRESAS_LANZADO } from "~/empresas/config";
 
 /** Menú del celular: las cuatro secciones principales como tarjetas con su personaje */
 const MENU_TARJETAS: { href: string; label: string; pista: string; personaje: AsistenteId }[] = [
@@ -25,21 +27,26 @@ const MENU_TARJETAS: { href: string; label: string; pista: string; personaje: As
   { href: "/instalar", label: "Instalar", pista: "En un minuto", personaje: "centavo" },
 ];
 
-export /** «Mi Poku Empresa»: todavía sin página, se muestra con la etiqueta «Pronto» y no lleva a ningún lado */
+/** «Mi Poku Empresa»: lleva al subsitio de empresas con el barrido a cobalto; con «Pronto» hasta el lanzamiento */
 function MiPokuEmpresa({ sobreOscuro }: { sobreOscuro: boolean }) {
   return (
-    <span
-      aria-disabled="true"
-      title="Muy pronto"
-      className="flex cursor-default items-center gap-2 rounded-full px-3 py-2.5 text-[15px] xl:px-5 xl:text-[17px]"
+    <EnlaceSitio
+      href="/empresas"
+      hacia="empresas"
+      className={cn(
+        "focus-ring flex items-center gap-2 rounded-full px-3 py-2.5 text-[15px] transition-colors xl:px-5 xl:text-[17px]",
+        sobreOscuro ? "hover:bg-on-fg/15" : "hover:bg-card",
+      )}
     >
       Mi Poku Empresa
-      <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-medium", sobreOscuro ? "bg-on-fg text-fg" : "bg-fg text-on-fg")}>Pronto</span>
-    </span>
+      {EMPRESAS_LANZADO ? null : (
+        <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-medium", sobreOscuro ? "bg-on-fg text-fg" : "bg-fg text-on-fg")}>Pronto</span>
+      )}
+    </EnlaceSitio>
   );
 }
 
-function Logo({ onClick }: { onClick?: () => void }) {
+export function Logo({ onClick }: { onClick?: () => void }) {
   return (
     <Link href="/" onClick={onClick} className="focus-ring flex items-center gap-2.5 rounded-full" aria-label="Poku Poku, inicio">
       <Isotipo size={48} className="h-auto w-[40px] md:w-[48px]" />
@@ -116,7 +123,7 @@ export function Encabezado() {
           <nav aria-label="Principal" className="hidden items-center gap-1 xl:flex">
             {NAV_PRINCIPAL.map((n) =>
               n.href === "/funciones" ? (
-                <MenuFunciones key={n.href} ruta={ruta} sobreOscuro={sobreOscuro} />
+                <MenuDesplegable key={n.href} ruta={ruta} sobreOscuro={sobreOscuro} href="/funciones" label="Funciones" items={FUNCIONES} pie="Ver todas las funciones" />
               ) : (
               <Link
                 key={n.href}
@@ -197,17 +204,19 @@ export function Encabezado() {
               </li>
             ))}
           </ul>
-          <p
-            aria-disabled="true"
+          <EnlaceSitio
+            href="/empresas"
+            hacia="empresas"
+            onClick={cerrar}
             className={cn(
-              "flex items-center justify-between rounded-[24px] bg-bg/60 px-4 py-4 transition-[transform,opacity] duration-500 ease-(--ease-os)",
+              "focus-ring flex items-center justify-between rounded-[24px] bg-bg/60 px-4 py-4 transition-[transform,opacity,background-color,color] duration-500 ease-(--ease-os) hover:bg-fg hover:text-on-fg",
               abierto ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0",
             )}
             style={{ transitionDelay: abierto ? "340ms" : "0ms" }}
           >
             <span className="text-[20px] font-bold leading-tight tracking-[-0.02em]">Mi Poku Empresa</span>
-            <span className="rounded-full bg-fg px-3 py-1 text-[12px] font-medium text-on-fg">Pronto</span>
-          </p>
+            {EMPRESAS_LANZADO ? <ArrowUpRight size={18} aria-hidden /> : <span className="rounded-full bg-fg px-3 py-1 text-[12px] font-medium text-on-fg">Pronto</span>}
+          </EnlaceSitio>
           <div
             className={cn("flex flex-wrap gap-2 transition-opacity duration-500", abierto ? "opacity-100" : "opacity-0")}
             style={{ transitionDelay: abierto ? "360ms" : "0ms" }}
@@ -239,8 +248,40 @@ export function Encabezado() {
   );
 }
 
-/** Funciones en escritorio: al pasar el cursor o con el foco se despliega un panel con los seis módulos */
-function MenuFunciones({ ruta, sobreOscuro }: { ruta: string; sobreOscuro: boolean }) {
+interface ItemDesplegable {
+  href: string;
+  label: string;
+  pista: string;
+  personaje: AsistenteId;
+}
+
+/**
+ * Menú desplegable de escritorio (Funciones; en empresas también «Para quién»): al pasar el cursor o con el
+ * foco se despliega un panel con cada elemento, su personaje y una línea.
+ */
+export function MenuDesplegable({
+  ruta,
+  sobreOscuro,
+  href,
+  label,
+  items,
+  pie,
+  activo,
+  claseBoton,
+}: {
+  ruta: string;
+  sobreOscuro: boolean;
+  /** Página índice del grupo; sin ella el disparador es un botón que solo abre el panel */
+  href?: string;
+  label: string;
+  /** Marca el disparador como página actual (por defecto: la ruta empieza por href) */
+  activo?: boolean;
+  /** Clases del disparador, si el sitio usa otro tamaño */
+  claseBoton?: string;
+  items: ItemDesplegable[];
+  /** Enlace final del panel («Ver todas las funciones»); sin él, el panel solo lista */
+  pie?: string;
+}) {
   // Los personajes del panel se montan la primera vez que se abre; Escape o un clic lo cierran
   const [visto, setVisto] = useState(false);
   const [cerrado, setCerrado] = useState(false);
@@ -256,19 +297,30 @@ function MenuFunciones({ ruta, sobreOscuro }: { ruta: string; sobreOscuro: boole
       onKeyDown={(e) => e.key === "Escape" && setCerrado(true)}
       data-cerrado={cerrado || undefined}
     >
-      <Link
-        href="/funciones"
-        aria-current={ruta.startsWith("/funciones") ? "page" : undefined}
-        aria-haspopup="true"
-        onClick={() => setCerrado(true)}
-        className={cn(
-          "focus-ring flex items-center gap-1.5 rounded-full px-3 py-2.5 text-[15px] transition-colors aria-[current=page]:font-medium xl:px-5 xl:text-[17px]",
-          sobreOscuro ? "hover:bg-on-fg/15 aria-[current=page]:bg-on-fg/15" : "hover:bg-card aria-[current=page]:bg-card",
-        )}
-      >
-        Funciones
-        <ChevronDown size={16} aria-hidden className="transition-transform duration-200 group-hover/fn:rotate-180 group-focus-within/fn:rotate-180" />
-      </Link>
+      {(() => {
+        const actual = activo ?? (href ? ruta.startsWith(href) : false);
+        const clase =
+          claseBoton ??
+          cn(
+            "focus-ring flex items-center gap-1.5 rounded-full px-3 py-2.5 text-[15px] transition-colors aria-[current=page]:font-medium xl:px-5 xl:text-[17px]",
+            sobreOscuro ? "hover:bg-on-fg/15 aria-[current=page]:bg-on-fg/15" : "hover:bg-card aria-[current=page]:bg-card",
+          );
+        const contenido = (
+          <>
+            {label}
+            <ChevronDown size={16} aria-hidden className="transition-transform duration-200 group-hover/fn:rotate-180 group-focus-within/fn:rotate-180" />
+          </>
+        );
+        return href ? (
+          <Link href={href} aria-current={actual ? "page" : undefined} aria-haspopup="true" onClick={() => setCerrado(true)} className={clase}>
+            {contenido}
+          </Link>
+        ) : (
+          <button type="button" aria-current={actual ? "page" : undefined} aria-haspopup="true" onClick={abrir} className={cn("cursor-pointer", clase)}>
+            {contenido}
+          </button>
+        );
+      })()}
       {/* El pt-3 hace de puente: el cursor no pierde el panel al bajar */}
       <div
         className={cn(
@@ -280,7 +332,7 @@ function MenuFunciones({ ruta, sobreOscuro }: { ruta: string; sobreOscuro: boole
       >
         <div className="rounded-[28px] bg-canvas p-3 text-fg shadow-[0_24px_60px_-20px_rgb(0_0_0/0.35)] ring-1 ring-line">
           <ul className="grid grid-cols-2 gap-1">
-            {FUNCIONES.map((f) => (
+            {items.map((f) => (
               <li key={f.href}>
                 <Link
                   href={f.href}
@@ -299,13 +351,15 @@ function MenuFunciones({ ruta, sobreOscuro }: { ruta: string; sobreOscuro: boole
               </li>
             ))}
           </ul>
-          <Link
-            href="/funciones"
-            onClick={() => setCerrado(true)}
-            className="focus-ring mt-2 flex items-center justify-between rounded-[20px] bg-fg px-5 py-3.5 text-[15px] font-medium text-on-fg transition-colors duration-200 hover:bg-fg/85"
-          >
-            Ver todas las funciones <ArrowUpRight size={17} aria-hidden />
-          </Link>
+          {pie && href ? (
+            <Link
+              href={href}
+              onClick={() => setCerrado(true)}
+              className="focus-ring mt-2 flex items-center justify-between rounded-[20px] bg-fg px-5 py-3.5 text-[15px] font-medium text-on-fg transition-colors duration-200 hover:bg-fg/85"
+            >
+              {pie} <ArrowUpRight size={17} aria-hidden />
+            </Link>
+          ) : null}
         </div>
       </div>
     </div>

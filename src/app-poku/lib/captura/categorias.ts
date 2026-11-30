@@ -1,4 +1,4 @@
-// Copiado de la app Poku Poku (src/lib/captura/categorias.ts, commit 34fa3d0). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/lib/captura/categorias.ts, commit a8db74e). No editar aquí: npm run sincronizar
 /**
  * Palabras clave → categoría. Se comparan sin tildes y en minúsculas, como palabra completa.
  * Las categorías aprendidas (lo que la persona corrige) tienen prioridad sobre estas.

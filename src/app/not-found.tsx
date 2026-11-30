@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { BotonEnlace } from "~/ui";
 import { PersonajeCliente } from "~/sitio/PersonajeCliente";
+import { MarcoPersonal } from "~/sitio/MarcoPersonal";
 
 export const metadata: Metadata = { title: "Página no encontrada", robots: { index: false } };
 
 // 404: Tic, el del reloj, mirando la hora
+// Está fuera de los grupos de rutas, así que trae el marco del sitio personal
 export default function NoEncontrada() {
   return (
+    <MarcoPersonal>
     <main className="seccion-verde flex min-h-dvh items-center pb-16 pt-[110px]">
       <div className="contenedor grid items-center gap-10 md:grid-cols-[1.2fr_1fr]">
         <div>
@@ -33,5 +36,6 @@ export default function NoEncontrada() {
         </div>
       </div>
     </main>
+    </MarcoPersonal>
   );
 }
