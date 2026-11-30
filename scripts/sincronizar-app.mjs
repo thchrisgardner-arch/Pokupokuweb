@@ -46,6 +46,7 @@ const ARCHIVOS = [
   "lib/negocio/captura/interpretar.ts",
   "lib/negocio/captura/interpretar.test.ts",
   ...listar("lib/calculadoras"),
+  ...listar("components/calculadoras"),
 ];
 
 /** Archivos de una carpeta de la app (sin subcarpetas) */

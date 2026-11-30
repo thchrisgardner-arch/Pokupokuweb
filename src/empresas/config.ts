@@ -53,5 +53,36 @@ export const NAV_EMPRESAS = {
   preguntas: { href: "/empresas/preguntas", label: "Preguntas" },
 } as const;
 
+/**
+ * Planes y precios. TODO por definir: mientras `precio` sea null se muestra «Por definir» y en desarrollo
+ * aparece la marca [CONFIRMAR]. Lo que incluye cada plan también está por confirmar.
+ */
+export interface PlanEmpresas {
+  id: "gratis" | "negocio" | "fundador";
+  nombre: string;
+  para: string;
+  /** Pesos al mes; null = por definir */
+  precio: number | null;
+  nota?: string;
+  destacado?: boolean;
+}
+
+export const PRECIOS_EMPRESAS: PlanEmpresas[] = [
+  { id: "gratis", nombre: "Gratis", para: "Para empezar a ordenar tu negocio", precio: null },
+  { id: "negocio", nombre: "Negocio", para: "Para el negocio con equipo", precio: null, destacado: true },
+  { id: "fundador", nombre: "Precio fundador", para: "Para quienes entren en el acceso anticipado", precio: null, nota: "Solo para la lista de acceso anticipado" },
+];
+
+/** Comparador: qué incluye cada plan (por confirmar) */
+export const COMPARADOR_EMPRESAS: { funcion: string; incluye: Record<PlanEmpresas["id"], boolean | null> }[] = [
+  { funcion: "Ventas, fiados y cobros por WhatsApp", incluye: { gratis: null, negocio: null, fundador: null } },
+  { funcion: "Caja proyectada y pagos", incluye: { gratis: null, negocio: null, fundador: null } },
+  { funcion: "Equipo con roles", incluye: { gratis: null, negocio: null, fundador: null } },
+  { funcion: "Acceso del contador", incluye: { gratis: null, negocio: null, fundador: null } },
+  { funcion: "Inventario y proveedores", incluye: { gratis: null, negocio: null, fundador: null } },
+  { funcion: "Cotizaciones y proyectos", incluye: { gratis: null, negocio: null, fundador: null } },
+  { funcion: "Calculadoras", incluye: { gratis: true, negocio: true, fundador: true } },
+];
+
 /** Las dos frases que siempre están presentes en el subsitio */
 export const FRASES_FIJAS = ["No reemplaza a tu contador.", "No mueve ni guarda tu plata."] as const;
