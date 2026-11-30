@@ -148,7 +148,7 @@ export function PaginaFuncionEmpresas({ slug }: { slug: string }) {
             <p className="mt-4 max-w-[48ch] text-[17px] leading-relaxed text-muted">{f.descripcion}</p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <BotonDemo tamano="lg" />
-              <span className="w-[110px]">
+              <span className="w-[150px] md:w-[170px]">
                 <Personaje id={f.personaje} momento={f.momento} fluido etiqueta={menu?.pista} />
               </span>
             </div>

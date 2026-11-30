@@ -17,7 +17,7 @@ export default function Calculadoras() {
   return (
     <main>
       <section aria-labelledby="calculadoras" className="seccion-verde pb-16 pt-[140px] md:pt-[170px]">
-        <div className="contenedor grid items-end gap-8 md:grid-cols-[1.6fr_1fr]">
+        <div className="contenedor grid items-center gap-8 md:grid-cols-[1.3fr_1fr]">
           <div>
             <h1 id="calculadoras" className="titular text-[clamp(40px,8.6vw,140px)]">
               Calculadoras
@@ -26,7 +26,7 @@ export default function Calculadoras() {
             </h1>
             <p className="mt-6 max-w-[46ch] text-[clamp(17px,1.6vw,21px)] leading-relaxed">Las mismas de la app, funcionando aquí sin registro. Con los valores legales vigentes en Colombia.</p>
           </div>
-          <div className="mx-auto w-[min(44vw,240px)]">
+          <div className="mx-auto w-[min(72vw,340px)] md:w-full md:max-w-[480px]">
             <PersonajeCliente id="centavo" momento="pensativo" etiqueta="Centavo, pensando" />
           </div>
         </div>

@@ -2,9 +2,9 @@
 
 /**
  * Barra superior del subsitio de empresas. Mismo comportamiento que la del sitio personal (se esconde al
- * bajar, vuelve al subir, menú a pantalla completa por debajo de 1280 px) con su propio menú:
- * Inicio, Cómo funciona, Funciones ▾, Para quién ▾, Calculadoras, Seguridad, Precios y «Probar el demo».
- * Arriba, una franja con «← Poku Poku personal» y «Quiero acceso anticipado».
+ * bajar, vuelve al subir, menú a pantalla completa por debajo de 1440 px) con su propio menú:
+ * Cómo funciona, Funciones ▾, Para quién ▾, Calculadoras, Seguridad y Precios (el logo lleva al inicio).
+ * A la derecha, tres CTA: «← Poku Poku personal», «Quiero acceso anticipado» y «Probar el demo».
  */
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -93,7 +93,7 @@ export function EncabezadoEmpresas() {
 
   const cerrar = () => setAbierto(false);
   const claseEnlace =
-    "focus-ring whitespace-nowrap rounded-full px-3 py-2.5 text-[15px] transition-colors hover:bg-fg/10 aria-[current=page]:bg-fg/10 aria-[current=page]:font-medium 2xl:px-4 2xl:text-[16px]";
+    "focus-ring whitespace-nowrap rounded-full px-2 py-2.5 text-[14.5px] transition-colors hover:bg-fg/10 aria-[current=page]:bg-fg/10 aria-[current=page]:font-medium";
   const claseDesplegable = cn(claseEnlace, "flex items-center gap-1.5");
   const actual = (href: string) => (href === "/empresas" ? ruta === href : ruta.startsWith(href)) || undefined;
 
@@ -110,21 +110,10 @@ export function EncabezadoEmpresas() {
           conFondo && !abierto ? "bg-canvas/90" : "bg-transparent",
         )}
       >
-        {/* Franja: volver al sitio personal y acceso anticipado */}
-        <div className={cn("contenedor flex h-9 items-center justify-between text-[13px]", abierto && "invisible")}>
-          <EnlaceSitio href="/" hacia="personal" className="focus-ring inline-flex items-center gap-1.5 rounded-full py-1 pr-2 font-medium underline-offset-4 hover:underline">
-            <ArrowLeft size={14} aria-hidden /> Poku Poku personal
-          </EnlaceSitio>
-          <Link href={RUTA_ACCESO} className="focus-ring hidden items-center gap-1 rounded-full py-1 pl-2 font-medium underline-offset-4 hover:underline sm:inline-flex">
-            Quiero acceso anticipado <ArrowUpRight size={14} aria-hidden />
-          </Link>
-        </div>
-        <div className="contenedor flex h-[64px] items-center justify-between gap-4 whitespace-nowrap md:h-[68px]">
+        <div className="contenedor flex h-[72px] items-center justify-between gap-4 whitespace-nowrap md:h-[80px]">
           <LogoEmpresas onClick={cerrar} />
-          <nav aria-label="Principal" className="hidden items-center gap-0.5 xl:flex">
-            <Link href={NAV_EMPRESAS.inicio.href} aria-current={actual("/empresas") && "page"} className={claseEnlace}>
-              Inicio
-            </Link>
+          {/* Menú completo desde 1440 px (con los tres CTA no cabe antes); por debajo, menú a pantalla completa */}
+          <nav aria-label="Principal" className="hidden items-center min-[1440px]:flex">
             <Link href={NAV_EMPRESAS.comoFunciona.href} aria-current={actual(NAV_EMPRESAS.comoFunciona.href) && "page"} className={claseEnlace}>
               Cómo funciona
             </Link>
@@ -137,14 +126,28 @@ export function EncabezadoEmpresas() {
             ))}
           </nav>
           <div className="flex items-center gap-2">
-            <BotonDemo className="hidden h-12 px-6 text-[16px] sm:inline-flex" />
+            {/* Volver al sitio personal: CTA con borde (tinta sobre cobalto) */}
+            <EnlaceSitio
+              href="/"
+              hacia="personal"
+              aria-label="Volver a Poku Poku personal"
+              className="focus-ring hidden h-11 items-center gap-1.5 rounded-full border-2 border-fg px-4 text-[14px] font-medium transition-colors hover:bg-fg hover:text-on-fg min-[1440px]:inline-flex"
+            >
+              <ArrowLeft size={16} aria-hidden />
+              {/* Texto corto para que el menú y los tres CTA quepan en una línea (el contenedor llega a 1376 px) */}
+              Personal
+            </EnlaceSitio>
+            <BotonEnlace href={RUTA_ACCESO} variante="secondary" magnetico={false} className="hidden h-11 bg-bg px-4 text-[14px] font-medium min-[1440px]:inline-flex">
+              Acceso anticipado
+            </BotonEnlace>
+            <BotonDemo className="hidden h-11 px-5 text-[14px] sm:inline-flex" />
             <button
               ref={botonMenu}
               type="button"
               aria-expanded={abierto}
               aria-controls="menu-empresas"
               onClick={() => setAbierto((a) => !a)}
-              className="focus-ring relative z-[60] flex h-11 items-center gap-2 rounded-full bg-fg px-4 text-[14px] font-medium text-on-fg transition-colors duration-200 hover:bg-bg hover:text-fg xl:hidden"
+              className="focus-ring relative z-[60] flex h-11 items-center gap-2 rounded-full bg-fg px-4 text-[14px] font-medium text-on-fg transition-colors duration-200 hover:bg-bg hover:text-fg min-[1440px]:hidden"
             >
               <span aria-hidden className="relative block h-3 w-4">
                 <span className={cn("absolute left-0 top-0 h-[2px] w-4 rounded bg-current transition-transform duration-300", abierto && "translate-y-[5px] rotate-45")} />
@@ -164,11 +167,11 @@ export function EncabezadoEmpresas() {
         aria-label="Menú"
         inert={!abierto}
         className={cn(
-          "seccion-verde fixed inset-0 z-[55] flex flex-col overflow-hidden transition-[transform,opacity] duration-500 ease-(--ease-os) xl:hidden",
+          "seccion-verde fixed inset-0 z-[55] flex flex-col overflow-hidden transition-[transform,opacity] duration-500 ease-(--ease-os) min-[1440px]:hidden",
           abierto ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-full opacity-0",
         )}
       >
-        <nav aria-label="Menú" className="contenedor flex flex-1 flex-col gap-5 overflow-y-auto pb-6 pt-[116px]">
+        <nav aria-label="Menú" className="contenedor flex flex-1 flex-col gap-5 overflow-y-auto pb-6 pt-[96px]">
           <ul className="grid auto-rows-fr grid-cols-2 gap-3">
             {TARJETAS.map((t, i) => (
               <li key={t.href}>
@@ -226,8 +229,13 @@ export function EncabezadoEmpresas() {
           <BotonEnlace href={RUTA_ACCESO} onClick={cerrar} variante="secondary" tamano="lg" magnetico={false} className="w-full bg-bg">
             Quiero acceso anticipado
           </BotonEnlace>
-          <EnlaceSitio href="/" hacia="personal" onClick={cerrar} className="focus-ring mx-auto mt-1 inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-[14px] font-medium">
-            <ArrowLeft size={15} aria-hidden /> Poku Poku personal
+          <EnlaceSitio
+            href="/"
+            hacia="personal"
+            onClick={cerrar}
+            className="focus-ring inline-flex h-14 w-full items-center justify-center gap-2 rounded-full border-2 border-fg text-[16px] font-medium transition-colors hover:bg-fg hover:text-on-fg"
+          >
+            <ArrowLeft size={18} aria-hidden /> Volver a Poku Poku personal
           </EnlaceSitio>
         </div>
       </div>

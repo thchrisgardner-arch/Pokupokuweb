@@ -26,7 +26,7 @@ export default function AccesoAnticipado() {
               <li key={f}>· {f}</li>
             ))}
           </ul>
-          <div className="mt-10 hidden w-[200px] lg:block">
+          <div className="mt-10 hidden w-[300px] lg:block">
             <PersonajeCliente id="tuerca" momento="saludo" etiqueta="Tuerca, saludando" />
           </div>
         </div>

@@ -53,7 +53,7 @@ export default function Seguridad() {
   return (
     <main>
       <section aria-labelledby="seguridad" className="seccion-verde pb-20 pt-[140px] md:pt-[170px]">
-        <div className="contenedor grid items-end gap-10 md:grid-cols-[1.6fr_1fr]">
+        <div className="contenedor grid items-center gap-10 md:grid-cols-[1.3fr_1fr]">
           <div>
             <h1 id="seguridad" className="titular text-[clamp(44px,7.6vw,124px)]">
               La plata no pasa
@@ -62,7 +62,7 @@ export default function Seguridad() {
             </h1>
             <p className="mt-6 max-w-[46ch] text-[clamp(17px,1.6vw,21px)] leading-relaxed">Poku Poku organiza la plata de tu negocio. No la mueve ni la guarda. Así cuidamos lo demás, en palabras simples.</p>
           </div>
-          <div className="mx-auto w-[min(50vw,260px)]">
+          <div className="mx-auto w-[min(72vw,340px)] md:w-full md:max-w-[480px]">
             <PersonajeCliente id="tic" momento="aprobando" etiqueta="Tic, aprobando" />
           </div>
         </div>

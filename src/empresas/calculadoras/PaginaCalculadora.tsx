@@ -13,17 +13,17 @@ export function PaginaCalculadora({ slug }: { slug: string }) {
   return (
     <main>
       <section aria-labelledby="calc-titulo" className="seccion-verde pb-14 pt-[140px] md:pt-[170px]">
-        <div className="contenedor grid items-end gap-8 md:grid-cols-[1.5fr_1fr]">
+        <div className="contenedor grid items-center gap-8 md:grid-cols-[1.3fr_1fr]">
           <div>
             <Link href={NAV_EMPRESAS.calculadoras.href} className="focus-ring inline-flex rounded-full bg-bg px-3 py-1 text-[13px] font-bold">
               Calculadoras gratis
             </Link>
-            <h1 id="calc-titulo" className="titular mt-5 text-[clamp(28px,6.4vw,104px)] break-words">
+            <h1 id="calc-titulo" className="titular mt-5 text-[clamp(28px,6.4vw,104px)] break-words !leading-[0.98]">
               {c.titulo}
             </h1>
             <p className="mt-5 max-w-[44ch] text-[clamp(18px,1.8vw,24px)] font-medium">{c.pregunta}</p>
           </div>
-          <div className="mx-auto w-[min(44vw,220px)]">
+          <div className="mx-auto w-[min(72vw,340px)] md:w-full md:max-w-[480px]">
             <PersonajeCliente id={c.personaje} momento="pensativo" />
           </div>
         </div>

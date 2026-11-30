@@ -67,7 +67,7 @@ export function RecorridoEmpresas() {
           <p className="mt-6 max-w-[48ch] text-[clamp(17px,1.6vw,21px)] leading-relaxed text-muted">
             De crear tu negocio a cobrar sin perseguir a nadie. Sin capacitaciones ni manuales: si sabes escribir un mensaje, sabes usarla.
           </p>
-          <div aria-hidden className="mt-10 flex max-w-[420px] items-end gap-3">
+          <div aria-hidden className="mt-10 flex max-w-[600px] items-end gap-3">
             <span className="w-[44%]">
               <Personaje id="tuerca" momento="trabajando" fluido />
             </span>

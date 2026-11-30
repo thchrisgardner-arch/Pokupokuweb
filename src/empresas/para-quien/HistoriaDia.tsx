@@ -94,17 +94,17 @@ export function HistoriaDia({ cual }: { cual: "tiendas" | "servicios" }) {
   return (
     <main>
       <section aria-labelledby="historia" className="seccion-verde overflow-hidden pb-20 pt-[140px] md:pt-[170px]">
-        <div className="contenedor grid items-end gap-10 lg:grid-cols-[1.4fr_1fr]">
+        <div className="contenedor grid items-center gap-10 lg:grid-cols-[1.3fr_1fr]">
           <div>
             <p className="inline-flex rounded-full bg-fg px-3 py-1 text-[13px] font-bold text-on-fg">Negocio de ejemplo · nombres ficticios</p>
             <h1 id="historia" className="sr-only">
               {h.lineas.join(" ")}
             </h1>
-            <TextoRevelado como="p" alEntrar={false} lineas={h.lineas} className="titular mt-5 text-[clamp(44px,8vw,132px)]" />
+            <TextoRevelado como="p" alEntrar={false} lineas={h.lineas} className="titular mt-5 text-[clamp(44px,8vw,132px)] !leading-[0.98]" />
             <p className="mt-6 max-w-[46ch] text-[clamp(17px,1.6vw,21px)] leading-relaxed">{h.quien}</p>
             <p className="mt-3 max-w-[46ch] text-[17px] leading-relaxed text-muted">{h.intro}</p>
           </div>
-          <div className="mx-auto w-[min(60vw,300px)]">
+          <div className="mx-auto w-[min(72vw,340px)] md:w-full md:max-w-[480px]">
             <Personaje id={h.personaje} momento={h.momento} fluido etiqueta={h.personaje === "centavo" ? "Centavo" : "Tuerca"} />
           </div>
         </div>

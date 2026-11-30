@@ -28,7 +28,7 @@ export default function Precios() {
   return (
     <main>
       <section aria-labelledby="precios" className="seccion-verde pb-20 pt-[140px] md:pt-[170px]">
-        <div className="contenedor grid items-end gap-10 md:grid-cols-[1.6fr_1fr]">
+        <div className="contenedor grid items-center gap-10 md:grid-cols-[1.3fr_1fr]">
           <div>
             <h1 id="precios" className="titular text-[clamp(44px,7.6vw,124px)]">
               Un precio justo
@@ -39,7 +39,7 @@ export default function Precios() {
               Todavía estamos definiendo los precios. Si te apuntas al acceso anticipado, te avisamos primero.
             </p>
           </div>
-          <div className="mx-auto w-[min(50vw,260px)]">
+          <div className="mx-auto w-[min(72vw,340px)] md:w-full md:max-w-[480px]">
             <PersonajeCliente id="cima" momento="orgulloso" etiqueta="Cima, orgulloso" />
           </div>
         </div>
