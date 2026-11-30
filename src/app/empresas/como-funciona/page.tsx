@@ -4,7 +4,7 @@ import { CierreEmpresas } from "~/empresas/inicio/Secciones";
 
 export const metadata: Metadata = {
   title: "Cómo funciona",
-  description: "Crea tu negocio, dile qué vendes, invita a tu equipo, anota como hablas y cobra sin perseguir a nadie. Así funciona Poku Poku Empresas.",
+  description: "Crea tu negocio, dile qué vendes, invita a tu equipo, anota como hablas y cobra sin perseguir a nadie. Así funciona Poku Poku Business.",
 };
 
 export default function ComoFuncionaEmpresas() {

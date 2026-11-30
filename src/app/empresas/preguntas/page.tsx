@@ -6,7 +6,7 @@ import { CierreEmpresas } from "~/empresas/inicio/Secciones";
 
 export const metadata: Metadata = {
   title: "Preguntas frecuentes",
-  description: "¿Poku Poku mueve mi plata? ¿Mis empleados ven cuánto gano? ¿Puedo invitar a mi contador? Las respuestas sobre Poku Poku Empresas.",
+  description: "¿Poku Poku mueve mi plata? ¿Mis empleados ven cuánto gano? ¿Puedo invitar a mi contador? Las respuestas sobre Poku Poku Business.",
 };
 
 export default function PreguntasEmpresas() {

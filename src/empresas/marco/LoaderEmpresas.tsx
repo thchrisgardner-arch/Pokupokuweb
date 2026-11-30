@@ -3,7 +3,7 @@
 /**
  * Loader del subsitio de empresas (máx. 1,5 s, solo la primera visita de la sesión a /empresas):
  * 1. Tuerca aparece con su llave y el logo «Poku Poku» a su lado.
- * 2. Tuerca gira la llave: la píldora «Empresas» se encaja en el logo con un rebote.
+ * 2. Tuerca gira la llave: la píldora «Business» se encaja en el logo con un rebote.
  * 3. Un panel cobalto sube desde abajo (solo transform), el loader se desvanece y queda el hero, también cobalto.
  * Se salta con clic, Enter o Escape. Con movimiento reducido no aparece. Si se llega desde el sitio personal
  * (navegación interna), tampoco: ahí entra el barrido de verde a cobalto.
@@ -77,7 +77,7 @@ export function LoaderEmpresas() {
         .fromTo(logo, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power2.out" }, 0.05)
         // Dos vueltas de llave
         .fromTo(llave, { rotation: -40, transformOrigin: "20% 80%" }, { rotation: 320, duration: 0.6, ease: "power2.inOut" }, 0.25)
-        // La pieza «Empresas» encaja con un rebote
+        // La pieza «Business» encaja con un rebote
         .fromTo(pieza, { x: 40, scale: 0.6, opacity: 0 }, { x: 0, scale: 1, opacity: 1, duration: 0.32, ease: CURVA.rebote }, 0.62)
         .to(panel, { yPercent: -100, duration: 0.42, ease: "power3.inOut" }, 0.92)
         .call(() => marcarEntrada(), [], 1.2)
@@ -112,7 +112,7 @@ export function LoaderEmpresas() {
           <Isotipo size={48} className="h-auto w-[44px]" />
           <span className="text-[26px] font-bold tracking-[0.01em]">Poku Poku</span>
           <span data-pieza className="rounded-full bg-fg px-3 py-1 text-[16px] font-bold text-[var(--char-cobalt)] opacity-0">
-            Empresas
+            Business
           </span>
         </div>
         <p className="absolute bottom-6 text-[12.5px] text-dim">Toca o presiona Enter para saltar</p>

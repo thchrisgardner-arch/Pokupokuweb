@@ -5,7 +5,7 @@
 import type { AsistenteId } from "@/lib/asistentes/tipos";
 
 /** Nombre del producto para negocios (se usa en todo el subsitio) */
-export const NOMBRE_EMPRESAS = "Poku Poku Empresas";
+export const NOMBRE_EMPRESAS = "Poku Poku Business";
 
 /** Mientras sea false: insignia «Pronto» en el sitio personal y «Quiero acceso anticipado» en vez de precios */
 export const EMPRESAS_LANZADO = false;

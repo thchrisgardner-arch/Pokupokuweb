@@ -27,7 +27,7 @@ const TARJETAS: { href: string; label: string; pista: string; personaje: Asisten
   { href: NAV_EMPRESAS.precios.href, label: "Precios", pista: "Por definir", personaje: "cima" },
 ];
 
-/** «Poku Poku» + la píldora «Empresas» (cobalto sobre negro: se lee igual sobre el hero cobalto y sobre crema) */
+/** «Poku Poku» + la píldora «Business» (cobalto sobre negro: se lee igual sobre el hero cobalto y sobre crema) */
 export function LogoEmpresas({ onClick, grande = false }: { onClick?: () => void; grande?: boolean }) {
   return (
     <Link href="/empresas" onClick={onClick} className="focus-ring flex items-center gap-2.5 whitespace-nowrap rounded-full" aria-label={`${NOMBRE_EMPRESAS}, inicio`}>
@@ -35,7 +35,7 @@ export function LogoEmpresas({ onClick, grande = false }: { onClick?: () => void
       <span className={cn("font-bold tracking-[0.01em]", grande ? "text-[24px] md:text-[26px]" : "text-[20px] md:text-[24px]")}>Poku Poku</span>
       {/* En el pie (fondo negro) la píldora va en cobalto con tinta; en la barra, negra con letras cobalto */}
       <span className={cn("rounded-full font-bold", grande ? "bg-[var(--char-cobalt)] px-3 py-1 text-[14px] text-[var(--char-ink)] md:text-[15px]" : "bg-fg px-2.5 py-0.5 text-[13px] text-[var(--char-cobalt)] md:text-[14px]")}>
-        Empresas
+        Business
       </span>
     </Link>
   );

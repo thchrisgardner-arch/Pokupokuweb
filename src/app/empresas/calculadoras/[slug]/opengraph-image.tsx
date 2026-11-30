@@ -4,7 +4,7 @@ import { CALCULADORAS, calculadoraPorSlug } from "~/empresas/calculadoras/datos"
 
 export const size = TAMANO_OG;
 export const contentType = "image/png";
-export const alt = "Calculadora gratis · Poku Poku Empresas";
+export const alt = "Calculadora gratis · Poku Poku Business";
 
 export function generateStaticParams() {
   return CALCULADORAS.map((c) => ({ slug: c.slug }));

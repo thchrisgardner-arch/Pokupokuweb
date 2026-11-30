@@ -61,7 +61,7 @@ export function RecorridoEmpresas() {
       <section aria-labelledby="como-empresas" className="seccion-verde pb-20 pt-[140px] md:pt-[170px]">
         <div className="contenedor">
           <h1 id="como-empresas" className="sr-only">
-            Así funciona Poku Poku Empresas: en cinco pasos.
+            Así funciona Poku Poku Business: en cinco pasos.
           </h1>
           <TextoRevelado como="p" alEntrar={false} lineas={["Así funciona.", "En cinco pasos."]} className="titular text-[clamp(48px,10vw,170px)]" />
           <p className="mt-6 max-w-[48ch] text-[clamp(17px,1.6vw,21px)] leading-relaxed text-muted">

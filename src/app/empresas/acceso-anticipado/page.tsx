@@ -5,7 +5,7 @@ import { FRASES_FIJAS } from "~/empresas/config";
 
 export const metadata: Metadata = {
   title: "Acceso anticipado",
-  description: "Apúntate a la lista de acceso anticipado de Poku Poku Empresas y te avisamos primero.",
+  description: "Apúntate a la lista de acceso anticipado de Poku Poku Business y te avisamos primero.",
 };
 
 export default function AccesoAnticipado() {

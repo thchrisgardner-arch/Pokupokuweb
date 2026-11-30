@@ -36,7 +36,7 @@ const ESTADO: Record<ItemHoy["urgencia"], string | null> = { late: "Vencido", wa
 /* ═════════ Marcos ═════════ */
 
 function Insignia() {
-  return <span className="rounded-full bg-fg px-2 py-0.5 text-[11px] font-bold text-[var(--char-cobalt)]">Empresas</span>;
+  return <span className="rounded-full bg-fg px-2 py-0.5 text-[11px] font-bold text-[var(--char-cobalt)]">Business</span>;
 }
 
 export function CabeceraNegocioCelular({ negocio }: { negocio: string }) {

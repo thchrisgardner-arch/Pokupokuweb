@@ -154,7 +154,7 @@ export function PaginaFuncionEmpresas({ slug }: { slug: string }) {
             </div>
           </div>
           <div className="mx-auto w-[min(76vw,340px)]">
-            <Iphone etiqueta={`${ETIQUETA_PANTALLA[f.pantalla]} en Poku Poku Empresas`}>
+            <Iphone etiqueta={`${ETIQUETA_PANTALLA[f.pantalla]} en Poku Poku Business`}>
               <PantallaModulo id={f.pantalla} vende={f.vende} />
             </Iphone>
           </div>
@@ -190,7 +190,7 @@ export function PaginaFuncionEmpresas({ slug }: { slug: string }) {
             <p className="mt-3 text-[13px] text-on-fg/70">Datos del negocio de ejemplo del demo.</p>
           </div>
           <div className="mx-auto w-[min(72vw,320px)] text-fg">
-            <Iphone etiqueta={`${ETIQUETA_PANTALLA[f.pantalla2]} en Poku Poku Empresas`}>
+            <Iphone etiqueta={`${ETIQUETA_PANTALLA[f.pantalla2]} en Poku Poku Business`}>
               <PantallaModulo id={f.pantalla2} vende={f.vende} />
             </Iphone>
           </div>

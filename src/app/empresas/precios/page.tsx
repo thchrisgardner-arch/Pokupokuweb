@@ -12,7 +12,7 @@ import { CierreEmpresas } from "~/empresas/inicio/Secciones";
 
 export const metadata: Metadata = {
   title: "Precios",
-  description: "Los planes de Poku Poku Empresas: Gratis, Negocio y precio fundador para el acceso anticipado.",
+  description: "Los planes de Poku Poku Business: Gratis, Negocio y precio fundador para el acceso anticipado.",
 };
 
 const pesos = (n: number) => `$${n.toLocaleString("es-CO")}`;

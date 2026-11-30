@@ -8,7 +8,7 @@ import { CierreEmpresas } from "~/empresas/inicio/Secciones";
 
 export const metadata: Metadata = {
   title: "Seguridad",
-  description: "Poku Poku Empresas organiza la plata de tu negocio, pero no la mueve ni la guarda. Cada rol ve solo lo suyo y tu contador entra con fecha de vencimiento.",
+  description: "Poku Poku Business organiza la plata de tu negocio, pero no la mueve ni la guarda. Cada rol ve solo lo suyo y tu contador entra con fecha de vencimiento.",
   alternates: { canonical: "/empresas/seguridad" },
   robots: { index: true, follow: true },
 };

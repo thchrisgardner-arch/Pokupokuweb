@@ -4,7 +4,7 @@ import { FUNCIONES_PAGINAS_EMPRESAS, funcionPorSlug } from "~/empresas/funciones
 
 export const size = TAMANO_OG;
 export const contentType = "image/png";
-export const alt = "Funciones · Poku Poku Empresas";
+export const alt = "Funciones · Poku Poku Business";
 
 export function generateStaticParams() {
   return FUNCIONES_PAGINAS_EMPRESAS.map((f) => ({ modulo: f.slug }));
