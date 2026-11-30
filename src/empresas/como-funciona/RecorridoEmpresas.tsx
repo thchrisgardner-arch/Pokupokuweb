@@ -59,19 +59,22 @@ export function RecorridoEmpresas() {
   return (
     <>
       <section aria-labelledby="como-empresas" className="seccion-verde pb-20 pt-[140px] md:pt-[170px]">
-        <div className="contenedor">
-          <h1 id="como-empresas" className="sr-only">
-            Así funciona Poku Poku Business: en cinco pasos.
-          </h1>
-          <TextoRevelado como="p" alEntrar={false} lineas={["Así funciona.", "En cinco pasos."]} className="titular text-[clamp(48px,10vw,170px)]" />
-          <p className="mt-6 max-w-[48ch] text-[clamp(17px,1.6vw,21px)] leading-relaxed text-muted">
-            De crear tu negocio a cobrar sin perseguir a nadie. Sin capacitaciones ni manuales: si sabes escribir un mensaje, sabes usarla.
-          </p>
-          <div aria-hidden className="mt-10 flex max-w-[600px] items-end gap-3">
-            <span className="w-[44%]">
+        {/* Texto a la izquierda y los personajes, grandes, a la derecha */}
+        <div className="contenedor grid items-center gap-10 md:grid-cols-[1.3fr_1fr]">
+          <div>
+            <h1 id="como-empresas" className="sr-only">
+              Así funciona Poku Poku Business: en cinco pasos.
+            </h1>
+            <TextoRevelado como="p" alEntrar={false} lineas={["Así funciona.", "En cinco pasos."]} className="titular text-[clamp(44px,7vw,124px)]" />
+            <p className="mt-6 max-w-[48ch] text-[clamp(17px,1.6vw,21px)] leading-relaxed text-muted">
+              De crear tu negocio a cobrar sin perseguir a nadie. Sin capacitaciones ni manuales: si sabes escribir un mensaje, sabes usarla.
+            </p>
+          </div>
+          <div aria-hidden className="mx-auto flex w-full max-w-[520px] items-end justify-center gap-2">
+            <span className="w-[60%]">
               <Personaje id="tuerca" momento="trabajando" fluido />
             </span>
-            <span className="w-[30%]">
+            <span className="w-[40%]">
               <Personaje id="centavo" momento="saludo" fluido />
             </span>
           </div>

@@ -143,20 +143,23 @@ export function PaginaFuncionEmpresas({ slug }: { slug: string }) {
             <h1 id="funcion-titulo" className="sr-only">
               {f.nombre}: {f.linea}
             </h1>
-            <TextoRevelado como="p" alEntrar={false} lineas={f.nombre.split(" y ").length > 1 ? [f.nombre.split(" y ")[0], `y ${f.nombre.split(" y ")[1]}`] : [f.nombre]} className="titular mt-5 text-[clamp(48px,8.4vw,140px)]" />
+            <TextoRevelado como="p" alEntrar={false} lineas={f.nombre.split(" y ").length > 1 ? [f.nombre.split(" y ")[0], `y ${f.nombre.split(" y ")[1]}`] : [f.nombre]} className={f.nombre.includes(" y ") ? "titular mt-5 text-[clamp(34px,5.4vw,88px)]" : "titular mt-5 text-[clamp(48px,8.4vw,140px)]"} />
             <p className="mt-6 max-w-[40ch] text-[clamp(19px,1.9vw,26px)] font-medium leading-snug">{f.linea}</p>
             <p className="mt-4 max-w-[48ch] text-[17px] leading-relaxed text-muted">{f.descripcion}</p>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-8">
               <BotonDemo tamano="lg" />
-              <span className="w-[150px] md:w-[170px]">
-                <Personaje id={f.personaje} momento={f.momento} fluido etiqueta={menu?.pista} />
-              </span>
             </div>
           </div>
-          <div className="mx-auto w-[min(76vw,340px)]">
-            <Iphone etiqueta={`${ETIQUETA_PANTALLA[f.pantalla]} en Poku Poku Business`}>
-              <PantallaModulo id={f.pantalla} vende={f.vende} />
-            </Iphone>
+          {/* A la derecha: el iPhone con el personaje grande parado a su lado */}
+          <div className="relative mx-auto flex w-full max-w-[560px] items-end justify-center">
+            <div className="relative z-10 w-[58%] max-w-[320px]">
+              <Iphone etiqueta={`${ETIQUETA_PANTALLA[f.pantalla]} en Poku Poku Business`}>
+                <PantallaModulo id={f.pantalla} vende={f.vende} />
+              </Iphone>
+            </div>
+            <div className="relative z-20 -ml-[10%] w-[44%] shrink-0">
+              <Personaje id={f.personaje} momento={f.momento} fluido etiqueta={menu?.pista} />
+            </div>
           </div>
         </div>
       </section>
