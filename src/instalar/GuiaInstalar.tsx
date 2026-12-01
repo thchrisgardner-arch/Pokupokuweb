@@ -184,7 +184,7 @@ function PantallaComputador({ paso }: { paso: number }) {
           </span>
         </div>
         <div className="relative min-h-0 flex-1">
-          <MarcoEscritorio activo={0}>
+          <MarcoEscritorio activo="inicio">
             <div className="px-8 pt-7">
               <p className="text-[44px] font-bold leading-none tracking-[-0.03em]">Buenos días, Alex</p>
               <div className="mt-6 flex max-w-[640px] items-center gap-4 rounded-[24px] bg-card p-5">
@@ -217,7 +217,7 @@ function PantallaComputador({ paso }: { paso: number }) {
         </span>
       </div>
       <div className="relative min-h-0 flex-1">
-        <MarcoEscritorio activo={0}>
+        <MarcoEscritorio activo="inicio">
           <div className="px-8 pt-7">
             <p className="text-[44px] font-bold leading-none tracking-[-0.03em]">Buenos días, Alex</p>
           </div>

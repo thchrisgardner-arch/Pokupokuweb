@@ -12,7 +12,7 @@ export async function generateMetadata(props: PageProps<"/funciones/[modulo]">):
   const { modulo } = await props.params;
   const f = FUNCION_POR_SLUG[modulo];
   if (!f) return {};
-  return { title: `${f.modulo}: ${f.titulo.replace(/\.$/, "").toLowerCase()}`, description: f.subtitulo };
+  return { title: f.tituloSeo ?? `${f.modulo}: ${f.titulo.replace(/\.$/, "").toLowerCase()}`, description: f.subtitulo };
 }
 
 export default async function PaginaModulo(props: PageProps<"/funciones/[modulo]">) {

@@ -1,6 +1,6 @@
 "use client";
 
-// Copiado de la app Poku Poku (src/components/graficas/MedidorSegmentado.tsx, commit a8db74e). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/components/graficas/MedidorSegmentado.tsx, commit efdd7c1). No editar aquí: npm run sincronizar
 /**
  * 3 · Medidor segmentado: medio círculo de 20–24 segmentos redondeados. Los llenos van en acento con
  * degradado de intensidad; los vacíos en gris (o con rayas si son «lo que falta» de una meta).

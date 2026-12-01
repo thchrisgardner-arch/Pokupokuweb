@@ -5,7 +5,7 @@ import { Cierre } from "~/inicio/Cierre";
 
 export const metadata: Metadata = {
   title: "Los seis personajes",
-  description: "Centavo, Brote, Tuerca, Tic, Cima y Antojo: seis personajes, uno por área de tu vida. Conoce su personalidad y sus poderes.",
+  description: "Centavo, Brote, Tuerca, Tic, Cima y Antojo: seis personajes que cuidan las áreas de tu vida. Conoce su personalidad y sus poderes.",
 };
 
 export default function Personajes() {
@@ -19,7 +19,7 @@ export default function Personajes() {
             asistente.
           </h1>
           <p className="mx-auto mt-6 max-w-[52ch] text-[clamp(17px,1.6vw,21px)] leading-relaxed text-muted">
-            Cada uno cuida un área de tu vida, tiene su carácter y crece contigo. En la App eliges a uno como principal, pero los seis trabajan en equipo.
+            Cada uno cuida su parte de tu vida, tiene su carácter y crece contigo. En la App eliges a uno como principal, pero los seis trabajan en equipo.
           </p>
         </div>
       </section>

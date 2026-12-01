@@ -14,7 +14,7 @@ import { ORDEN_PERSONAJES, Personaje } from "~/personajes/Personaje";
 const PASOS = [
   { texto: "Anotar tu vida no debería ser una tarea más.", nota: "Las apps de finanzas, de hábitos y de tareas viven separadas. Y tú, saltando entre ellas." },
   { texto: "Escribe como hablas: «Almuerzo 25 mil nequi». Listo.", nota: "Una frase, y queda en su lugar: con monto, categoría, cuenta y fecha." },
-  { texto: "Seis personajes se encargan del resto. ¿Los conoces?", nota: "Uno por área. Celebran tus avances y te avisan a tiempo, sin regañar." },
+  { texto: "Seis personajes se encargan del resto. ¿Los conoces?", nota: "Cada área tiene el suyo. Celebran tus avances y te avisan a tiempo, sin regañar." },
 ];
 
 // Etiquetas en los colores de los personajes (tokens --char-*), con texto negro de la App

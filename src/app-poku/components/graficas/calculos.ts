@@ -1,4 +1,4 @@
-// Copiado de la app Poku Poku (src/components/graficas/calculos.ts, commit a8db74e). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/components/graficas/calculos.ts, commit efdd7c1). No editar aquí: npm run sincronizar
 /**
  * Cálculos puros de las gráficas (sin React): escalas, marcas del eje, formatos es-CO y geometría.
  * Todo tolera vacíos, ceros, negativos y valores enormes sin romper el dibujo.

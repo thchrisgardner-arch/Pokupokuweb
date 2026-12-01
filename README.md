@@ -26,6 +26,20 @@ POKU_APP_DIR=/ruta/a/la/app npm run sincronizar
 Quedan en `src/app-poku/` con la misma ruta que en la app (el alias `@/` apunta ahí) y con el commit de
 origen en `src/app-poku/ORIGEN.json`. No se editan a mano: si algo cambia en la app, se vuelve a sincronizar.
 
+### Personajes: dónde viven y cómo reemplazarlos
+
+Ninguna página dibuja un personaje por su cuenta. Todo pasa por estos lugares:
+
+| Qué | Dónde | Cómo se cambia |
+|---|---|---|
+| El dibujo (SVG por capas, momentos, crecimiento) | `src/app-poku/components/asistentes/` | Se moderniza **en la app** y aquí `npm run sincronizar` |
+| El componente que usan todas las páginas | `src/personajes/Personaje.tsx` (`<Personaje id momento />`) | Solo si cambia la forma de animarlos |
+| Nombre, animal y área | `PERSONAJES` en `src/personajes/Personaje.tsx` | Editar ahí |
+| Ficha (frase, rasgos, poderes, colores, `tambien`) | `src/personajes/fichas.ts` | Editar ahí |
+| Imágenes para compartir (OG) | `src/og/personajes/<id>-<momento>.svg` | Con el servidor corriendo: `node scripts/svg-personajes.mjs` |
+
+Con los personajes nuevos en la app basta con sincronizar y volver a exportar los SVG de las imágenes para compartir.
+
 ## Estructura
 
 ```

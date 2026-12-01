@@ -1,8 +1,8 @@
 "use client";
 
 /**
- * "Escribe como hablas": iPhone grande con la captura rápida. Se escriben solas tres frases (gasto,
- * evento, hábito), aprueba el personaje que corresponde (Centavo, Tic, Brote) y al final "Ahora tú":
+ * "Escribe como hablas": iPhone grande con la captura rápida. Se escriben solas cuatro frases (gasto,
+ * evento, hábito, pendiente), aprueba el personaje que corresponde (Centavo, Tic, Brote, Tuerca) y al final "Ahora tú":
  * quien visita escribe la suya. Los chips de ejemplo también la escriben en el celular.
  */
 import { useEffect, useRef } from "react";
@@ -16,7 +16,7 @@ import { FinanzasCelular } from "~/pantallas/Finanzas";
 import { etiquetaCaptura } from "~/pantallas/DemoCaptura";
 import { TextoRevelado } from "~/motion/TextoRevelado";
 
-const FRASES = ["Almuerzo 25 mil nequi", "Reunión con Ana mañana 3pm", "Gym lunes miércoles viernes"];
+const FRASES = ["Almuerzo 25 mil nequi", "Reunión con Ana mañana 3pm", "Gym lunes miércoles viernes", "Comprar bombillos para la sala"];
 const EJEMPLOS = [...FRASES, "Me pagaron 3,2 millones", "Arriendo 1.200.000 el 5 de cada mes", "Quiero unos audífonos de 300 mil"];
 
 export function EscribeComoHablas() {
@@ -45,7 +45,7 @@ export function EscribeComoHablas() {
             <span id="escribe-titulo" className="sr-only">
               Escribe como hablas.
             </span>
-            Gasto, evento, hábito o tarea: lo entiende en una frase. En menos de 5 segundos.
+            Gasto, evento, hábito, tarea o pendiente: lo entiende en una frase. En menos de 5 segundos.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Frases de ejemplo para probar en el celular">
@@ -73,8 +73,8 @@ export function EscribeComoHablas() {
                 </>
               ) : (
                 <>
-                  Gastos e ingresos los aprueba <span className="font-medium text-on-fg">Centavo</span>, los eventos <span className="font-medium text-on-fg">Tic</span> y los hábitos{" "}
-                  <span className="font-medium text-on-fg">Brote</span>.
+                  Gastos e ingresos los aprueba <span className="font-medium text-on-fg">Centavo</span>, los eventos <span className="font-medium text-on-fg">Tic</span>, los hábitos{" "}
+                  <span className="font-medium text-on-fg">Brote</span> y lo que no tiene fecha <span className="font-medium text-on-fg">Tuerca</span>, a Pendientes.
                 </>
               )}
             </p>

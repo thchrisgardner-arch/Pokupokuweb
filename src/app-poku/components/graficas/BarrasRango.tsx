@@ -1,6 +1,6 @@
 "use client";
 
-// Copiado de la app Poku Poku (src/components/graficas/BarrasRango.tsx, commit a8db74e). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/components/graficas/BarrasRango.tsx, commit efdd7c1). No editar aquí: npm run sincronizar
 /**
  * 6 · Barras de rango: de mínimo a máximo por período, en dos tonos (tinta abajo, acento arriba,
  * partidos en el promedio), como la de presión arterial de la referencia. Sirve para rangos de ventas

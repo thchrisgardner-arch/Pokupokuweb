@@ -1,6 +1,6 @@
 "use client";
 
-/** Índice de funciones: las seis áreas con su personaje, su beneficio y sus poderes en una línea. */
+/** Índice de funciones: las siete áreas con su personaje, su beneficio y sus poderes en una línea. */
 import Link from "next/link";
 import { useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
@@ -27,10 +27,10 @@ function TarjetaFuncion({ f }: { f: Funcion }) {
           </span>
         </div>
         <div className="mt-6 w-[132px]">
-          <Personaje ref={pj} id={ficha.id} momento={ficha.momentoHero} fluido />
+          <Personaje ref={pj} id={ficha.id} momento={f.momento ?? ficha.momentoHero} fluido />
         </div>
         <p className="mt-6 text-[clamp(22px,2.2vw,30px)] font-bold leading-[1.08] tracking-[-0.025em]">{f.titulo}</p>
-        <p className="mt-3 text-[14.5px] leading-relaxed opacity-70">{(ficha.poderes ?? []).map((p) => p.titulo).join(" · ")}</p>
+        <p className="mt-3 text-[14.5px] leading-relaxed opacity-70">{(f.pasos ?? ficha.poderes ?? []).map((p) => p.titulo).join(" · ")}</p>
         <p className="mt-auto pt-6 text-[14px] font-medium">Con {ficha.nombre} →</p>
       </Link>
     </li>
@@ -44,9 +44,9 @@ export function IndiceFunciones() {
         <h1 id="funciones-titulo" className="sr-only">
           Todo lo que hace Poku Poku
         </h1>
-        <TextoRevelado como="p" alEntrar={false} lineas={["Seis áreas.", "Una sola App."]} className="titular text-[clamp(52px,11vw,180px)]" />
+        <TextoRevelado como="p" alEntrar={false} lineas={["Siete áreas.", "Una sola App."]} className="titular text-[clamp(52px,11vw,180px)]" />
         <p className="mt-6 max-w-[50ch] text-[clamp(17px,1.6vw,21px)] leading-relaxed text-muted">
-          Tu plata, tus hábitos, tus proyectos, tu agenda, tus metas y tus antojos. Cada área tiene su personaje, y todas se hablan entre sí.
+          Tus pendientes, tu agenda, tu plata, tus hábitos, tus proyectos, tus metas y tus antojos. Cada área tiene su personaje, y todas se hablan entre sí.
         </p>
         <ul className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {FUNCIONES_PAGINAS.map((f) => (

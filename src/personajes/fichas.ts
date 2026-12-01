@@ -39,7 +39,10 @@ export interface Poder {
     | "cuando-comprar"
     | "bienvenida"
     | "elegir-asistente"
-    | "progreso";
+    | "progreso"
+    | "pendientes"
+    | "nota-menu"
+    | "aviso-tuerca";
 }
 
 export interface Ficha {
@@ -60,6 +63,8 @@ export interface Ficha {
   personalidad?: string;
   observa?: string[];
   poderes?: Poder[];
+  /** Otra función que también cuida (Tuerca: Pendientes) */
+  tambien?: { area: string; href: string };
 }
 
 export const FICHAS: Record<AsistenteId, Ficha> = {
@@ -135,7 +140,7 @@ export const FICHAS: Record<AsistenteId, Ficha> = {
     poderes: [
       { id: "habitos", titulo: "Hábitos por días", texto: "Eliges los días en que quieres cumplir cada hábito y lo marcas desde ahí o desde el inicio. Un toque y listo.", momento: "feliz", pantalla: "habitos" },
       { id: "racha", titulo: "Rachas que se reparan", texto: "Cada día cumplido suma a tu racha y los hitos (3, 7, 14, 30 días…) dan XP. ¿Se te pasó uno? La racha se repara con XP.", momento: "en-racha", pantalla: "racha" },
-      { id: "entreno", titulo: "Semana de entrenamiento", texto: "Una rutina de lunes a domingo según los días en que entrenas. Marcas lo hecho y cuenta para el mismo hábito.", momento: "trabajando", pantalla: "entreno" },
+      { id: "entreno", titulo: "Semana de entrenamiento", texto: "Marcas cada día Fui, No fui o Pausa, también en semanas anteriores. «Tu balance» te muestra las últimas 8 semanas, sin culpa.", momento: "trabajando", pantalla: "entreno" },
       { id: "alimentacion", titulo: "Alimentación", texto: "Calorías, proteína, carbohidratos, grasas y agua, calculados según tu perfil físico.", momento: "aprobando", pantalla: "alimentacion" },
     ],
   },
@@ -153,8 +158,9 @@ export const FICHAS: Record<AsistenteId, Ficha> = {
     rasgos: ["Práctico", "Constructor", "Algo gruñón"],
     momentoHero: "trabajando",
     personalidad:
-      "Práctico, constructor y algo gruñón. Odia los proyectos estancados y las listas eternas: te dice cuál es lo siguiente y te ayuda a partir lo grande en tareas que sí se terminan.",
-    observa: ["Proyectos","Tareas","Fechas de entrega"],
+      "Práctico, constructor y algo gruñón. Odia los proyectos estancados y las listas eternas: te dice cuál es lo siguiente y te ayuda a partir lo grande en tareas que sí se terminan. También cuida tus pendientes y te avisa cuando uno lleva mucho tiempo ahí, sin regañar.",
+    observa: ["Proyectos","Tareas","Fechas de entrega","Pendientes"],
+    tambien: { area: "Pendientes", href: "/funciones/pendientes" },
     poderes: [
       { id: "proyecto", titulo: "Paneles del proyecto", texto: "Tareas, notas, reuniones, imágenes y dinero de cada proyecto en un solo lugar, con la siguiente tarea siempre a la vista.", momento: "senalando", pantalla: "proyecto" },
       { id: "enfoque", titulo: "Modo enfoque", texto: "Bloques de trabajo y descanso (25/5) unidos a una tarea. Cada bloque completo suma XP y horas al proyecto.", momento: "trabajando", pantalla: "enfoque" },

@@ -22,7 +22,7 @@ import { EMPRESAS_LANZADO } from "~/empresas/config";
 /** Menú del celular: las cuatro secciones principales como tarjetas con su personaje */
 const MENU_TARJETAS: { href: string; label: string; pista: string; personaje: AsistenteId }[] = [
   { href: "/como-funciona", label: "Cómo funciona", pista: "En seis pasos", personaje: "tic" },
-  { href: "/funciones", label: "Funciones", pista: "Las seis áreas", personaje: "tuerca" },
+  { href: "/funciones", label: "Funciones", pista: "Todas las áreas", personaje: "tuerca" },
   { href: "/personajes", label: "Personajes", pista: "Conoce a los seis", personaje: "antojo" },
   { href: "/instalar", label: "Instalar", pista: "En un minuto", personaje: "centavo" },
 ];

@@ -1,4 +1,4 @@
-// Copiado de la app Poku Poku (src/lib/captura/interpretar.ts, commit a8db74e). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/lib/captura/interpretar.ts, commit efdd7c1). No editar aquí: npm run sincronizar
 /**
  * Captura rápida: convierte una frase en español de Colombia en una propuesta de registro
  * ("almuerzo 25 mil nequi" → gasto de $25.000 en Alimentación, cuenta Nequi, hoy).
@@ -12,7 +12,7 @@
 import { addDays, addMonths, daysInMonth, endOfMonth, monthKey, weekdayMon } from "../../utils/dates";
 import { CLAVES_DESEO, CLAVES_GASTO, CLAVES_INGRESO, categoriaPorClaves } from "./categorias";
 
-export type TipoCaptura = "gasto" | "ingreso" | "pago-fijo" | "habito" | "evento" | "tarea" | "deseo";
+export type TipoCaptura = "gasto" | "ingreso" | "pago-fijo" | "habito" | "evento" | "tarea" | "pendiente" | "deseo";
 
 export const TIPO_CAPTURA_LABEL: Record<TipoCaptura, string> = {
   gasto: "Gasto",
@@ -21,6 +21,7 @@ export const TIPO_CAPTURA_LABEL: Record<TipoCaptura, string> = {
   habito: "Hábito",
   evento: "Evento",
   tarea: "Tarea",
+  pendiente: "Pendiente",
   deseo: "Deseo",
 };
 
@@ -593,12 +594,15 @@ export function interpretarLocal(texto: string, ctx: ContextoCaptura): Propuesta
     }
   }
 
+  // 14) Lo que no tiene fecha, monto, proyecto ni hábito es un pendiente (nota sin fecha)
+  if (tipo === "tarea" && !fecha && !proyectoId) tipo = "pendiente";
+
   const esMov = tipo === "gasto" || tipo === "ingreso" || tipo === "pago-fijo";
   return {
     tipo,
     texto,
     descripcion,
-    monto: monto && tipo !== "habito" && tipo !== "tarea" && tipo !== "evento" ? monto.valor : null,
+    monto: monto && tipo !== "habito" && tipo !== "tarea" && tipo !== "pendiente" && tipo !== "evento" ? monto.valor : null,
     fecha,
     hora: tipo === "evento" ? hora : null,
     categoria,

@@ -5,7 +5,7 @@ import { Cierre } from "~/inicio/Cierre";
 
 export const metadata: Metadata = {
   title: "Funciones",
-  description: "Finanzas, hábitos, proyectos, calendario, objetivos y wishlist en una sola App, con un personaje para cada área. Mira qué hace cada uno.",
+  description: "Pendientes, calendario, finanzas, hábitos, proyectos, objetivos y wishlist en una sola App, con un personaje para cada área. Mira qué hace cada uno.",
 };
 
 export default function Funciones() {

@@ -38,7 +38,7 @@ const PASOS: Paso[] = [
   },
   {
     titulo: "Anota con una frase.",
-    texto: "«Almuerzo 25 mil nequi», «Reunión con Ana mañana 3pm». Entiende si es un gasto, un evento, un hábito o una tarea, y lo deja en su lugar.",
+    texto: "«Almuerzo 25 mil nequi», «Reunión con Ana mañana 3pm». Entiende si es un gasto, un evento, un hábito o una tarea, y lo deja en su lugar. Lo que no tiene fecha queda en Pendientes.",
     personaje: "centavo",
     pantalla: "captura",
   },

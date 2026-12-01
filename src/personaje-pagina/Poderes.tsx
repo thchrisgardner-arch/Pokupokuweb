@@ -18,6 +18,7 @@ import { FinanzasCelular, FinanzasEscritorio } from "~/pantallas/Finanzas";
 import { Dispositivo, useFormatoPagina, useFormatoPantalla } from "~/pantallas/formato";
 import { PantallaEnQueSeVa, PantallaMetaAhorro, PantallaPregunta, PantallaPresupuestos } from "~/pantallas/Centavo";
 import * as M from "~/pantallas/Modulos";
+import { PantallaPendientes } from "~/pantallas/Pendientes";
 
 export function Personalidad({ ficha }: { ficha: Ficha }) {
   return (
@@ -130,6 +131,12 @@ export function PantallaDe({ poder, activa }: { poder: Poder; activa: boolean })
       return <M.PantallaElegirAsistente />;
     case "progreso":
       return <M.PantallaProgreso />;
+    case "pendientes":
+      return <PantallaPendientes aviso={false} />;
+    case "nota-menu":
+      return <PantallaPendientes menu="nevera" aviso={false} />;
+    case "aviso-tuerca":
+      return <PantallaPendientes />;
   }
 }
 

@@ -1,6 +1,6 @@
 "use client";
 
-// Copiado de la app Poku Poku (src/components/calculadoras/CalcEquilibrio.tsx, commit a8db74e). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/components/calculadoras/CalcEquilibrio.tsx, commit efdd7c1). No editar aquí: npm run sincronizar
 /** 3 · Punto de equilibrio (Cima). Funciona sin login (lista para la web). */
 import { useState } from "react";
 import { calcularEquilibrio } from "@/lib/calculadoras/equilibrio";

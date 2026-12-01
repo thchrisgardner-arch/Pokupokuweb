@@ -13,7 +13,7 @@ import { Burbuja as BurbujaModulo, Marco as MarcoModulo } from "./Modulos";
 
 function Marco({ titulo, pestana, children }: { titulo: string; pestana: number; children: React.ReactNode }) {
   return (
-    <MarcoModulo titulo={titulo} pestanas={["Resumen", "Movimientos", "Ahorros"]} activa={pestana} nav={1}>
+    <MarcoModulo titulo={titulo} pestanas={["Resumen", "Movimientos", "Ahorros"]} activa={pestana} nav="finanzas">
       {children}
     </MarcoModulo>
   );

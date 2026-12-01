@@ -3,7 +3,8 @@
  * (src/personajes/fichas.ts); las conexiones son las reglas reales de la app
  * (src/lib/asistentes/conexiones.ts, textos del modo demo) y las preguntas solo dicen lo que la App hace hoy.
  */
-import type { AsistenteId } from "@/lib/asistentes/tipos";
+import type { AsistenteId, Momento } from "@/lib/asistentes/tipos";
+import type { Poder } from "~/personajes/fichas";
 import { soloPublicadas } from "~/inicio/preguntas-datos";
 
 export interface Funcion {
@@ -14,9 +15,55 @@ export interface Funcion {
   subtitulo: string;
   conexiones: { par: [AsistenteId, AsistenteId]; texto: string }[];
   preguntas: { p: string; r: string; confirmar?: string }[];
+  /** Pasos de «Así funciona» (si no se dan, los poderes del personaje) */
+  pasos?: Poder[];
+  /** Título para buscadores, si el de la página no sirve tal cual */
+  tituloSeo?: string;
+  /** Momento del personaje en la tarjeta del índice (si no, el de su ficha) */
+  momento?: Momento;
+  /** Enlaces del final de la página (si no se dan, todas las demás funciones) */
+  relacionados?: string[];
 }
 
 const TODAS: Funcion[] = [
+  {
+    slug: "pendientes",
+    personaje: "tuerca",
+    modulo: "Pendientes",
+    titulo: "Pendientes sin fecha.",
+    subtitulo: "Lo que tienes que hacer algún día, en una nota. Sin calendario y sin culpa.",
+    conexiones: [],
+    preguntas: [
+      { p: "¿Cuál es la diferencia entre un pendiente y una tarea de proyecto?", r: "Un pendiente es algo suelto y sin fecha. Si crece, lo pasas a un proyecto en un toque y queda como tarea, con su mini lista como subtareas." },
+      { p: "¿Puedo hacer listas dentro de una nota?", r: "Sí. Cada nota puede tener su mini lista, y cada ítem se tacha por separado." },
+    ],
+    tituloSeo: "Pendientes: notas sin fecha y sin culpa",
+    momento: "senalando",
+    pasos: [
+      {
+        id: "notas",
+        titulo: "Notas de 4 colores",
+        texto: "Verde suave, verde, gris claro o gris oscuro. Con etiqueta, fijadas arriba y una mini lista si la necesitas.",
+        momento: "trabajando",
+        pantalla: "pendientes",
+      },
+      {
+        id: "nota-menu",
+        titulo: "Todo desde el «⋮»",
+        texto: "Ponerle fecha, pasarla a un proyecto, mandarla a la wishlist, cambiar el color, fijarla o archivarla.",
+        momento: "senalando",
+        pantalla: "nota-menu",
+      },
+      {
+        id: "aviso-tuerca",
+        titulo: "Tuerca avisa, sin culpa",
+        texto: "Si una nota lleva más de 30 días, Tuerca te pregunta si le ponemos fecha. También puedes archivarla o decirle «Ahora no».",
+        momento: "pensativo",
+        pantalla: "aviso-tuerca",
+      },
+    ],
+    relacionados: ["calendario", "proyectos", "wishlist"],
+  },
   {
     slug: "finanzas",
     personaje: "centavo",
@@ -46,6 +93,7 @@ const TODAS: Funcion[] = [
     preguntas: [
       { p: "¿Qué pasa si fallo un día?", r: "Nada grave. La racha se puede reparar con XP, y Brote te avisa cuando una está por romperse." },
       { p: "¿Puedo elegir qué días hacer cada hábito?", r: "Sí. Cada hábito tiene sus días, y lo marcas desde Salud y hábitos o desde el inicio." },
+      { p: "¿Qué pasa si no fui al gym un día?", r: "Lo marcas como «No fui» o «Pausa», también en semanas anteriores. La pausa (por ejemplo, si estás enfermo o de viaje) no rompe tu racha." },
       { p: "¿Cómo calcula la alimentación?", r: "Con tu perfil físico: calorías, proteína, carbohidratos, grasas y agua para tu día." },
     ],
   },
@@ -109,6 +157,9 @@ const TODAS: Funcion[] = [
   },
 ];
 
-export const FUNCIONES_PAGINAS: Funcion[] = TODAS.map((f) => ({ ...f, preguntas: soloPublicadas(f.preguntas) }));
+/** En el mismo orden del menú de la App */
+const ORDEN = ["pendientes", "calendario", "finanzas", "habitos", "proyectos", "objetivos", "wishlist"];
+
+export const FUNCIONES_PAGINAS: Funcion[] = [...TODAS].sort((a, b) => ORDEN.indexOf(a.slug) - ORDEN.indexOf(b.slug)).map((f) => ({ ...f, preguntas: soloPublicadas(f.preguntas) }));
 
 export const FUNCION_POR_SLUG = Object.fromEntries(FUNCIONES_PAGINAS.map((f) => [f.slug, f])) as Record<string, Funcion>;

@@ -1,4 +1,4 @@
-// Copiado de la app Poku Poku (src/lib/calculadoras/medioPago.ts, commit a8db74e). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/lib/calculadoras/medioPago.ts, commit efdd7c1). No editar aquí: npm run sincronizar
 /** 4 · ¿Cuánto me llega de verdad? Monto + medio de pago → comisión, IVA de la comisión, retenciones y neto. */
 import { exigirNumero, pct, pesos } from "./comun";
 

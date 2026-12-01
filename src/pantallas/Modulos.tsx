@@ -14,8 +14,9 @@ import { Personaje } from "~/personajes/Personaje";
 import { useEnPantalla } from "~/motion/hooks";
 import { useMotion } from "~/motion/MotionProvider";
 import { useCaptura } from "./captura";
-import { AvisoGuardado, CabeceraCelular, HojaCaptura, MarcoEscritorio, NavCelular, Pestanas } from "./piezas";
+import { AvisoGuardado, CabeceraCelular, HojaCaptura, MarcoEscritorio, NavCelular, Pestanas, type IdNav } from "./piezas";
 import { useFormatoPantalla } from "./formato";
+import { BalanceVista, SEMANA_ACTUAL, SemanaVista } from "./Entreno";
 
 /* ═════════ Piezas comunes ═════════ */
 
@@ -24,7 +25,7 @@ export function Marco({
   subtitulo,
   pestanas,
   activa = 0,
-  nav = -1,
+  nav = null,
   navEscritorio,
   children,
 }: {
@@ -32,10 +33,10 @@ export function Marco({
   subtitulo?: string;
   pestanas?: string[];
   activa?: number;
-  /** Ítem activo de la barra inferior (0 Inicio, 1 Finanzas, 2 Proyectos, 3 Hábitos; -1 ninguno) */
-  nav?: number;
-  /** Ítem activo del menú lateral en escritorio (0 Inicio … 4 Wishlist, 5 Objetivos, 6 Calendario, 7 Progreso) */
-  navEscritorio?: number;
+  /** Ítem activo del menú (la barra inferior del celular solo marca Inicio, Finanzas, Proyectos y Hábitos) */
+  nav?: IdNav | null;
+  /** Ítem activo del menú lateral en escritorio, si es otro */
+  navEscritorio?: IdNav;
   children: ReactNode;
 }) {
   const formato = useFormatoPantalla();
@@ -96,7 +97,7 @@ function Barra({ pct, alerta }: { pct: number; alerta?: boolean }) {
 const DIAS = ["L", "M", "M", "J", "V", "S", "D"];
 
 /** Una pantalla de fondo con la captura rápida encima (guiada con frases de ejemplo) */
-function ConCaptura({ frases, activa, children }: { frases: string[]; activa: boolean; children: ReactNode }) {
+export function ConCaptura({ frases, activa, children }: { frases: string[]; activa: boolean; children: ReactNode }) {
   const formato = useFormatoPantalla();
   const caja = useRef<HTMLDivElement>(null);
   const visible = useEnPantalla(caja, "0px");
@@ -124,7 +125,7 @@ const HABITOS = [
 export function PantallaHabitos() {
   if (useFormatoPantalla() === "escritorio") return <HabitosEscritorio />;
   return (
-    <Marco titulo="Salud y hábitos" pestanas={["Hábitos", "Entrenamiento", "Alimentación"]} nav={3}>
+    <Marco titulo="Salud y hábitos" pestanas={["Hábitos", "Entrenamiento", "Alimentación"]} nav="habitos">
       <ul className="flex flex-col gap-2">
         {HABITOS.map((h) => (
           <li key={h.nombre} className="card p-4">
@@ -163,7 +164,7 @@ export function PantallaHabitos() {
 
 export function PantallaRacha() {
   return (
-    <Marco titulo="Progreso" nav={0} navEscritorio={7}>
+    <Marco titulo="Progreso" nav="inicio" navEscritorio="progreso">
       <div className="card flex flex-col items-center p-6 text-center">
         <Personaje id="brote" momento="en-racha" size={150} interactivo={false} />
         <p className="figure mt-2 text-[64px]">14</p>
@@ -196,30 +197,13 @@ const RUTINA = [
   { dia: "Domingo", que: "Cardio suave · 30 min", hecho: false },
 ];
 
+/** Entrenamiento con sus estados (Fui, No fui, Pausa, Sin marcar) y «Tu balance» de las últimas 8 semanas */
 export function PantallaEntreno() {
+  const celular = useFormatoPantalla() === "celular";
   return (
-    <Marco titulo="Salud y hábitos" pestanas={["Hábitos", "Entrenamiento", "Alimentación"]} activa={1} nav={3}>
-      <div className="card p-4">
-        <p className="text-[15px] font-bold">Esta semana</p>
-        <p className="mt-0.5 text-[12.5px] text-muted">2 de 4 entrenamientos</p>
-        <div className="mt-3">
-          <Barra pct={50} />
-        </div>
-      </div>
-      <ul className="mt-3 flex flex-col gap-2">
-        {RUTINA.map((r) => (
-          <li key={r.dia} className={cn("flex items-center gap-3 rounded-[18px] p-4", r.hoy ? "bg-fg text-on-fg" : "card")}>
-            <span className={cn("grid h-9 w-9 place-items-center rounded-full", r.hecho ? "bg-brand text-fg" : r.hoy ? "bg-on-fg/15" : "bg-bg")}>
-              {r.hecho ? <Check size={16} strokeWidth={3} aria-hidden /> : null}
-            </span>
-            <span className="flex-1">
-              <span className="block text-[15px] font-medium">{r.dia}</span>
-              <span className={cn("block text-[12.5px]", r.hoy ? "text-on-fg/70" : "text-muted")}>{r.que}</span>
-            </span>
-            {r.hoy ? <span className="rounded-full bg-brand px-3 py-1 text-[12px] font-medium text-fg">Hoy</span> : null}
-          </li>
-        ))}
-      </ul>
+    <Marco titulo="Salud y hábitos" pestanas={["Hábitos", "Entrenamiento", "Alimentación"]} activa={1} nav="habitos">
+      <SemanaVista titulo={celular ? "Semana del 23 al 29" : "Semana del 23 al 29 de noviembre"} resumen="3 de 5 · 60 % · te falta el viernes" dias={SEMANA_ACTUAL} actual />
+      <BalanceVista className={celular ? "mt-3" : undefined} mensaje="El miércoles no se pudo. Esta semana vamos por 5." />
     </Marco>
   );
 }
@@ -231,7 +215,7 @@ export function PantallaAlimentacion() {
     { n: "Grasas", v: 48, meta: 70 },
   ];
   return (
-    <Marco titulo="Salud y hábitos" pestanas={["Hábitos", "Entrenamiento", "Alimentación"]} activa={2} nav={3}>
+    <Marco titulo="Salud y hábitos" pestanas={["Hábitos", "Entrenamiento", "Alimentación"]} activa={2} nav="habitos">
       <div className="card-inverse card p-5">
         <p className="text-[14px] font-bold">Calorías de hoy</p>
         <p className="figure mt-4 text-[44px]">1.540</p>
@@ -277,7 +261,7 @@ const TAREAS = [
 export function PantallaProyecto() {
   if (useFormatoPantalla() === "escritorio") return <ProyectoEscritorio />;
   return (
-    <Marco titulo="Monni" subtitulo="Proyecto · branding" pestanas={["Tareas", "Notas", "Reuniones", "Dinero"]} nav={2}>
+    <Marco titulo="Monni" subtitulo="Proyecto · branding" pestanas={["Tareas", "Notas", "Reuniones", "Dinero"]} nav="proyectos">
       <div className="card p-4">
         <div className="flex items-center justify-between text-[14px]">
           <span className="font-bold">Avance</span>
@@ -330,7 +314,7 @@ export function PantallaEnfoque() {
 
 export function PantallaDineroProyecto() {
   return (
-    <Marco titulo="Monni" subtitulo="Proyecto · branding" pestanas={["Tareas", "Notas", "Reuniones", "Dinero"]} activa={3} nav={2}>
+    <Marco titulo="Monni" subtitulo="Proyecto · branding" pestanas={["Tareas", "Notas", "Reuniones", "Dinero"]} activa={3} nav="proyectos">
       <div className="grid grid-cols-2 gap-3">
         <div className="card-inverse card p-4">
           <p className="text-[13px] font-bold">Ingresos</p>
@@ -365,7 +349,7 @@ export function PantallaDineroProyecto() {
 export function PantallaNotaVoz() {
   const onda = [6, 12, 20, 14, 28, 18, 10, 24, 30, 16, 8, 22, 26, 12, 18, 9, 20, 28, 14, 6, 16, 24, 12, 20, 10, 18];
   return (
-    <Marco titulo="Monni" subtitulo="Proyecto · branding" pestanas={["Tareas", "Notas", "Reuniones", "Dinero"]} activa={1} nav={2}>
+    <Marco titulo="Monni" subtitulo="Proyecto · branding" pestanas={["Tareas", "Notas", "Reuniones", "Dinero"]} activa={1} nav="proyectos">
       <div className="card p-4">
         <div className="flex items-center gap-3">
           <span className="grid h-11 w-11 place-items-center rounded-full bg-fg text-on-fg">
@@ -414,7 +398,7 @@ const SEMANA = [
 function PantallaSemana() {
   if (useFormatoPantalla() === "escritorio") return <CalendarioEscritorio />;
   return (
-    <Marco titulo="Calendario" subtitulo="Eventos, entrenamientos, pagos, vencimientos, tareas y metas." pestanas={["Mes", "Semana", "Día"]} activa={1} navEscritorio={6}>
+    <Marco titulo="Calendario" subtitulo="Eventos, entrenamientos, pagos, vencimientos, tareas y metas." pestanas={["Mes", "Semana", "Día"]} activa={1} navEscritorio="calendario">
       <ul className="flex flex-col gap-2">
         {SEMANA.map((d) => (
           <li key={d.dia} className="card p-3">
@@ -454,7 +438,7 @@ export function PantallaCapturaEvento({ activa }: { activa: boolean }) {
 
 export function PantallaReunion() {
   return (
-    <Marco titulo="Monni" subtitulo="Proyecto · branding" pestanas={["Tareas", "Notas", "Reuniones", "Dinero"]} activa={2} nav={2}>
+    <Marco titulo="Monni" subtitulo="Proyecto · branding" pestanas={["Tareas", "Notas", "Reuniones", "Dinero"]} activa={2} nav="proyectos">
       <div className="card-inverse card p-5">
         <p className="text-[13px] text-on-fg/70">Próxima reunión · en 25 min</p>
         <p className="mt-2 text-[20px] font-bold">Revisión de propuesta</p>
@@ -485,7 +469,7 @@ export function PantallaReunion() {
 
 export function PantallaDiaLleno() {
   return (
-    <Marco titulo="Calendario" pestanas={["Mes", "Semana", "Día"]} activa={2} navEscritorio={6}>
+    <Marco titulo="Calendario" pestanas={["Mes", "Semana", "Día"]} activa={2} navEscritorio="calendario">
       <div className="card p-4">
         <p className="text-[15px] font-bold">Viernes 27</p>
         <ul className="mt-3 flex flex-col gap-1.5 text-[13.5px]">
@@ -531,7 +515,7 @@ export function PantallaObjetivos() {
     { o: "Terminar el curso de inglés", area: "Aprendizaje", pct: 55 },
   ];
   return (
-    <Marco navEscritorio={5} titulo="Objetivos 2027" subtitulo="Tu planificación anual por áreas de vida.">
+    <Marco navEscritorio="objetivos" titulo="Objetivos 2027" subtitulo="Tu planificación anual por áreas de vida.">
       <ul className="flex flex-col gap-2">
         {objetivos.map((o) => (
           <li key={o.o} className="card p-4">
@@ -555,7 +539,7 @@ export function PantallaObjetivos() {
 
 export function PantallaObjetivoCompra() {
   return (
-    <Marco navEscritorio={5} titulo="Objetivos 2027" subtitulo="Experiencias">
+    <Marco navEscritorio="objetivos" titulo="Objetivos 2027" subtitulo="Experiencias">
       <div className="card-inverse card p-5">
         <p className="text-[14px] font-bold">Viajar a Cartagena</p>
         <p className="mt-1 text-[12.5px] text-on-fg/70">Objetivo de compra · unido a su meta de ahorro</p>
@@ -583,7 +567,7 @@ export function PantallaObjetivoCompra() {
 export function PantallaCumplimiento() {
   const total = Math.round(AREAS.reduce((s, a) => s + a.pct, 0) / AREAS.length);
   return (
-    <Marco navEscritorio={5} titulo="Objetivos 2027" subtitulo="Cumplimiento del año">
+    <Marco navEscritorio="objetivos" titulo="Objetivos 2027" subtitulo="Cumplimiento del año">
       <div className="card flex items-center gap-5 p-5">
         <svg viewBox="0 0 120 120" className="h-[110px] w-[110px] shrink-0 -rotate-90" aria-hidden>
           <circle cx="60" cy="60" r="50" fill="none" stroke="var(--color-elev)" strokeWidth="14" />
@@ -613,7 +597,7 @@ export function PantallaCumplimiento() {
 
 export function PantallaConexionCima() {
   return (
-    <Marco titulo="Inicio" nav={0}>
+    <Marco titulo="Inicio" nav="inicio">
       <div className="card p-5">
         <div className="flex items-end">
           <Personaje id="cima" momento="pensativo" size={86} interactivo={false} />
@@ -642,7 +626,7 @@ const DESEOS = [
 function PantallaListaDeseos() {
   if (useFormatoPantalla() === "escritorio") return <WishlistEscritorio />;
   return (
-    <Marco navEscritorio={4} titulo="Wishlist" subtitulo="Tu biblioteca de compras y deseos.">
+    <Marco navEscritorio="wishlist" titulo="Wishlist" subtitulo="Tu biblioteca de compras y deseos.">
       <ul className="flex flex-col gap-2">
         {DESEOS.map((d) => {
           const pct = Math.round((d.ahorrado / d.precio) * 100);
@@ -674,7 +658,7 @@ export function PantallaCapturaDeseo({ activa }: { activa: boolean }) {
 
 export function PantallaEnlace() {
   return (
-    <Marco navEscritorio={4} titulo="Wishlist" subtitulo="Nuevo deseo">
+    <Marco navEscritorio="wishlist" titulo="Wishlist" subtitulo="Nuevo deseo">
       <div className="card p-4">
         <p className="text-[13px] text-muted">Pega el enlace del producto</p>
         <div className="mt-2 flex h-11 items-center gap-2 rounded-[14px] bg-bg px-3 text-[13.5px]">
@@ -703,7 +687,7 @@ export function PantallaEnlace() {
 
 export function PantallaDeseoMeta() {
   return (
-    <Marco navEscritorio={4} titulo="Wishlist" subtitulo="Audífonos inalámbricos">
+    <Marco navEscritorio="wishlist" titulo="Wishlist" subtitulo="Audífonos inalámbricos">
       <div className="card-inverse card p-5">
         <p className="text-[14px] font-bold">Meta de ahorro: Tecnología</p>
         <p className="figure mt-4 text-[40px]">{formatCOP(210_000)}</p>
@@ -729,7 +713,7 @@ export function PantallaDeseoMeta() {
 
 export function PantallaCuandoComprar() {
   return (
-    <Marco titulo="Inicio" nav={0}>
+    <Marco titulo="Inicio" nav="inicio">
       <div className="card p-5">
         <div className="flex items-end">
           <Personaje id="antojo" momento="feliz" size={86} interactivo={false} />
@@ -808,7 +792,7 @@ const VINCULOS: { id: AsistenteId; v: number }[] = [
 
 export function PantallaProgreso() {
   return (
-    <Marco titulo="Progreso" nav={0} navEscritorio={7}>
+    <Marco titulo="Progreso" nav="inicio" navEscritorio="progreso">
       <div className="card-inverse card p-5">
         <p className="text-[14px] font-bold">Nivel</p>
         <p className="figure mt-4 text-[52px]">Nv. 6</p>
@@ -839,7 +823,7 @@ export function PantallaProgreso() {
 /* ═════════ Vistas propias de escritorio ═════════ */
 
 /** Marco de escritorio con encabezado de módulo y contenido libre (sin la cuadrícula de dos columnas) */
-function MarcoLibre({ titulo, subtitulo, pestanas, activa = 0, nav, children }: { titulo: string; subtitulo?: string; pestanas?: string[]; activa?: number; nav: number; children: ReactNode }) {
+function MarcoLibre({ titulo, subtitulo, pestanas, activa = 0, nav, children }: { titulo: string; subtitulo?: string; pestanas?: string[]; activa?: number; nav: IdNav; children: ReactNode }) {
   return (
     <MarcoEscritorio activo={nav}>
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden px-8 pt-7">
@@ -858,7 +842,7 @@ function MarcoLibre({ titulo, subtitulo, pestanas, activa = 0, nav, children }: 
 
 function HabitosEscritorio() {
   return (
-    <MarcoLibre titulo="Salud y hábitos" subtitulo="Hábitos, rutina de entrenamiento y alimentación." pestanas={["Hábitos", "Entrenamiento", "Alimentación"]} nav={3}>
+    <MarcoLibre titulo="Salud y hábitos" subtitulo="Hábitos, rutina de entrenamiento y alimentación." pestanas={["Hábitos", "Entrenamiento", "Alimentación"]} nav="habitos">
       <div className="grid grid-cols-[1fr_340px] items-start gap-5">
         <div className="card p-6">
           <div className="grid grid-cols-[1.6fr_repeat(7,52px)_90px] items-center gap-y-4 text-[15px]">
@@ -946,7 +930,7 @@ const COLUMNAS_TABLERO = [
 
 function ProyectoEscritorio() {
   return (
-    <MarcoLibre titulo="Monni" subtitulo="Proyecto · branding" pestanas={["Tareas", "Notas", "Reuniones", "Dinero"]} nav={2}>
+    <MarcoLibre titulo="Monni" subtitulo="Proyecto · branding" pestanas={["Tareas", "Notas", "Reuniones", "Dinero"]} nav="proyectos">
       <div className="grid grid-cols-[1fr_1fr_1fr_300px] items-start gap-4">
         {COLUMNAS_TABLERO.map((c) => (
           <div key={c.t} className="card p-3">
@@ -1037,7 +1021,7 @@ function CalendarioEscritorio() {
   // Noviembre de 2026 empieza en domingo: seis casillas vacías antes del 1 (semana de lunes a domingo)
   const casillas = [...Array.from({ length: 6 }, () => 0), ...Array.from({ length: 30 }, (_, i) => i + 1)];
   return (
-    <MarcoLibre titulo="Calendario" subtitulo="Noviembre de 2026" pestanas={["Mes", "Semana", "Día"]} nav={6}>
+    <MarcoLibre titulo="Calendario" subtitulo="Noviembre de 2026" pestanas={["Mes", "Semana", "Día"]} nav="calendario">
       <div className="grid grid-cols-[1fr_290px] items-start gap-5">
         <div className="card p-4">
           <div className="grid grid-cols-7 gap-1.5">
@@ -1086,7 +1070,7 @@ const DESEOS_ESCRITORIO = [
 
 function WishlistEscritorio() {
   return (
-    <MarcoLibre titulo="Wishlist" subtitulo="Tu biblioteca de compras y deseos." pestanas={["Todos", "Con meta", "Comprados"]} nav={4}>
+    <MarcoLibre titulo="Wishlist" subtitulo="Tu biblioteca de compras y deseos." pestanas={["Todos", "Con meta", "Comprados"]} nav="wishlist">
       <div className="grid grid-cols-[1fr_290px] items-start gap-5">
         <ul className="grid grid-cols-3 gap-3">
           {DESEOS_ESCRITORIO.map((d) => {
@@ -1155,7 +1139,7 @@ const OBJETIVO_AREA: Record<string, string> = {
 function ObjetivosEscritorio() {
   const total = Math.round(AREAS.reduce((s, x) => s + x.pct, 0) / AREAS.length);
   return (
-    <MarcoLibre titulo="Objetivos 2027" subtitulo="Tu planificación anual por áreas de vida." nav={5}>
+    <MarcoLibre titulo="Objetivos 2027" subtitulo="Tu planificación anual por áreas de vida." nav="objetivos">
       <div className="grid grid-cols-[1fr_290px] items-start gap-5">
         <ul className="grid grid-cols-3 gap-3">
           {AREAS.map((a) => (

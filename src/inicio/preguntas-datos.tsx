@@ -59,7 +59,7 @@ const TODAS_INICIO: Pregunta[] = [
   },
   {
     p: "¿Quiénes son los personajes?",
-    r: "Seis asistentes, uno por área: Centavo (finanzas), Brote (hábitos), Tuerca (proyectos), Tic (calendario), Cima (objetivos) y Antojo (wishlist). Reaccionan a lo que haces, celebran tus avances y crecen contigo.",
+    r: "Seis asistentes, cada uno a cargo de su área: Centavo (finanzas), Brote (hábitos), Tuerca (proyectos y pendientes), Tic (calendario), Cima (objetivos) y Antojo (wishlist). Reaccionan a lo que haces, celebran tus avances y crecen contigo.",
   },
 ];
 

@@ -1,6 +1,6 @@
 "use client";
 
-// Copiado de la app Poku Poku (src/components/graficas/MapaCalor.tsx, commit a8db74e). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/components/graficas/MapaCalor.tsx, commit efdd7c1). No editar aquí: npm run sincronizar
 /**
  * 10 · Mapa de calor simple: filas × columnas (p. ej. franjas del día × días de la semana). Cada celda
  * mezcla el acento con la pista según su peso frente a la celda mayor. El valor va en el globo nativo

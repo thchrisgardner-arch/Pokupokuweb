@@ -1,6 +1,6 @@
 "use client";
 
-// Copiado de la app Poku Poku (src/components/calculadoras/CalcIndependiente.tsx, commit a8db74e). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/components/calculadoras/CalcIndependiente.tsx, commit efdd7c1). No editar aquí: npm run sincronizar
 /** 5 · Seguridad social del independiente (Tic). Funciona sin login (lista para la web). */
 import { useState } from "react";
 import { req, type Parametros } from "@/lib/calculadoras/comun";

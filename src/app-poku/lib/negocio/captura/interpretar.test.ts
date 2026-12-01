@@ -1,4 +1,4 @@
-// Copiado de la app Poku Poku (src/lib/negocio/captura/interpretar.test.ts, commit a8db74e). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/lib/negocio/captura/interpretar.test.ts, commit efdd7c1). No editar aquí: npm run sincronizar
 import { describe, expect, it } from "vitest";
 import { interpretarNegocio, resumenPropuesta, type ContextoNegocio, type PropuestaNegocio } from "./interpretar";
 
