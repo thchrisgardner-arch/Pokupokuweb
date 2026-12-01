@@ -1,6 +1,6 @@
 "use client";
 
-// Copiado de la app Poku Poku (src/components/graficas/piezas.tsx, commit 17a7711). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/components/graficas/piezas.tsx, commit 7265c83). No editar aquí: npm run sincronizar
 /**
  * Piezas comunes del sistema de gráficas (Parte 3). Puras: reciben datos por props y no conocen
  * ningún espacio más allá del atributo data-graf (que solo cambia el acento).

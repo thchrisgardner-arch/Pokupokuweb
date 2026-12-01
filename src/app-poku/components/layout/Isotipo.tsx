@@ -1,4 +1,4 @@
-// Copiado de la app Poku Poku (src/components/layout/Isotipo.tsx, commit 17a7711). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/components/layout/Isotipo.tsx, commit 7265c83). No editar aquí: npm run sincronizar
 /**
  * Isotipo de Poku Poku: el rostro de Centavo (la mascota amarilla), sonriendo.
  * Un solo dibujo en SVG (texto fijo, colores fijos) que usan la app y las rutas que generan los

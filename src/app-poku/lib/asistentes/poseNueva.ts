@@ -1,4 +1,4 @@
-// Copiado de la app Poku Poku (src/lib/asistentes/poseNueva.ts, commit 17a7711). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/lib/asistentes/poseNueva.ts, commit 7265c83). No editar aquí: npm run sincronizar
 /**
  * Equivalencias del dibujo viejo (momentos y expresiones del rig por capas) a las 8 poses nuevas en
  * vector limpio. Tabla aprobada en docs/personajes/INVENTARIO.md (sección 3).

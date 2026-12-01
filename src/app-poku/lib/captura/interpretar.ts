@@ -1,4 +1,4 @@
-// Copiado de la app Poku Poku (src/lib/captura/interpretar.ts, commit 17a7711). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/lib/captura/interpretar.ts, commit 7265c83). No editar aquí: npm run sincronizar
 /**
  * Captura rápida: convierte una frase en español de Colombia en una propuesta de registro
  * ("almuerzo 25 mil nequi" → gasto de $25.000 en Alimentación, cuenta Nequi, hoy).

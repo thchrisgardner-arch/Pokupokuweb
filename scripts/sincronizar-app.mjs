@@ -27,6 +27,10 @@ const ARCHIVOS = [
   // Personajes en vector limpio (aprobados el 2026-12-01): <Asistente> los dibuja con <Personaje>
   "components/personajes/Personaje.tsx",
   "components/personajes/personajes.css",
+  // Personajes vivos: cara aparte y animada (parpadeo, mirada, expresiones) sobre el dibujo aprobado
+  "components/personajes/Cara.tsx",
+  "components/personajes/PersonajeVivo.tsx",
+  ...["centavo", "brote", "tuerca", "tic", "cima", "antojo"].map((n) => `components/personajes/caras/${n}.json`),
   "lib/asistentes/poseNueva.ts",
   "lib/asistentes/tipos.ts",
   "lib/asistentes/crecimiento.ts",
@@ -91,9 +95,11 @@ for (const ruta of ARCHIVOS) {
   let texto = readFileSync(origen, "utf8");
   for (const [de, a] of REESCRIBIR) texto = texto.replaceAll(de, a);
   const css = ruta.endsWith(".css");
-  // "use client" tiene que seguir siendo la primera línea
+  // "use client" tiene que seguir siendo la primera línea; los JSON van tal cual (no admiten comentarios)
   const directiva = texto.match(/^\s*["']use client["'];?\s*\n/);
-  if (directiva) texto = directiva[0] + aviso(ruta, css) + texto.slice(directiva[0].length);
+  if (ruta.endsWith(".json")) {
+    /* sin aviso */
+  } else if (directiva) texto = directiva[0] + aviso(ruta, css) + texto.slice(directiva[0].length);
   else texto = aviso(ruta, css) + texto;
   const salida = join(destino, ruta);
   mkdirSync(dirname(salida), { recursive: true });
