@@ -1,4 +1,4 @@
-// Copiado de la app Poku Poku (src/lib/negocio/permisos.ts, commit efdd7c1). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/lib/negocio/permisos.ts, commit 17a7711). No editar aquí: npm run sincronizar
 /**
  * Permisos por rol en la interfaz. Son un ESPEJO de la RLS (supabase/migrations/1001): la base de
  * datos es la que de verdad protege; esto solo decide qué se muestra. Si cambias uno, cambia el otro.

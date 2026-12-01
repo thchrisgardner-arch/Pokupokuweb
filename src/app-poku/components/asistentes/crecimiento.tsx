@@ -1,4 +1,4 @@
-// Copiado de la app Poku Poku (src/components/asistentes/crecimiento.tsx, commit efdd7c1). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/components/asistentes/crecimiento.tsx, commit 17a7711). No editar aquí: npm run sincronizar
 /**
  * Rasgos de crecimiento propios de cada asistente (Fase 5). La etapa "inicial" es el dibujo de
  * siempre; cada etapa siguiente solo SUMA piezas encima, sin cambiar forma, tamaño ni colores base.

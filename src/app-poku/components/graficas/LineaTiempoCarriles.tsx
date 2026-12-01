@@ -1,6 +1,6 @@
 "use client";
 
-// Copiado de la app Poku Poku (src/components/graficas/LineaTiempoCarriles.tsx, commit efdd7c1). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/components/graficas/LineaTiempoCarriles.tsx, commit 17a7711). No editar aquí: npm run sincronizar
 /**
  * 7 · Línea de tiempo por carriles (personas o agentes): bloques redondeados sobre una cuadrícula de
  * horas, una línea punteada en «ahora» y las celdas vacías con rayas grises.

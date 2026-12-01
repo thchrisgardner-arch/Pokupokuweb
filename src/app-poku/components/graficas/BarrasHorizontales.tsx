@@ -1,6 +1,6 @@
 "use client";
 
-// Copiado de la app Poku Poku (src/components/graficas/BarrasHorizontales.tsx, commit efdd7c1). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/components/graficas/BarrasHorizontales.tsx, commit 17a7711). No editar aquí: npm run sincronizar
 /**
  * 11 · Barras horizontales con una marca de referencia (p. ej. existencias frente al mínimo). La barra va
  * en el tono que diga su estado; la referencia es una raya vertical en tinta. Nombre y cifra siempre

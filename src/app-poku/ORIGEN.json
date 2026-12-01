@@ -1,13 +1,16 @@
 {
   "app": "../2027",
-  "commit": "efdd7c1",
-  "fecha": "2026-12-01T15:50:51.332Z",
+  "commit": "17a7711",
+  "fecha": "2026-12-01T21:36:35.176Z",
   "archivos": [
     "components/asistentes/Asistente.tsx",
     "components/asistentes/asistentes.css",
     "components/asistentes/figuras.tsx",
     "components/asistentes/momentos.ts",
     "components/asistentes/crecimiento.tsx",
+    "components/personajes/Personaje.tsx",
+    "components/personajes/personajes.css",
+    "lib/asistentes/poseNueva.ts",
     "lib/asistentes/tipos.ts",
     "lib/asistentes/crecimiento.ts",
     "lib/captura/interpretar.ts",

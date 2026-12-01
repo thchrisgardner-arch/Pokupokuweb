@@ -171,7 +171,7 @@ export const FICHAS: Record<AsistenteId, Ficha> = {
   tic: {
     id: "tic",
     nombre: "Tic",
-    animal: "Gallo",
+    animal: "Pingüino",
     area: "Calendario",
     funcionHref: "/funciones/calendario",
     rutaApp: "/calendario",

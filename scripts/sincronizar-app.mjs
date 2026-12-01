@@ -24,6 +24,10 @@ const ARCHIVOS = [
   "components/asistentes/figuras.tsx",
   "components/asistentes/momentos.ts",
   "components/asistentes/crecimiento.tsx",
+  // Personajes en vector limpio (aprobados el 2026-12-01): <Asistente> los dibuja con <Personaje>
+  "components/personajes/Personaje.tsx",
+  "components/personajes/personajes.css",
+  "lib/asistentes/poseNueva.ts",
   "lib/asistentes/tipos.ts",
   "lib/asistentes/crecimiento.ts",
   "lib/captura/interpretar.ts",
@@ -94,6 +98,17 @@ for (const ruta of ARCHIVOS) {
   const salida = join(destino, ruta);
   mkdirSync(dirname(salida), { recursive: true });
   writeFileSync(salida, texto);
+}
+
+/* ── SVG de los personajes: public/personajes/svg/<nombre>/<pose>.svg, igual que en la app ── */
+{
+  const svgApp = join(app, "public", "personajes", "svg");
+  const svgSitio = join(raiz, "public", "personajes", "svg");
+  rmSync(svgSitio, { recursive: true, force: true });
+  for (const nombre of readdirSync(svgApp)) {
+    mkdirSync(join(svgSitio, nombre), { recursive: true });
+    for (const archivo of readdirSync(join(svgApp, nombre))) writeFileSync(join(svgSitio, nombre, archivo), readFileSync(join(svgApp, nombre, archivo)));
+  }
 }
 
 /* ── Parámetros legales: fuente única de las calculadoras, igual que en la app ── */

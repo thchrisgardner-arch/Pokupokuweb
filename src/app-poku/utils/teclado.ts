@@ -1,4 +1,4 @@
-// Copiado de la app Poku Poku (src/utils/teclado.ts, commit efdd7c1). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/utils/teclado.ts, commit 17a7711). No editar aquí: npm run sincronizar
 import type { KeyboardEvent } from "react";
 
 /**

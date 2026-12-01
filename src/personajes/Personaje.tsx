@@ -22,7 +22,7 @@ export const PERSONAJES: Record<AsistenteId, { nombre: string; animal: string; a
   centavo: { nombre: "Centavo", animal: "Hámster", area: "Finanzas" },
   brote: { nombre: "Brote", animal: "Tortuga", area: "Salud y hábitos" },
   tuerca: { nombre: "Tuerca", animal: "Castor", area: "Proyectos" },
-  tic: { nombre: "Tic", animal: "Gallo", area: "Calendario" },
+  tic: { nombre: "Tic", animal: "Pingüino", area: "Calendario" },
   cima: { nombre: "Cima", animal: "Cabra de montaña", area: "Objetivos" },
   antojo: { nombre: "Antojo", animal: "Mapache", area: "Wishlist" },
 };

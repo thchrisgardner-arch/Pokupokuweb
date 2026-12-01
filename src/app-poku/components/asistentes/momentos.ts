@@ -1,4 +1,4 @@
-// Copiado de la app Poku Poku (src/components/asistentes/momentos.ts, commit efdd7c1). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/components/asistentes/momentos.ts, commit 17a7711). No editar aquí: npm run sincronizar
 /**
  * Los 20 momentos de los asistentes (Fase 4). Cada momento combina ángulo + postura + ojos + boca +
  * efectos + accesorio de situación, armado sobre el rig actual de cada personaje (figuras.tsx):

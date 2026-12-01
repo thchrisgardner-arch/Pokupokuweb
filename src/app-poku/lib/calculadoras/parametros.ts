@@ -1,4 +1,4 @@
-// Copiado de la app Poku Poku (src/lib/calculadoras/parametros.ts, commit efdd7c1). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/lib/calculadoras/parametros.ts, commit 17a7711). No editar aquí: npm run sincronizar
 /**
  * Arma el objeto `P` de una calculadora a partir de la lista de parámetros legales, con el valor
  * vigente EN LA FECHA del cálculo. Si falta alguno, lo dice (y el cálculo no sigue).
