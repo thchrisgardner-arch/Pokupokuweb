@@ -15,6 +15,7 @@ import {
   LayoutDashboard,
   Plus,
   Search,
+  StickyNote,
   Settings,
   Target,
   Trophy,
@@ -32,16 +33,23 @@ import { Personaje, type PersonajeHandle } from "~/personajes/Personaje";
 import { USUARIO, type MovimientoEjemplo } from "./datos";
 import { nombreAsistente, TIPO_LABEL, type EstadoCaptura } from "./captura";
 
+/** Menú lateral de la App, en su orden (src/components/layout/nav.ts de la App). Línea sutil antes de Proyectos. */
 export const NAV = [
-  { label: "Inicio", Icono: LayoutDashboard },
-  { label: "Finanzas", Icono: Wallet },
-  { label: "Proyectos", Icono: FolderKanban },
-  { label: "Hábitos", Icono: HeartPulse },
-  { label: "Wishlist", Icono: Gift },
-  { label: "Objetivos", Icono: Target },
-  { label: "Calendario", Icono: CalendarDays },
-  { label: "Progreso", Icono: Trophy },
-];
+  { id: "inicio", label: "Inicio", Icono: LayoutDashboard },
+  { id: "pendientes", label: "Pendientes", Icono: StickyNote },
+  { id: "calendario", label: "Calendario", Icono: CalendarDays },
+  { id: "finanzas", label: "Finanzas", Icono: Wallet },
+  { id: "habitos", label: "Hábitos", Icono: HeartPulse },
+  { id: "proyectos", label: "Proyectos", Icono: FolderKanban, separadorAntes: true },
+  { id: "objetivos", label: "Objetivos", Icono: Target },
+  { id: "wishlist", label: "Wishlist", Icono: Gift },
+  { id: "progreso", label: "Progreso", Icono: Trophy },
+] as const;
+
+export type IdNav = (typeof NAV)[number]["id"];
+
+/** Barra inferior del celular: no cambia con el orden del menú (Inicio, Finanzas, Proyectos, Hábitos) */
+const BARRA: IdNav[] = ["inicio", "finanzas", "proyectos", "habitos"];
 
 export function PildoraRacha() {
   return (
@@ -301,18 +309,18 @@ export function CabeceraCelular() {
   );
 }
 
-export function NavCelular({ activo = 1 }: { activo?: number }) {
-  const items = [NAV[0], NAV[1], NAV[2], NAV[3]];
+export function NavCelular({ activo = "finanzas" }: { activo?: IdNav | null }) {
+  const items = BARRA.map((id) => NAV.find((n) => n.id === id)!);
   return (
     <div className="absolute inset-x-5 bottom-7 z-30 flex items-center gap-3">
       <div className="flex flex-1 items-center justify-between rounded-full bg-bg px-2 py-2 shadow-[var(--sombra-suave)]">
-        {items.map(({ label, Icono }, i) => (
+        {items.map(({ id, label, Icono }) => (
           <span
-            key={label}
-            className={cn("flex h-11 items-center gap-1.5 rounded-full px-3 text-[13.5px]", i === activo ? "bg-card font-medium" : "text-fg")}
+            key={id}
+            className={cn("flex h-11 items-center gap-1.5 rounded-full px-3 text-[13.5px]", id === activo ? "bg-card font-medium" : "text-fg")}
           >
             <Icono size={19} aria-hidden />
-            {i === activo ? label : null}
+            {id === activo ? label : null}
           </span>
         ))}
         <span className="grid h-11 w-11 place-items-center">
@@ -326,15 +334,18 @@ export function NavCelular({ activo = 1 }: { activo?: number }) {
   );
 }
 
-export function MarcoEscritorio({ children, activo = 1 }: { children: ReactNode; activo?: number }) {
+export function MarcoEscritorio({ children, activo = "finanzas" }: { children: ReactNode; activo?: IdNav | null }) {
   return (
     <div className="flex h-full bg-canvas">
       <aside className="flex w-[84px] shrink-0 flex-col items-center gap-2 py-5">
         <Isotipo size={36} />
         <div className="mt-6 flex flex-col gap-2">
-          {NAV.map(({ label, Icono }, i) => (
-            <span key={label} className={cn("grid h-11 w-11 place-items-center rounded-full", i === activo ? "bg-fg text-on-fg" : "text-fg")}>
-              <Icono size={20} aria-hidden />
+          {NAV.map((n) => (
+            <span key={n.id} className="contents">
+              {"separadorAntes" in n ? <span className="mx-auto my-0.5 h-px w-6 bg-line-strong" /> : null}
+              <span className={cn("grid h-11 w-11 place-items-center rounded-full", n.id === activo ? "bg-fg text-on-fg" : "text-fg")}>
+                <n.Icono size={20} aria-hidden />
+              </span>
             </span>
           ))}
         </div>

@@ -1,4 +1,4 @@
-// Copiado de la app Poku Poku (src/components/asistentes/figuras.tsx, commit a8db74e). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/components/asistentes/figuras.tsx, commit efdd7c1). No editar aquí: npm run sincronizar
 /**
  * Rigs de los 6 asistentes (viewBox 0 0 200 200), estilo plano de dos tonos y sin contorno:
  * cuerpo en bloque redondeado con la cabeza integrada, sombra del mismo color en la parte baja,

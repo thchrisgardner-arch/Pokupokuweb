@@ -37,6 +37,9 @@ const ARCHIVOS = [
   "utils/dates.ts",
   "utils/money.ts",
   "utils/teclado.ts",
+  // Pendientes: colores de las notas y antigüedad («hace 34 días»), iguales a los de la app
+  "lib/pendientes/pendientes.ts",
+  "modules/pendientes/pendientes.css",
   // Subsitio Empresas: gráficas, «Escribe como hablas» del negocio, permisos por rol y calculadoras
   ...listar("components/graficas", (n) => n !== "calculos.test.ts"),
   "lib/negocio/tipos.ts",

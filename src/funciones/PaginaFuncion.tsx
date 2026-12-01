@@ -5,10 +5,11 @@
  * (celular o escritorio, según el selector), conexiones con otros módulos, mini preguntas y CTA.
  */
 import Link from "next/link";
-import { useRef } from "react";
+import { Suspense, useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Personaje } from "~/personajes/Personaje";
-import { FICHAS, PERSONAJES_EN_ORDEN } from "~/personajes/fichas";
+import { FICHAS } from "~/personajes/fichas";
+import { cn } from "@/utils/cn";
 import { EnlacePersonaje } from "~/personajes/Transicion";
 import { Poderes } from "~/personaje-pagina/Poderes";
 import { FormatoProvider, SelectorFormato } from "~/pantallas/formato";
@@ -17,15 +18,39 @@ import { BotonEnlace, urlApp } from "~/ui";
 import { TextoRevelado } from "~/motion/TextoRevelado";
 import { useGsap } from "~/motion/useGsap";
 import { CURVA, DURACION, SQUASH } from "~/motion/tokens";
-import type { Funcion } from "./datos";
+import { DispositivoDoble } from "~/dispositivos/DispositivoDoble";
+import { PendientesCelular, PendientesEscritorio } from "~/pantallas/Pendientes";
+import { FUNCION_POR_SLUG, FUNCIONES_PAGINAS, type Funcion } from "./datos";
+import { SeccionesPendientes } from "./Pendientes";
+import { BloqueEntreno } from "./Entreno";
 
 const conEspacioFijo = (t: string) => t.replace(/(\d) %/g, "$1 %");
 
+/** Pendientes estrena el hero con el iPhone y el MacBook: su función todavía no tiene personaje propio */
+function DispositivosPendientes() {
+  return (
+    <div className="relative mx-auto w-full max-w-[640px] pt-[10%]">
+      <DispositivoDoble
+        etiquetaCelular="En el celular: Pendientes, notas sin fecha en 4 colores y el aviso de Tuerca"
+        etiquetaEscritorio="En el computador: Pendientes, el tablero de notas con etiquetas y el aviso de Tuerca"
+        celular={<PendientesCelular aviso={false} />}
+        escritorio={<PendientesEscritorio />}
+        adornosEscritorio={
+          <div className="pointer-events-none absolute -top-[20%] left-[1%] w-[15%]">
+            <Personaje id="tuerca" momento="senalando" fluido entrada="caer" etiqueta="Tuerca, el personaje de los pendientes" />
+          </div>
+        }
+      />
+    </div>
+  );
+}
+
 function HeroFuncion({ f }: { f: Funcion }) {
   const ficha = FICHAS[f.personaje];
+  const conDispositivos = f.slug === "pendientes";
   return (
     <section aria-labelledby="funcion-titulo" className="seccion-verde overflow-hidden pb-16 pt-[110px] md:pb-24 md:pt-[140px]">
-      <div className="contenedor grid items-center gap-10 md:grid-cols-[1.3fr_1fr]">
+      <div className={cn("contenedor grid items-center gap-10", conDispositivos ? "md:grid-cols-[1fr_1.15fr]" : "md:grid-cols-[1.3fr_1fr]")}>
         <div>
           <p className="flex flex-wrap items-center gap-2 text-[14px] font-medium">
             <Link href="/funciones" className="rounded-full bg-fg/10 px-3.5 py-1.5 hover:bg-fg/15">
@@ -52,9 +77,19 @@ function HeroFuncion({ f }: { f: Funcion }) {
             </BotonEnlace>
           </div>
         </div>
-        <div className="mx-auto w-[min(70vw,440px)]">
-          <Personaje id={ficha.id} momento={ficha.momentoHero} fluido entrada="caer" etiqueta={`${ficha.nombre}, el personaje de ${f.modulo.toLowerCase()}`} />
-        </div>
+        {conDispositivos ? (
+          <DispositivosPendientes />
+        ) : (
+          <div className="mx-auto w-[min(70vw,440px)]">
+            <Personaje
+              id={ficha.id}
+              momento={ficha.momentoHero}
+              fluido
+              entrada="caer"
+              etiqueta={`${ficha.nombre}, el personaje de ${f.modulo.toLowerCase()}`}
+            />
+          </div>
+        )}
       </div>
     </section>
   );
@@ -67,11 +102,30 @@ function ConexionesFuncion({ f }: { f: Funcion }) {
       const pjs = t.querySelectorAll("[data-pj]");
       gsap.set(pjs, { transformOrigin: "50% 100%" });
       gsap
-        .timeline({ scrollTrigger: { trigger: t, start: "top 82%", once: true }, delay: i * 0.1 })
-        .from(t, { y: 50, opacity: 0, duration: DURACION.largo, ease: CURVA.entrada })
+        .timeline({
+          scrollTrigger: { trigger: t, start: "top 82%", once: true },
+          delay: i * 0.1,
+        })
+        .from(t, {
+          y: 50,
+          opacity: 0,
+          duration: DURACION.largo,
+          ease: CURVA.entrada,
+        })
         .to(pjs, { ...SQUASH.agachado, duration: DURACION.micro, stagger: 0.08 }, 0.3)
-        .to(pjs, { ...SQUASH.estirado, y: -16, duration: DURACION.corto, stagger: 0.08 })
-        .to(pjs, { ...SQUASH.normal, y: 0, duration: DURACION.medio, ease: CURVA.elastico, stagger: 0.08 });
+        .to(pjs, {
+          ...SQUASH.estirado,
+          y: -16,
+          duration: DURACION.corto,
+          stagger: 0.08,
+        })
+        .to(pjs, {
+          ...SQUASH.normal,
+          y: 0,
+          duration: DURACION.medio,
+          ease: CURVA.elastico,
+          stagger: 0.08,
+        });
     });
   });
   return (
@@ -106,21 +160,19 @@ function ConexionesFuncion({ f }: { f: Funcion }) {
 }
 
 function OtrasFunciones({ f }: { f: Funcion }) {
+  const otras = f.relacionados ? f.relacionados.map((s) => FUNCION_POR_SLUG[s]) : FUNCIONES_PAGINAS.filter((o) => o.slug !== f.slug);
   return (
-    <nav aria-label="Otras funciones" className="py-16">
-      <ul className="contenedor grid grid-cols-2 gap-3 md:grid-cols-5">
-        {PERSONAJES_EN_ORDEN.filter((id) => id !== f.personaje).map((id) => {
-          const o = FICHAS[id];
-          return (
-            <li key={id}>
-              <Link href={o.funcionHref} className="focus-ring card flex h-full flex-col items-center p-4 text-center transition-colors hover:bg-elev">
-                <Personaje id={id} momento="base" size={84} />
-                <span className="mt-2 text-[15px] font-bold">{o.area}</span>
-                <span className="text-[12.5px] text-muted">con {o.nombre}</span>
-              </Link>
-            </li>
-          );
-        })}
+    <nav aria-label={f.relacionados ? "Funciones relacionadas" : "Otras funciones"} className="py-16">
+      <ul className={cn("contenedor grid grid-cols-2 gap-3", otras.length > 3 ? "md:grid-cols-3 lg:grid-cols-6" : "grid-cols-3")}>
+        {otras.map((o) => (
+          <li key={o.slug}>
+            <Link href={`/funciones/${o.slug}`} className="focus-ring card flex h-full flex-col items-center p-4 text-center transition-colors hover:bg-elev">
+              <Personaje id={o.personaje} momento="base" size={84} />
+              <span className="mt-2 text-[15px] font-bold">{o.modulo}</span>
+              <span className="text-[12.5px] text-muted">con {FICHAS[o.personaje].nombre}</span>
+            </Link>
+          </li>
+        ))}
       </ul>
     </nav>
   );
@@ -133,17 +185,40 @@ export function PaginaFuncion({ f }: { f: Funcion }) {
       <HeroFuncion f={f} />
       <div className="relative">
         <SelectorFormato />
-        <Poderes ficha={ficha} antetitulo="Así funciona" titulo="Paso a paso, en tu celular o tu computador." />
+        <Suspense>
+          <Poderes ficha={ficha} pasos={f.pasos} antetitulo="Así funciona" titulo="Paso a paso, en tu celular o tu computador." />
+        </Suspense>
       </div>
-      <ConexionesFuncion f={f} />
-      <Preguntas
-        preguntas={f.preguntas.map((q) => ({ p: q.p, r: q.r, confirmar: q.confirmar }))}
-        titulo={`Preguntas sobre ${f.modulo.toLowerCase()}`}
-        personaje={ficha.id}
-        nombre={ficha.nombre}
-        frase="Pregunta sin pena."
-        abiertaInicial={0}
-      />
+      {/* Cada sección en su propio límite de Suspense: React las hidrata por partes y no en una sola tarea larga */}
+      {f.slug === "pendientes" ? (
+        <Suspense>
+          <SeccionesPendientes />
+        </Suspense>
+      ) : null}
+      {f.slug === "habitos" ? (
+        <Suspense>
+          <BloqueEntreno />
+        </Suspense>
+      ) : null}
+      {f.conexiones.length ? (
+        <Suspense>
+          <ConexionesFuncion f={f} />
+        </Suspense>
+      ) : null}
+      <Suspense>
+        <Preguntas
+          preguntas={f.preguntas.map((q) => ({
+            p: q.p,
+            r: q.r,
+            confirmar: q.confirmar,
+          }))}
+          titulo={`Preguntas sobre ${f.modulo.toLowerCase()}`}
+          personaje={ficha.id}
+          nombre={ficha.nombre}
+          frase="Pregunta sin pena."
+          abiertaInicial={0}
+        />
+      </Suspense>
       <section aria-labelledby="cta-funcion" className="bg-fg py-20 text-on-fg md:py-28">
         <div className="contenedor flex flex-col items-center gap-8 text-center md:flex-row md:justify-between md:text-left">
           <div className="flex flex-col items-center gap-6 md:flex-row">

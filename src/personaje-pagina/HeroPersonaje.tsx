@@ -5,6 +5,7 @@
  * el personaje al centro aterrizando con squash & stretch, animal y área, y una frase en su voz.
  * Si se llega con la transición circular, el aterrizaje continúa el salto; si no, entra igual.
  */
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { cn } from "@/utils/cn";
 import { Personaje } from "~/personajes/Personaje";
@@ -90,6 +91,11 @@ export function HeroPersonaje({ ficha }: { ficha: Ficha }) {
           <p data-sube className="flex flex-wrap justify-center gap-2 text-[14px] font-medium">
             <span className={cn("rounded-full px-3.5 py-1.5", claro ? "bg-on-fg/15" : "bg-fg/10")}>{ficha.animal}</span>
             <span className={cn("rounded-full px-3.5 py-1.5", claro ? "bg-on-fg text-fg" : "bg-fg text-on-fg")}>{ficha.area}</span>
+            {ficha.tambien ? (
+              <Link href={ficha.tambien.href} className={cn("focus-ring rounded-full px-3.5 py-1.5 transition-opacity hover:opacity-85", claro ? "bg-on-fg text-fg" : "bg-fg text-on-fg")}>
+                {ficha.tambien.area}
+              </Link>
+            ) : null}
           </p>
           <p data-sube className="mt-6 max-w-[22ch] text-[clamp(26px,3.6vw,48px)] font-bold leading-[1.08] tracking-[-0.03em]">
             «{ficha.frase}»

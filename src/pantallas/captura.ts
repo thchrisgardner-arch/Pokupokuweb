@@ -21,6 +21,7 @@ export const ASISTENTE_DE: Record<TipoCaptura, AsistenteId> = {
   "pago-fijo": "centavo",
   habito: "brote",
   tarea: "tuerca",
+  pendiente: "tuerca",
   evento: "tic",
   deseo: "antojo",
 };
@@ -48,6 +49,8 @@ export function fraseAsistente(p: Propuesta | null, hoy = todayISO()): string {
       return p.dias?.length === 7 ? "Todos los días. Sin afán, pero constante." : `${listaDias(p.dias ?? [])}. Sin afán, pero constante.`;
     case "tarea":
       return cuando ? `A la lista, para ${cuando}.` : "A la lista. Sin fecha por ahora.";
+    case "pendiente":
+      return "A tus pendientes. Sin fecha, sin afán.";
     case "evento":
       return `Agendado para ${cuando || "hoy"}${p.hora ? ` a las ${p.hora}` : ""}.`;
     case "deseo":
@@ -63,6 +66,7 @@ export const TIPO_LABEL: Record<TipoCaptura, string> = {
   habito: "Hábito",
   evento: "Evento",
   tarea: "Tarea",
+  pendiente: "Pendiente",
   deseo: "Deseo",
 };
 

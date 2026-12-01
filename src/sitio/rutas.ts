@@ -7,11 +7,13 @@ export const NAV_PRINCIPAL = [
   { href: "/instalar", label: "Instalar" },
 ] as const;
 
+/** En el mismo orden del menú de la App */
 export const FUNCIONES: { href: string; label: string; personaje: AsistenteId; pista: string }[] = [
+  { href: "/funciones/pendientes", label: "Pendientes", personaje: "tuerca", pista: "Notas sin fecha" },
+  { href: "/funciones/calendario", label: "Calendario", personaje: "tic", pista: "Mes, semana y día" },
   { href: "/funciones/finanzas", label: "Finanzas", personaje: "centavo", pista: "Gastos, cuentas y ahorro" },
   { href: "/funciones/habitos", label: "Hábitos", personaje: "brote", pista: "Rachas, entreno y comida" },
   { href: "/funciones/proyectos", label: "Proyectos", personaje: "tuerca", pista: "Tareas, notas y dinero" },
-  { href: "/funciones/calendario", label: "Calendario", personaje: "tic", pista: "Mes, semana y día" },
   { href: "/funciones/objetivos", label: "Objetivos", personaje: "cima", pista: "Tus metas del año" },
   { href: "/funciones/wishlist", label: "Wishlist", personaje: "antojo", pista: "Deseos con meta de ahorro" },
 ];

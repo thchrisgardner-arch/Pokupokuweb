@@ -1,4 +1,4 @@
-// Copiado de la app Poku Poku (src/lib/calculadoras/facturacion.ts, commit a8db74e). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/lib/calculadoras/facturacion.ts, commit efdd7c1). No editar aquí: npm run sincronizar
 /**
  * 9 · ¿Debo facturar electrónicamente? (Tic). Orientación, no concepto legal.
  * Base: ET arts. 437 (par. 3), 616-1 y 616-2; Resolución DIAN 000165 de 2023, arts. 7 y 8

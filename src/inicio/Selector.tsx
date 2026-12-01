@@ -6,6 +6,7 @@
  * Los vecinos se encogen y se desvanecen según su distancia al centro (se escribe directo al DOM en cada
  * cuadro de scroll, sin re-render). Sin tarjeta de fondo: el personaje va sobre el verde.
  */
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Momento } from "@/lib/asistentes/tipos";
@@ -110,9 +111,9 @@ export function Selector({ titulo = true }: { titulo?: boolean }) {
       {titulo ? (
         <div className="contenedor">
           <h2 id="selector-titulo" className="sr-only">
-            Seis personajes. Seis áreas de tu vida. Elige uno.
+            Seis personajes. Todas las áreas de tu vida. Elige uno.
           </h2>
-          <TextoRevelado como="p" lineas={["Seis personajes.", "Seis áreas de tu vida.", "Elige uno."]} className="titular text-[clamp(40px,6.6vw,104px)]" />
+          <TextoRevelado como="p" lineas={["Seis personajes.", "Todas las áreas de tu vida.", "Elige uno."]} className="titular text-[clamp(40px,6.6vw,104px)]" />
         </div>
       ) : null}
 
@@ -210,6 +211,11 @@ export function Selector({ titulo = true }: { titulo?: boolean }) {
         <p className="flex flex-wrap items-center justify-center gap-2 text-[16px]">
           <span className="text-muted">{PERSONAJES[idActual].animal}</span>
           <span className="rounded-full bg-fg/10 px-3 py-1 text-[14px] font-medium">{PERSONAJES[idActual].area}</span>
+          {FICHAS[idActual].tambien ? (
+            <Link href={FICHAS[idActual].tambien.href} className="focus-ring rounded-full bg-fg/10 px-3 py-1 text-[14px] font-medium transition-colors hover:bg-fg hover:text-on-fg">
+              {FICHAS[idActual].tambien.area}
+            </Link>
+          ) : null}
         </p>
         <p className="titular mt-2 text-[clamp(52px,8vw,120px)]">{PERSONAJES[idActual].nombre}</p>
         <p className="mx-auto mt-4 max-w-[36ch] text-[clamp(18px,1.8vw,22px)] font-medium leading-snug">«{FICHAS[idActual].frase}»</p>
