@@ -105,7 +105,8 @@ for (const ruta of ARCHIVOS) {
 /* ── Personajes (paquete v2: public/asistentes/animaciones y estaticos): solo lo que el sitio muestra.
    - Expresiones y poses a las que llegan los nombres anteriores (mapeoLegado).
    - Clóset de Centavo (sección «El clóset») y las 4 etapas de vínculo de los 6 (Crecen contigo y Cómo crece).
-   En WebP (animado y estático) con GIF y PNG de respaldo. Los ejercicios de Brote no se copian. ── */
+   - Los 35 ejercicios de Brote (galería de /funciones/habitos); los extras no.
+   En WebP (animado y estático) con GIF y PNG de respaldo. ── */
 {
   const mapeo = readFileSync(join(app, "src", "lib", "asistentes", "mapeoLegado.ts"), "utf8");
   const estados = new Set(["pose:icono", "expresion:neutral", ...(mapeo.match(/"(?:expresion|pose):[a-z-]+"/g) ?? []).map((e) => e.slice(1, -1))]);
@@ -138,6 +139,9 @@ for (const ruta of ARCHIVOS) {
       }
     }
   }
+  // Entrenamiento de Brote (los 35 ejercicios, sin extras): la galería de /funciones/habitos
+  const entreno = join("animaciones", "brote", "entrenamiento");
+  for (const archivo of readdirSync(join(asisApp, entreno))) if (/\.(gif|webp|png)$/.test(archivo)) copiar(join(entreno, archivo));
   mkdirSync(join(raiz, "public", "marca"), { recursive: true });
   writeFileSync(join(raiz, "public", "marca", "centavo-icono.png"), readFileSync(join(app, "public", "marca", "centavo-icono.png")));
   console.log(`Personajes: ${estados.size} estados, ${copiados} archivos en public/asistentes/`);
