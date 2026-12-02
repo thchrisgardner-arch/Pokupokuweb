@@ -1,6 +1,6 @@
 /**
- * Trae de la app Poku Poku los archivos que el sitio reutiliza tal cual: los personajes (SVG por capas,
- * momentos, crecimiento), el parser de la captura rápida, botones y controles, utilidades de fechas y
+ * Trae de la app Poku Poku los archivos que el sitio reutiliza tal cual: los personajes animados (componente,
+ * catálogo y mapeo de los nombres anteriores, más los WebP, pósteres y GIF que el sitio usa), el parser de la captura rápida, botones y controles, utilidades de fechas y
  * dinero, y los tokens de color. Así el arte nunca se redibuja ni se desincroniza.
  *
  * Uso:  npm run sincronizar            (busca la app en ../2027)
@@ -19,19 +19,14 @@ const app = resolve(process.env.POKU_APP_DIR ?? join(raiz, "..", "2027"));
 const destino = join(raiz, "src", "app-poku");
 
 const ARCHIVOS = [
+  // Personajes animados (GIF aprobados el 2026-12-02): <Asistente> sirve WebP, GIF de respaldo y póster
   "components/asistentes/Asistente.tsx",
   "components/asistentes/asistentes.css",
-  "components/asistentes/figuras.tsx",
-  "components/asistentes/momentos.ts",
-  "components/asistentes/crecimiento.tsx",
-  // Personajes en vector limpio (aprobados el 2026-12-01): <Asistente> los dibuja con <Personaje>
   "components/personajes/Personaje.tsx",
   "components/personajes/personajes.css",
-  // Personajes vivos: cara aparte y animada (parpadeo, mirada, expresiones) sobre el dibujo aprobado
-  "components/personajes/Cara.tsx",
-  "components/personajes/PersonajeVivo.tsx",
-  ...["centavo", "brote", "tuerca", "tic", "cima", "antojo"].map((n) => `components/personajes/caras/${n}.json`),
-  "lib/asistentes/poseNueva.ts",
+  "lib/asistentes/catalogo.ts",
+  "lib/asistentes/ejerciciosBrote.ts",
+  "lib/asistentes/mapeoLegado.ts",
   "lib/asistentes/tipos.ts",
   "lib/asistentes/crecimiento.ts",
   "lib/captura/interpretar.ts",
@@ -39,6 +34,7 @@ const ARCHIVOS = [
   "lib/monedas.ts",
   "lib/almacenLocal.ts",
   "components/layout/Isotipo.tsx",
+  "components/layout/isotipoCentavo.ts",
   "components/ui/Button.tsx",
   "components/ui/misc.tsx",
   "utils/cn.ts",
@@ -106,15 +102,31 @@ for (const ruta of ARCHIVOS) {
   writeFileSync(salida, texto);
 }
 
-/* ── SVG de los personajes: public/personajes/svg/<nombre>/<pose>.svg, igual que en la app ── */
+/* ── Personajes animados: solo los estados a los que llegan los nombres anteriores (mapeoLegado), en WebP,
+   póster y GIF de respaldo; los ejercicios de Brote no se copian porque el sitio no los muestra ── */
 {
-  const svgApp = join(app, "public", "personajes", "svg");
-  const svgSitio = join(raiz, "public", "personajes", "svg");
-  rmSync(svgSitio, { recursive: true, force: true });
-  for (const nombre of readdirSync(svgApp)) {
-    mkdirSync(join(svgSitio, nombre), { recursive: true });
-    for (const archivo of readdirSync(join(svgApp, nombre))) writeFileSync(join(svgSitio, nombre, archivo), readFileSync(join(svgApp, nombre, archivo)));
+  const mapeo = readFileSync(join(app, "src", "lib", "asistentes", "mapeoLegado.ts"), "utf8");
+  const estados = new Set(["pose:icono", "expresion:neutral", ...(mapeo.match(/"(?:expresion|pose):[a-z-]+"/g) ?? []).map((e) => e.slice(1, -1))]);
+  const asisApp = join(app, "public", "asistentes");
+  const asisSitio = join(raiz, "public", "asistentes");
+  rmSync(asisSitio, { recursive: true, force: true });
+  rmSync(join(raiz, "public", "personajes"), { recursive: true, force: true });
+  let copiados = 0;
+  for (const nombre of ["centavo", "brote", "tuerca", "tic", "cima", "antojo"]) {
+    for (const [tipo, carpeta] of [["expresion", "expresiones"], ["pose", "poses"]]) {
+      const dir = join(asisApp, nombre, carpeta);
+      for (const archivo of readdirSync(dir)) {
+        const m = archivo.match(/^[a-z]+-\d{2}-([a-z-]+?)(-poster)?\.(gif|webp|png)$/);
+        if (!m || !estados.has(`${tipo}:${m[1]}`)) continue;
+        mkdirSync(join(asisSitio, nombre, carpeta), { recursive: true });
+        writeFileSync(join(asisSitio, nombre, carpeta, archivo), readFileSync(join(dir, archivo)));
+        copiados++;
+      }
+    }
   }
+  mkdirSync(join(raiz, "public", "marca"), { recursive: true });
+  writeFileSync(join(raiz, "public", "marca", "centavo-icono.png"), readFileSync(join(app, "public", "marca", "centavo-icono.png")));
+  console.log(`Personajes: ${estados.size} estados, ${copiados} archivos en public/asistentes/`);
 }
 
 /* ── Parámetros legales: fuente única de las calculadoras, igual que en la app ── */

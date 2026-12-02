@@ -1,14 +1,14 @@
 "use client";
 
 /**
- * Personaje del sitio: el <Asistente> de la App (mismo SVG por capas, momentos, ángulos y crecimiento)
- * envuelto en una capa de motion del sistema. El arte no se toca: el squash & stretch y los saltos se
- * aplican al contenedor, con origen en los pies.
+ * Personaje del sitio: el <Asistente> de la App (los GIF animados aprobados: WebP, GIF de respaldo y póster
+ * estático con prefers-reduced-motion) envuelto en una capa de motion del sistema. El arte no se toca: el
+ * squash & stretch y los saltos se aplican al contenedor, con origen en los pies.
  *
  * - `saltar` / `celebrar`: cambia el número para disparar la animación.
- * - Idle (respirar, parpadear con desfase por personaje, cambiar de postura) y mirada que sigue al cursor
- *   los hace el propio Asistente (`animado`, `interactivo`), que ya respeta prefers-reduced-motion.
- * - Fuera de pantalla se apaga el idle para no gastar.
+ * - La animación viene en el GIF. Como máximo 3 personajes animados a la vez en pantalla (cupoAnimado.ts);
+ *   el resto, y todo lo que está fuera de pantalla, muestra el póster estático.
+ * - Se carga solo al acercarse a la pantalla (lazy).
  */
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { Asistente } from "@/components/asistentes/Asistente";
@@ -17,6 +17,7 @@ import type { EtapaCrecimiento } from "@/lib/asistentes/crecimiento";
 import { cn } from "@/utils/cn";
 import { useMotion } from "~/motion/MotionProvider";
 import { useEnPantalla } from "~/motion/hooks";
+import { useCupoAnimado } from "./cupoAnimado";
 
 export const PERSONAJES: Record<AsistenteId, { nombre: string; animal: string; area: string }> = {
   centavo: { nombre: "Centavo", animal: "Hámster", area: "Finanzas" },
@@ -70,6 +71,7 @@ export const Personaje = forwardRef<PersonajeHandle, PersonajeProps>(function Pe
   const [montado, setMontado] = useState(false);
   if (cerca && !montado) setMontado(true);
   const { reducido, tactil, gamaBaja } = useMotion();
+  const animado = useCupoAnimado(caja, montado && (fluido || size > 48) && !gamaBaja && !quieto && !reducido);
 
   useImperativeHandle(ref, () => ({
     el: caja.current,
@@ -111,11 +113,11 @@ export const Personaje = forwardRef<PersonajeHandle, PersonajeProps>(function Pe
         crecimiento={crecimiento}
         accesorio={accesorio}
         mirarHacia={tactil || forzarMirada ? mirarHacia : undefined}
-        animado={visible && !gamaBaja && !quieto}
+        animado={animado}
         interactivo={interactivo && !tactil && visible && !quieto}
         nombre={etiqueta}
         decorativo={!etiqueta}
-        className={fluido ? "!block !h-auto !w-full aspect-square [&>svg]:!h-full [&>svg]:!w-full" : undefined}
+        className={fluido ? "!block !h-auto !w-full aspect-square" : undefined}
       />
       )}
     </div>

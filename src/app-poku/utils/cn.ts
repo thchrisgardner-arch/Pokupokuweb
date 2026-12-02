@@ -1,4 +1,4 @@
-// Copiado de la app Poku Poku (src/utils/cn.ts, commit 7265c83). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/utils/cn.ts, commit f2a1574). No editar aquí: npm run sincronizar
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 

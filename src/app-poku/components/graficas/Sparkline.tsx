@@ -1,6 +1,6 @@
 "use client";
 
-// Copiado de la app Poku Poku (src/components/graficas/Sparkline.tsx, commit 7265c83). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/components/graficas/Sparkline.tsx, commit f2a1574). No editar aquí: npm run sincronizar
 /** 9 · Mini línea para tarjetas pequeñas. Sin ejes: solo la forma y el último punto. */
 import { useId } from "react";
 import { caminoLinea, escalaLineal, finito } from "./calculos";

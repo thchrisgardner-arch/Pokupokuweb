@@ -1,6 +1,6 @@
 "use client";
 
-// Copiado de la app Poku Poku (src/components/calculadoras/CalcFacturacion.tsx, commit 7265c83). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/components/calculadoras/CalcFacturacion.tsx, commit f2a1574). No editar aquí: npm run sincronizar
 /** 9 · ¿Debo facturar electrónicamente? (Tic). Funciona sin login (lista para la web). */
 import { useState } from "react";
 import { CircleAlert, CircleCheck, CircleHelp } from "lucide-react";

@@ -1,12 +1,14 @@
 /**
  * Imágenes Open Graph (1200 × 630) con los personajes de verdad.
- * Los personajes son SVG exportados del mismo componente de la App (scripts/svg-personajes.mjs →
- * src/og/personajes/). Los colores salen de los tokens: nada de colores nuevos.
+ * Los personajes son el póster estático (primer cuadro) de los GIF aprobados, en public/asistentes/, el mismo
+ * estado que mostraría <Asistente> con ese momento (lib/asistentes/mapeoLegado.ts). Los colores salen de los tokens: nada de colores nuevos.
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import type { AsistenteId, Momento } from "@/lib/asistentes/tipos";
+import { rutasEstado } from "@/lib/asistentes/catalogo";
+import { estadoLegado } from "@/lib/asistentes/mapeoLegado";
 
 export const TAMANO_OG = { width: 1200, height: 630 };
 
@@ -35,8 +37,9 @@ function fuentes() {
 }
 
 function svgPersonaje(id: AsistenteId, momento: Momento): string {
-  const svg = readFileSync(join(/* turbopackIgnore: true */ process.cwd(), "src/og/personajes", `${id}-${momento}.svg`), "utf8");
-  return `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
+  const poster = rutasEstado(id, estadoLegado({ personaje: id, momento })).poster;
+  const png = readFileSync(join(/* turbopackIgnore: true */ process.cwd(), "public", poster));
+  return `data:image/png;base64,${png.toString("base64")}`;
 }
 
 /** Imagen OG: fondo de color, titular grande y uno o varios personajes */

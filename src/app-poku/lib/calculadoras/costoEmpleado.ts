@@ -1,4 +1,4 @@
-// Copiado de la app Poku Poku (src/lib/calculadoras/costoEmpleado.ts, commit 7265c83). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/lib/calculadoras/costoEmpleado.ts, commit f2a1574). No editar aquí: npm run sincronizar
 /**
  * 6 · Costo real de un empleado (Tuerca), por mes.
  * Salario + auxilio de transporte (hasta 2 SMLMV) + prima + cesantías + intereses + vacaciones

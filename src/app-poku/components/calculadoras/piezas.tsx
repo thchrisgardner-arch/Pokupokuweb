@@ -1,6 +1,6 @@
 "use client";
 
-// Copiado de la app Poku Poku (src/components/calculadoras/piezas.tsx, commit 7265c83). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/components/calculadoras/piezas.tsx, commit f2a1574). No editar aquí: npm run sincronizar
 /**
  * Piezas de las calculadoras de la Caja de herramientas. INDEPENDIENTES del espacio Negocio:
  * solo usan @/components/ui, @/components/asistentes, @/utils y @/lib/calculadoras, para poder

@@ -1,4 +1,4 @@
-// Copiado de la app Poku Poku (src/components/graficas/index.ts, commit 7265c83). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/components/graficas/index.ts, commit f2a1574). No editar aquí: npm run sincronizar
 /**
  * Sistema de gráficas de Poku Poku (Parte 3). SVG propio, sin librerías pesadas.
  * Cada gráfica: role="img" con la conclusión, «Ver como tabla», formato es-CO y solo tokens de color.

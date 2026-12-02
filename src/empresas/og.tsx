@@ -6,7 +6,7 @@ import type { AsistenteId, Momento } from "@/lib/asistentes/tipos";
 import { imagenOg } from "~/sitio/og";
 import { NOMBRE_EMPRESAS } from "./config";
 
-/** Momento disponible en src/og/personajes para cada personaje del subsitio */
+/** Momento de cada personaje del subsitio en su imagen para compartir */
 const MOMENTO_OG: Partial<Record<AsistenteId, Momento>> = { tuerca: "trabajando", centavo: "saludo", tic: "senalando", cima: "orgulloso" };
 
 export function ogEmpresas({ titulo, antetitulo, personaje = "tuerca" }: { titulo: string; antetitulo: string; personaje?: AsistenteId }) {
