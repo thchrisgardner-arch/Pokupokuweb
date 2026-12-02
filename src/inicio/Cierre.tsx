@@ -42,7 +42,7 @@ export function Cierre() {
       <div aria-hidden className="mx-auto mt-16 flex max-w-[1100px] items-end justify-center gap-[1%] overflow-hidden px-2">
         {ORDEN_PERSONAJES.map((id) => (
           <div key={id} data-adios className="w-[15.5%] max-w-[170px]">
-            <Personaje id={id} momento={id === "tic" ? "senalando" : id === "centavo" ? "saludo" : "despedida"} fluido />
+            <Personaje id={id} momento={id === "tic" ? "senalando" : id === "centavo" ? "saludo" : "despedida"} fluido sinCupo />
           </div>
         ))}
       </div>

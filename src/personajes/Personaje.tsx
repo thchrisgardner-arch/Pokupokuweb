@@ -58,6 +58,8 @@ export interface PersonajeProps {
   interactivo?: boolean;
   /** Sin idle ni mirada (p. ej. la galería de momentos: se anima solo al pasar el cursor) */
   quieto?: boolean;
+  /** Se anima sin pedir cupo (filas de personajes que van juntos, como la despedida del final) */
+  sinCupo?: boolean;
   /** Ocupa el ancho de su contenedor (className define el ancho, p. ej. w-[40%]) en vez de `size` fijo */
   fluido?: boolean;
   className?: string;
@@ -65,7 +67,7 @@ export interface PersonajeProps {
 }
 
 export const Personaje = forwardRef<PersonajeHandle, PersonajeProps>(function Personaje(
-  { id, momento = "base", size = 120, etiqueta, entrada, crecimiento, estado, escalaVinculo, accesorio, mirarHacia, forzarMirada, interactivo = true, fluido, quieto, className, style },
+  { id, momento = "base", size = 120, etiqueta, entrada, crecimiento, estado, escalaVinculo, accesorio, mirarHacia, forzarMirada, interactivo = true, fluido, quieto, sinCupo, className, style },
   ref,
 ) {
   const caja = useRef<HTMLDivElement>(null);
@@ -76,7 +78,9 @@ export const Personaje = forwardRef<PersonajeHandle, PersonajeProps>(function Pe
   const [montado, setMontado] = useState(false);
   if (cerca && !montado) setMontado(true);
   const { reducido, tactil, gamaBaja } = useMotion();
-  const animado = useCupoAnimado(caja, montado && (fluido || size > 48) && !gamaBaja && !quieto && !reducido);
+  const puede = montado && (fluido || size > 48) && !gamaBaja && !quieto && !reducido;
+  const conCupo = useCupoAnimado(caja, puede && !sinCupo);
+  const animado = sinCupo ? puede : conCupo;
 
   useImperativeHandle(ref, () => ({
     el: caja.current,
