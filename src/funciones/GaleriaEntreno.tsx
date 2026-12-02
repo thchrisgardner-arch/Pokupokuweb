@@ -26,7 +26,6 @@ export function GaleriaEntreno() {
   // A dónde va el carrusel: varios toques seguidos a la flecha suman aunque el desplazamiento no haya terminado
   const destino = useRef(0);
   const quieto = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const ejercicio = ejerciciosBrote[actual];
 
   // El del centro es el que está más cerca de la mitad de la pista
   const medir = useCallback(() => {
@@ -105,15 +104,6 @@ export function GaleriaEntreno() {
           <p className="mt-5 max-w-[44ch] text-[clamp(17px,1.5vw,20px)] leading-relaxed text-muted">
             Cuando un hábito es un ejercicio de tu rutina, Brote te muestra cómo se hace: {TOTAL} ejercicios, del gym o de la casa.
           </p>
-
-          {/* Escritorio: el nombre del ejercicio y las flechas quedan junto al texto */}
-          <div className="mt-10 hidden lg:block" aria-live="polite">
-            <p className="text-[14px] tabular-nums text-muted">
-              {actual + 1} de {TOTAL}
-            </p>
-            <p className="mt-1 min-h-[2.3em] text-[clamp(24px,2.4vw,34px)] font-bold leading-[1.1] tracking-[-0.02em]">{ejercicio.nombre}</p>
-            <Flechas className="mt-6" onMover={mover} />
-          </div>
         </div>
 
         <div className="-mx-4 [container-type:inline-size] lg:mx-0">
@@ -135,7 +125,7 @@ export function GaleriaEntreno() {
                 mover(-1);
               }
             }}
-            className="focus-ring flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain px-[16cqw] py-2 [scrollbar-width:none] sm:px-[22cqw] lg:px-[16cqw] [&::-webkit-scrollbar]:hidden"
+            className="focus-ring relative flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain px-[16cqw] py-2 [scrollbar-width:none] sm:px-[22cqw] lg:px-[16cqw] [&::-webkit-scrollbar]:hidden"
           >
             {ejerciciosBrote.map((e, i) => {
               const centro = actual === i;
@@ -165,37 +155,36 @@ export function GaleriaEntreno() {
                         etiqueta={centro ? `Brote, ${e.nombre.toLowerCase()}` : undefined}
                       />
                     </span>
-                    <span className="mt-2 text-center text-[17px] font-bold leading-snug lg:hidden">{e.nombre}</span>
+                    <span className="mt-2 text-center text-[18px] font-bold leading-snug">{e.nombre}</span>
                   </button>
                 </li>
               );
             })}
           </ul>
-        </div>
 
-        {/* Celular y tableta: contador y flechas debajo del carrusel */}
-        <div className="flex items-center justify-between lg:hidden">
-          <p className="text-[14px] tabular-nums text-muted" aria-live="polite">
-            {actual + 1} de {TOTAL}
-          </p>
-          <Flechas onMover={mover} />
+          {/* Flechas y contador, centrados bajo la tarjeta del centro */}
+          <div className="mt-5 flex items-center justify-center gap-5">
+            <Flecha direccion={-1} onMover={mover} />
+            <p className="min-w-[4.5em] text-center text-[15px] font-medium tabular-nums text-muted" aria-live="polite">
+              {actual + 1} de {TOTAL}
+            </p>
+            <Flecha direccion={1} onMover={mover} />
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
-function Flechas({ onMover, className }: { onMover: (paso: number) => void; className?: string }) {
-  const boton =
-    "focus-ring grid h-12 w-12 cursor-pointer place-items-center rounded-full bg-fg text-on-fg transition-colors duration-200 hover:bg-fg/80";
+function Flecha({ direccion, onMover }: { direccion: 1 | -1; onMover: (paso: number) => void }) {
   return (
-    <div className={cn("flex gap-2", className)}>
-      <button type="button" onClick={() => onMover(-1)} aria-label="Ejercicio anterior" className={boton}>
-        <ArrowLeft size={20} aria-hidden />
-      </button>
-      <button type="button" onClick={() => onMover(1)} aria-label="Ejercicio siguiente" className={boton}>
-        <ArrowRight size={20} aria-hidden />
-      </button>
-    </div>
+    <button
+      type="button"
+      onClick={() => onMover(direccion)}
+      aria-label={direccion < 0 ? "Ejercicio anterior" : "Ejercicio siguiente"}
+      className="focus-ring grid h-12 w-12 cursor-pointer place-items-center rounded-full bg-fg text-on-fg transition-colors duration-200 hover:bg-fg/80"
+    >
+      {direccion < 0 ? <ArrowLeft size={20} aria-hidden /> : <ArrowRight size={20} aria-hidden />}
+    </button>
   );
 }
