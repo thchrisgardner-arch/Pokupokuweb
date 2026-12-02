@@ -37,7 +37,7 @@ function fuentes() {
 }
 
 function svgPersonaje(id: AsistenteId, momento: Momento): string {
-  const poster = rutasEstado(id, estadoLegado({ personaje: id, momento })).poster;
+  const poster = rutasEstado(id, estadoLegado({ personaje: id, momento })).estatico.png;
   const png = readFileSync(join(/* turbopackIgnore: true */ process.cwd(), "public", poster));
   return `data:image/png;base64,${png.toString("base64")}`;
 }

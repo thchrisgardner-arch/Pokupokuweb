@@ -1,4 +1,4 @@
-// Copiado de la app Poku Poku (src/lib/pendientes/pendientes.ts, commit f2a1574). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/lib/pendientes/pendientes.ts, commit 0d11d85). No editar aquí: npm run sincronizar
 /**
  * Pendientes: cosas por hacer sin fecha ni proyecto ("llamar al técnico de la nevera"), como notas
  * minimalistas de 4 colores. Lógica pura + almacén local (lifeos:pendientes), sincronizable.

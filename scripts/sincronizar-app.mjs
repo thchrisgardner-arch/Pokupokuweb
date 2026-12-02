@@ -19,7 +19,7 @@ const app = resolve(process.env.POKU_APP_DIR ?? join(raiz, "..", "2027"));
 const destino = join(raiz, "src", "app-poku");
 
 const ARCHIVOS = [
-  // Personajes animados (GIF aprobados el 2026-12-02): <Asistente> sirve WebP, GIF de respaldo y póster
+  // Personajes (paquete v2 aprobado el 2026-12-02): <Asistente> sirve WebP con GIF/PNG de respaldo y estática con movimiento reducido
   "components/asistentes/Asistente.tsx",
   "components/asistentes/asistentes.css",
   "components/personajes/Personaje.tsx",
@@ -102,25 +102,39 @@ for (const ruta of ARCHIVOS) {
   writeFileSync(salida, texto);
 }
 
-/* ── Personajes animados: solo los estados a los que llegan los nombres anteriores (mapeoLegado), en WebP,
-   póster y GIF de respaldo; los ejercicios de Brote no se copian porque el sitio no los muestra ── */
+/* ── Personajes (paquete v2: public/asistentes/animaciones y estaticos): solo lo que el sitio muestra.
+   - Expresiones y poses a las que llegan los nombres anteriores (mapeoLegado).
+   - Clóset de Centavo (sección «El clóset») y las 4 etapas de vínculo de los 6 (Crecen contigo y Cómo crece).
+   En WebP (animado y estático) con GIF y PNG de respaldo. Los ejercicios de Brote no se copian. ── */
 {
   const mapeo = readFileSync(join(app, "src", "lib", "asistentes", "mapeoLegado.ts"), "utf8");
   const estados = new Set(["pose:icono", "expresion:neutral", ...(mapeo.match(/"(?:expresion|pose):[a-z-]+"/g) ?? []).map((e) => e.slice(1, -1))]);
+  // «pose:preocupado» animada usa la expresión animada
+  if (estados.has("pose:preocupado")) estados.add("expresion:preocupado");
   const asisApp = join(app, "public", "asistentes");
   const asisSitio = join(raiz, "public", "asistentes");
   rmSync(asisSitio, { recursive: true, force: true });
   rmSync(join(raiz, "public", "personajes"), { recursive: true, force: true });
   let copiados = 0;
+  const copiar = (rel) => {
+    mkdirSync(dirname(join(asisSitio, rel)), { recursive: true });
+    writeFileSync(join(asisSitio, rel), readFileSync(join(asisApp, rel)));
+    copiados++;
+  };
   for (const nombre of ["centavo", "brote", "tuerca", "tic", "cima", "antojo"]) {
-    for (const [tipo, carpeta] of [["expresion", "expresiones"], ["pose", "poses"]]) {
-      const dir = join(asisApp, nombre, carpeta);
-      for (const archivo of readdirSync(dir)) {
-        const m = archivo.match(/^[a-z]+-\d{2}-([a-z-]+?)(-poster)?\.(gif|webp|png)$/);
-        if (!m || !estados.has(`${tipo}:${m[1]}`)) continue;
-        mkdirSync(join(asisSitio, nombre, carpeta), { recursive: true });
-        writeFileSync(join(asisSitio, nombre, carpeta, archivo), readFileSync(join(dir, archivo)));
-        copiados++;
+    for (const raizTipo of ["animaciones", "estaticos"]) {
+      for (const [tipo, carpeta] of [["expresion", "expresiones"], ["pose", "poses"], ["closet", "closet"], ["vinculo", "vinculo"]]) {
+        const dir = join(asisApp, raizTipo, nombre, carpeta);
+        if (!existsSync(dir)) continue;
+        for (const archivo of readdirSync(dir)) {
+          if (!/\.(gif|webp|png)$/.test(archivo)) continue;
+          if (tipo === "closet" && nombre !== "centavo") continue;
+          if (tipo === "expresion" || tipo === "pose") {
+            const m = archivo.match(/^[a-z]+-\d{2}-([a-z-]+?)(-poster)?\.(gif|webp|png)$/);
+            if (!m || !estados.has(`${tipo}:${m[1]}`)) continue;
+          }
+          copiar(join(raizTipo, nombre, carpeta, archivo));
+        }
       }
     }
   }

@@ -1,4 +1,4 @@
-// Copiado de la app Poku Poku (src/utils/money.ts, commit f2a1574). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/utils/money.ts, commit 0d11d85). No editar aquí: npm run sincronizar
 /**
  * Dinero en Poku Poku.
  * Los importes en COP se manejan en el cliente como enteros (pesos) para que

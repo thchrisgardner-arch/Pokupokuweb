@@ -2,13 +2,14 @@
 
 /**
  * Crecen contigo: XP y niveles, rachas, logros y vínculos (datos reales de la App: tabla de XP, logros y
- * las 4 etapas de crecimiento por vínculo). Centavo en sus etapas Inicial, Crece y Experto; la cuarta,
- * Rey, queda en silueta con candado.
+ * las 4 etapas de crecimiento por vínculo). Centavo en sus etapas Inicial, Crece y Experto (arte de vínculo, a
+ * escala); la cuarta, Leyenda, queda en silueta con candado.
  */
 import { useRef } from "react";
 import { Flame, Lock } from "lucide-react";
 import { CRECIMIENTO_LABEL, RANGO_CRECIMIENTO, type EtapaCrecimiento } from "@/lib/asistentes/crecimiento";
 import { Personaje } from "~/personajes/Personaje";
+import { etapaVinculo } from "@/lib/asistentes/catalogo";
 import { useGsap } from "~/motion/useGsap";
 import { CURVA, DURACION } from "~/motion/tokens";
 import { TextoRevelado } from "~/motion/TextoRevelado";
@@ -108,7 +109,7 @@ export function Crecen() {
               {ETAPAS.map((e) => (
                 <li key={e} className="flex flex-col items-center text-center">
                   <div data-etapa>
-                    <Personaje id="centavo" momento="feliz" crecimiento={e} size={118} etiqueta={`Centavo en la etapa ${CRECIMIENTO_LABEL[e]}`} />
+                    <Personaje id="centavo" estado={`vinculo:${etapaVinculo(e)}`} escalaVinculo size={118} etiqueta={`Centavo, nivel ${CRECIMIENTO_LABEL[e]}`} />
                   </div>
                   <p className="mt-3 text-[15px] font-bold">{CRECIMIENTO_LABEL[e]}</p>
                   <p className="text-[12.5px] text-muted">
@@ -119,9 +120,7 @@ export function Crecen() {
               <li className="flex flex-col items-center text-center">
                 <div data-etapa className="relative">
                   {/* Silueta: la cuarta etapa es sorpresa */}
-                  <div className="opacity-90 [filter:brightness(0)]">
-                    <Personaje id="centavo" momento="rey-trono" crecimiento="rey" size={118} interactivo={false} />
-                  </div>
+                  <Personaje id="centavo" estado="vinculo:leyenda-silueta" size={118} interactivo={false} />
                   <span className="absolute left-1/2 top-1/2 grid h-10 w-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-bg">
                     <Lock size={18} aria-hidden />
                   </span>

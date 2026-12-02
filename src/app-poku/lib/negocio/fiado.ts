@@ -1,4 +1,4 @@
-// Copiado de la app Poku Poku (src/lib/negocio/fiado.ts, commit f2a1574). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/lib/negocio/fiado.ts, commit 0d11d85). No editar aquí: npm run sincronizar
 /**
  * Fiado y ventas a cuotas (C3): cuotas, saldo, atraso, semáforo, mensajes y lo que suma a la caja.
  * Montos en centavos COP. El estado del fiado lo pone el servidor (1007); aquí solo se lee.

@@ -1,4 +1,4 @@
-// Copiado de la app Poku Poku (src/lib/monedas.ts, commit f2a1574). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/lib/monedas.ts, commit 0d11d85). No editar aquí: npm run sincronizar
 /**
  * Monedas de los deseos de la wishlist. Un deseo guarda su precio en la moneda de la tienda
  * (`currency`: COP, USD o EUR; sin valor, COP). Si la persona escribió una tasa de cambio

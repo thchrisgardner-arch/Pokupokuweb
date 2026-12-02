@@ -1,7 +1,7 @@
 {
   "app": "../2027",
-  "commit": "f2a1574",
-  "fecha": "2026-12-02T18:20:03.002Z",
+  "commit": "0d11d85",
+  "fecha": "2026-12-02T20:16:04.243Z",
   "archivos": [
     "components/asistentes/Asistente.tsx",
     "components/asistentes/asistentes.css",

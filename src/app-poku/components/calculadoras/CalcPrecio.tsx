@@ -1,6 +1,6 @@
 "use client";
 
-// Copiado de la app Poku Poku (src/components/calculadoras/CalcPrecio.tsx, commit f2a1574). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/components/calculadoras/CalcPrecio.tsx, commit 0d11d85). No editar aquí: npm run sincronizar
 /** 1 · Precio de venta (Centavo). Funciona sin login (lista para la web). */
 import { useState } from "react";
 import { req, type Parametros } from "@/lib/calculadoras/comun";

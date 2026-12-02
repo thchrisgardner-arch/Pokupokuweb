@@ -1,6 +1,6 @@
-// Copiado de la app Poku Poku (src/lib/asistentes/ejerciciosBrote.ts, commit f2a1574). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/lib/asistentes/ejerciciosBrote.ts, commit 0d11d85). No editar aquí: npm run sincronizar
 /**
- * Generado por scripts/generar-ejercicios-brote.mjs a partir de public/asistentes/brote/entrenamiento.
+ * Generado por scripts/generar-ejercicios-brote.mjs a partir de public/asistentes/animaciones/brote/entrenamiento.
  * No lo edites a mano: vuelve a correr el script si cambian los archivos.
  */
 

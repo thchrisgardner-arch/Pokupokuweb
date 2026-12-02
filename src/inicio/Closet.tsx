@@ -8,6 +8,7 @@
  */
 import { useRef, useState } from "react";
 import { ACCESORIO_LABEL, type Accesorio, type Momento } from "@/lib/asistentes/tipos";
+import { accesorioArte } from "@/lib/asistentes/catalogo";
 import { cn } from "@/utils/cn";
 import { Personaje, type PersonajeHandle } from "~/personajes/Personaje";
 import { useGsap } from "~/motion/useGsap";
@@ -25,7 +26,7 @@ const CLOSET: { acc: Accesorio; como: string }[] = [
   { acc: "chef", como: "Vínculo 3" },
   { acc: "patines", como: "Vínculo 5" },
   { acc: "fedora", como: "Vínculo 7" },
-  { acc: "corona", como: "Vínculo 10 (Rey)" },
+  { acc: "corona", como: "Vínculo 10 (Leyenda)" },
 ];
 
 const ANIMO: { label: string; momento: Momento; respuesta: string }[] = [
@@ -41,6 +42,7 @@ export function Closet() {
   const centavo = useRef<PersonajeHandle>(null);
   const [acc, setAcc] = useState<Accesorio>("gafas-sol");
   const [animo, setAnimo] = useState<number | null>(null);
+  const arte = accesorioArte(acc);
 
   useGsap(raiz, (gsap, ScrollTrigger, el) => {
     gsap.from(el.querySelectorAll("[data-pieza]"), {
@@ -72,7 +74,14 @@ export function Closet() {
           <div className="card p-6 md:p-8">
             <div className="flex flex-col items-center gap-6 md:flex-row md:items-start">
               <div className="flex w-full max-w-[260px] shrink-0 flex-col items-center rounded-[28px] bg-bg py-6">
-                <Personaje ref={centavo} id="centavo" momento="feliz" size={200} accesorio={acc} etiqueta={`Centavo con ${ACCESORIO_LABEL[acc].toLowerCase()}`} />
+                <Personaje
+                  ref={centavo}
+                  id="centavo"
+                  momento="feliz"
+                  estado={arte ? `closet:${arte}` : undefined}
+                  size={200}
+                  etiqueta={`Centavo con ${ACCESORIO_LABEL[acc].toLowerCase()}`}
+                />
                 <p className="mt-2 text-[15px] font-bold">{ACCESORIO_LABEL[acc]}</p>
                 <p className="text-[13px] text-muted">{CLOSET.find((p) => p.acc === acc)?.como}</p>
               </div>

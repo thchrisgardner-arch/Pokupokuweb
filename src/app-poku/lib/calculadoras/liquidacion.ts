@@ -1,4 +1,4 @@
-// Copiado de la app Poku Poku (src/lib/calculadoras/liquidacion.ts, commit f2a1574). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/lib/calculadoras/liquidacion.ts, commit 0d11d85). No editar aquí: npm run sincronizar
 /**
  * 8 · Liquidación de un empleado (Tuerca). Cesantías, intereses, prima y vacaciones proporcionales
  * con el calendario comercial de 360 días. Supone que las cesantías de años anteriores ya se

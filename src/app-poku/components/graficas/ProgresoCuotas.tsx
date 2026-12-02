@@ -1,6 +1,6 @@
 "use client";
 
-// Copiado de la app Poku Poku (src/components/graficas/ProgresoCuotas.tsx, commit f2a1574). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/components/graficas/ProgresoCuotas.tsx, commit 0d11d85). No editar aquí: npm run sincronizar
 /**
  * 8 · Progreso de cuotas: un segmento por cuota. Pagada en acento, atrasada en el tono de «vencido»,
  * pendiente con rayas («todavía no ha pasado»). El texto dice cuántas van, además del color.

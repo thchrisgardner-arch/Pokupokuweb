@@ -14,6 +14,7 @@ import { forwardRef, useEffect, useImperativeHandle, useRef, useState, type CSSP
 import { Asistente } from "@/components/asistentes/Asistente";
 import type { Accesorio, AsistenteId, Momento } from "@/lib/asistentes/tipos";
 import type { EtapaCrecimiento } from "@/lib/asistentes/crecimiento";
+import type { EstadoAsistente } from "@/lib/asistentes/catalogo";
 import { cn } from "@/utils/cn";
 import { useMotion } from "~/motion/MotionProvider";
 import { useEnPantalla } from "~/motion/hooks";
@@ -43,6 +44,10 @@ export interface PersonajeProps {
   etiqueta?: string;
   entrada?: "pop" | "asomarse" | "caer";
   crecimiento?: EtapaCrecimiento;
+  /** Estado del catálogo de la App («closet:capa», «vinculo:experto», «vinculo:leyenda-silueta»…); gana sobre «momento» */
+  estado?: EstadoAsistente;
+  /** Con «vinculo:*», cada etapa a su escala para que se note el crecimiento */
+  escalaVinculo?: boolean;
   /** Accesorio del clóset de la App */
   accesorio?: Accesorio;
   /** Mira hacia este elemento (en celular reemplaza seguir el cursor) */
@@ -60,7 +65,7 @@ export interface PersonajeProps {
 }
 
 export const Personaje = forwardRef<PersonajeHandle, PersonajeProps>(function Personaje(
-  { id, momento = "base", size = 120, etiqueta, entrada, crecimiento, accesorio, mirarHacia, forzarMirada, interactivo = true, fluido, quieto, className, style },
+  { id, momento = "base", size = 120, etiqueta, entrada, crecimiento, estado, escalaVinculo, accesorio, mirarHacia, forzarMirada, interactivo = true, fluido, quieto, className, style },
   ref,
 ) {
   const caja = useRef<HTMLDivElement>(null);
@@ -109,6 +114,8 @@ export const Personaje = forwardRef<PersonajeHandle, PersonajeProps>(function Pe
         id={id}
         size={size}
         momento={momento}
+        estado={estado}
+        escalaVinculo={escalaVinculo}
         entrada={reducido ? undefined : entrada}
         crecimiento={crecimiento}
         accesorio={accesorio}

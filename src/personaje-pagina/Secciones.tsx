@@ -8,6 +8,7 @@ import { useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Lock } from "lucide-react";
 import { MOMENTO_LABEL, type AsistenteId, type Momento } from "@/lib/asistentes/tipos";
 import { CRECIMIENTO_LABEL, ETAPAS_CRECIMIENTO, crecimientoDeVinculo } from "@/lib/asistentes/crecimiento";
+import { etapaVinculo } from "@/lib/asistentes/catalogo";
 import { Segmented } from "@/components/ui/misc";
 import { Dispositivo } from "~/pantallas/formato";
 import { PantallaDe } from "./Poderes";
@@ -241,22 +242,20 @@ export function ComoCrece({ ficha }: { ficha: Ficha }) {
         <div className="relative mx-auto w-full max-w-[380px]" aria-live="polite">
           {rey ? (
             <div className="relative">
-              <div className="opacity-90 [filter:brightness(0)]">
-                <Personaje key="rey" id={ficha.id} momento="rey-trono" crecimiento="rey" fluido interactivo={false} entrada="pop" />
-              </div>
+              <Personaje key="rey" id={ficha.id} estado="vinculo:leyenda-silueta" fluido interactivo={false} entrada="pop" />
               <span className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-2 text-center">
                 <span className="grid h-14 w-14 place-items-center rounded-full bg-bg">
                   <Lock size={22} aria-hidden />
                 </span>
-                <span className="rounded-full bg-bg px-4 py-2 text-[14px] font-bold">Llega al vínculo 10</span>
+                <span className="rounded-full bg-bg px-4 py-2 text-[14px] font-bold">Llega al vínculo 10 y descúbrelo</span>
               </span>
             </div>
           ) : (
             <Personaje
               key={etapa}
               id={ficha.id}
-              momento="feliz"
-              crecimiento={etapa}
+              estado={`vinculo:${etapaVinculo(etapa)}`}
+              escalaVinculo
               fluido
               entrada="pop"
               etiqueta={`${ficha.nombre} en la etapa ${CRECIMIENTO_LABEL[etapa]}`}

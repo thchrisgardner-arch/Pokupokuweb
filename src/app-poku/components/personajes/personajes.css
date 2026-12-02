@@ -1,4 +1,4 @@
-/* Copiado de la app Poku Poku (src/components/personajes/personajes.css, commit f2a1574). No editar aquí: npm run sincronizar */
+/* Copiado de la app Poku Poku (src/components/personajes/personajes.css, commit 0d11d85). No editar aquí: npm run sincronizar */
 /* ═════════ Personajes (SVG en vector limpio; cada pose trae sus propios destellos y burbujas) ═════════
    Solo transform y opacity. Todo se apaga con prefers-reduced-motion. */
 .pj {
@@ -189,4 +189,9 @@ svg.pj-img {
   .pj-animado .pj-cuerpo {
     animation: none !important;
   }
+}
+
+/* Silueta de la Leyenda bloqueada: oscura en tema claro; en tema oscuro se aclara para que se vea sobre el fondo */
+[data-theme="dark"] .pj-silueta .pj-img {
+  filter: invert(0.72);
 }
