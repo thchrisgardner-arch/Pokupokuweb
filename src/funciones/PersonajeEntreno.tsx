@@ -65,9 +65,16 @@ export function PersonajeEntreno() {
           </ul>
         </div>
 
-        <div ref={caja} className="rounded-[28px] bg-canvas p-4 sm:p-5">
-          <div className="flex flex-col items-center gap-1 rounded-[22px] bg-bg px-4 pb-4 pt-2">
-            <div className="grid h-[220px] w-[220px] place-items-center sm:h-[260px] sm:w-[260px]">
+        <div ref={caja}>
+          <div className="flex flex-col items-center gap-1">
+            {/* El nombre y el nivel van arriba del personaje */}
+            <p className="text-[18px] font-bold" aria-live="polite">
+              {NOMBRE_ENTRENO[id]} · {NOMBRE_NIVEL[nivel]}
+            </p>
+            <p className="num text-[13px] text-muted">
+              Nivel {nivel} · {semanas === 0 ? "al empezar" : `${semanas} semanas completas de gym`}
+            </p>
+            <div className="mt-2 grid h-[220px] w-[220px] place-items-center sm:h-[260px] sm:w-[260px]">
               {/* Las 5 figuras apiladas: cambiar de nivel solo cruza opacidades (sin saltos de layout ni descargas a destiempo) */}
               <div className="relative h-full w-full">
                 {NIVELES_CORPORALES.map((n) => (
@@ -77,12 +84,6 @@ export function PersonajeEntreno() {
                 ))}
               </div>
             </div>
-            <p className="text-[18px] font-bold" aria-live="polite">
-              {NOMBRE_ENTRENO[id]} · {NOMBRE_NIVEL[nivel]}
-            </p>
-            <p className="num text-[13px] text-muted">
-              Nivel {nivel} · {semanas === 0 ? "al empezar" : `${semanas} semanas completas de gym`}
-            </p>
           </div>
 
           <ol className="mt-4 grid grid-cols-5 gap-1 sm:gap-2" aria-label={`Evolución de ${NOMBRE_ENTRENO[id]}`}>
