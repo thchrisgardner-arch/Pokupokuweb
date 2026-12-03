@@ -1,6 +1,6 @@
 "use client";
 
-// Copiado de la app Poku Poku (src/components/personajes/Personaje.tsx, commit adccfe6). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/components/personajes/Personaje.tsx, commit 2404796). No editar aquí: npm run sincronizar
 /**
  * <Personaje nombre="centavo" pose="celebrando" tamano={128} />
  *

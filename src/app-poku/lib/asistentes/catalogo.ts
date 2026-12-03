@@ -1,4 +1,4 @@
-// Copiado de la app Poku Poku (src/lib/asistentes/catalogo.ts, commit adccfe6). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/lib/asistentes/catalogo.ts, commit 2404796). No editar aquí: npm run sincronizar
 /**
  * Catálogo de los personajes aprobados (public/asistentes, paquete v2).
  *

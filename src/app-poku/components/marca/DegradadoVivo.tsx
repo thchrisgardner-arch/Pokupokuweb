@@ -1,11 +1,13 @@
 "use client";
 
-// Copiado de la app Poku Poku (src/components/marca/DegradadoVivo.tsx, commit adccfe6). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/components/marca/DegradadoVivo.tsx, commit 2404796). No editar aquí: npm run sincronizar
 /**
  * <DegradadoVivo paleta="marca" intensidad="media" />
  *
  * Degradado animado de la marca, estilo Spotify: manchas grandes y desenfocadas que se mueven, se
  * mezclan y respiran despacio. Va detrás del contenido de un padre `relative` (absolute inset-0).
+ * USO: solo en el resumen del año («Tu año, poku a poku»). Decisión del 2026-12-03: los degradados del
+ * día a día (tarjeta protagonista, subir de nivel, portadas) se quedan como estaban.
  * - El CSS funciona sin JavaScript; el JS solo lo pausa fuera de pantalla o con la pestaña oculta.
  * - Con movimiento reducido queda quieto en una composición fija.
  * - Solo tokens (ver degradado-vivo.css). Los personajes nunca llevan degradado: esto es solo fondo.

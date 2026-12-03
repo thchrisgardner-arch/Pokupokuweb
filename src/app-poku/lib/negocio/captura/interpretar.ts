@@ -1,4 +1,4 @@
-// Copiado de la app Poku Poku (src/lib/negocio/captura/interpretar.ts, commit adccfe6). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/lib/negocio/captura/interpretar.ts, commit 2404796). No editar aquí: npm run sincronizar
 /**
  * «Escribe como hablas» del espacio Negocio (simplificación, punto 4).
  * Instancia propia: no importa nada de Personal (las reglas de montos son una copia adaptada de

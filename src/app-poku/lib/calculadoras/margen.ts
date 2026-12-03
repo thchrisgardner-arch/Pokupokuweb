@@ -1,4 +1,4 @@
-// Copiado de la app Poku Poku (src/lib/calculadoras/margen.ts, commit adccfe6). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/lib/calculadoras/margen.ts, commit 2404796). No editar aquí: npm run sincronizar
 /** 2 · Margen vs. markup. margen = markup / (1 + markup); markup = margen / (1 − margen). */
 import { ErrorCalculo, exigirNumero } from "./comun";
 

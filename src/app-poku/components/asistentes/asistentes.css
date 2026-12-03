@@ -1,4 +1,4 @@
-/* Copiado de la app Poku Poku (src/components/asistentes/asistentes.css, commit adccfe6). No editar aquí: npm run sincronizar */
+/* Copiado de la app Poku Poku (src/components/asistentes/asistentes.css, commit 2404796). No editar aquí: npm run sincronizar */
 /* ═════════ Asistentes: tokens de color (derivados de la paleta de Poku Poku) ═════════
    Estilo plano de dos tonos: cada color tiene su sombra (-shade). Sin contornos ni degradados. */
 :root {
@@ -417,9 +417,8 @@
   from { opacity: 0; }
 }
 
-/* El degradado es <DegradadoVivo paleta="celebracion" intensidad="fuerte">; aquí queda la lima plana de respaldo */
 .nivel-escena {
-  background: var(--color-brand);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--color-brand) 82%, #0a3d0a) 0%, var(--color-brand) 45%, color-mix(in srgb, var(--color-brand) 62%, #ffffff) 100%);
   animation: nivel-escena 0.45s cubic-bezier(0.2, 0.8, 0.3, 1) both;
 }
 @keyframes nivel-escena {

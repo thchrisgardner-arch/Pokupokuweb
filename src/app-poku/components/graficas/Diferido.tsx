@@ -1,6 +1,6 @@
 "use client";
 
-// Copiado de la app Poku Poku (src/components/graficas/Diferido.tsx, commit adccfe6). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/components/graficas/Diferido.tsx, commit 2404796). No editar aquí: npm run sincronizar
 /**
  * Carga en diferido: lo de adentro se monta cuando está por entrar en pantalla (las gráficas debajo del
  * pliegue no cuestan nada al abrir la página). Mientras tanto ocupa su alto, para que nada salte.

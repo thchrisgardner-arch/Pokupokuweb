@@ -1,7 +1,7 @@
 {
   "app": "../2027",
-  "commit": "adccfe6",
-  "fecha": "2026-12-03T19:48:06.426Z",
+  "commit": "2404796",
+  "fecha": "2026-12-03T19:57:26.138Z",
   "archivos": [
     "components/marca/DegradadoVivo.tsx",
     "components/marca/degradado-vivo.css",

@@ -1,4 +1,4 @@
-// Copiado de la app Poku Poku (src/lib/calculadoras/credito.ts, commit adccfe6). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/lib/calculadoras/credito.ts, commit 2404796). No editar aquí: npm run sincronizar
 /**
  * 10 · Crédito: gota a gota vs. formal (Cima). Monto, cuota y frecuencia → total pagado, costo en
  * pesos y tasa efectiva anual equivalente, comparada con la tasa de usura vigente. Sin juzgar.
