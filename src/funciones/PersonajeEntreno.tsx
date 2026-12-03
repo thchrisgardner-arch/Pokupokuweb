@@ -2,17 +2,15 @@
 
 /**
  * /funciones/habitos · «Tu personaje crece contigo»: la sección «Tu personaje» de la App (Salud → Entrenamiento).
- * Se elige uno de los 6 animales y su cuerpo sube de nivel con la constancia: cada 4 semanas completas de gym
- * sube un nivel (nunca baja). Mientras está en pantalla, el personaje recorre solo los 5 niveles; tocar un animal
- * lo cambia. Catálogo, nombres y regla de niveles vienen tal cual de la App (lib/entrenamiento/personajes).
+ * Se muestra un solo personaje (el tigre) y su crecimiento: cada 4 semanas completas de gym sube un nivel
+ * (nunca baja). Mientras está en pantalla recorre solo los 5 niveles. Nombres y regla de niveles vienen tal cual
+ * de la App (lib/entrenamiento/personajes).
  */
-import { useRef, useState } from "react";
-import { Check } from "lucide-react";
+import { useRef } from "react";
 import {
   NIVELES_CORPORALES,
   NOMBRE_ENTRENO,
   NOMBRE_NIVEL,
-  PERSONAJES_ENTRENO,
   SEMANAS_POR_NIVEL,
   rutaArte,
   type NivelCorporal,
@@ -40,7 +38,7 @@ function Figura({ id, nivel, size, fluido = false, prioridad = false }: { id: Id
 
 export function PersonajeEntreno() {
   const caja = useRef<HTMLDivElement>(null);
-  const [id, setId] = useState<IdPersonaje>("gorilla");
+  const id: IdPersonaje = "tiger";
   // Recorre los 5 niveles (el último se queda un poco más); con movimiento reducido se ve el nivel 5
   const { paso } = useBucle(caja, [1600, 1600, 1600, 1600, 3200]);
   const nivel = (paso + 1) as NivelCorporal;
@@ -55,7 +53,7 @@ export function PersonajeEntreno() {
             Tu personaje crece contigo.
           </h2>
           <p className="mt-5 max-w-[44ch] text-[clamp(17px,1.5vw,20px)] leading-relaxed text-muted">
-            Elige tu animal y míralo ponerse fuerte. Su cuerpo no depende de cuánto levantas: depende de tu constancia.
+            En la App eliges entre 6 animales y lo ves ponerse fuerte. Su cuerpo no depende de cuánto levantas: depende de tu constancia.
           </p>
           <ul className="mt-6 flex max-w-[46ch] flex-col gap-3 text-[16px] leading-relaxed">
             <li className="rounded-[20px] bg-canvas p-4">
@@ -85,33 +83,6 @@ export function PersonajeEntreno() {
             <p className="num text-[13px] text-muted">
               Nivel {nivel} · {semanas === 0 ? "al empezar" : `${semanas} semanas completas de gym`}
             </p>
-          </div>
-
-          <div role="radiogroup" aria-label="Elige tu personaje de entrenamiento" className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-6">
-            {PERSONAJES_ENTRENO.map((p) => {
-              const activo = p === id;
-              return (
-                <button
-                  key={p}
-                  type="button"
-                  role="radio"
-                  aria-checked={activo}
-                  onClick={() => setId(p)}
-                  className={cn(
-                    "focus-ring relative flex cursor-pointer flex-col items-center gap-1 rounded-[18px] p-2 transition-colors",
-                    activo ? "bg-bg shadow-[0_0_0_2px_var(--color-fg)]" : "hover:bg-bg",
-                  )}
-                >
-                  <Figura id={p} nivel={3} size={60} />
-                  <span className="text-[13px] font-medium">{NOMBRE_ENTRENO[p]}</span>
-                  {activo ? (
-                    <span className="absolute right-1.5 top-1.5 grid h-5 w-5 place-items-center rounded-full bg-fg text-bg" aria-hidden>
-                      <Check size={12} strokeWidth={3} />
-                    </span>
-                  ) : null}
-                </button>
-              );
-            })}
           </div>
 
           <ol className="mt-4 grid grid-cols-5 gap-1 sm:gap-2" aria-label={`Evolución de ${NOMBRE_ENTRENO[id]}`}>
