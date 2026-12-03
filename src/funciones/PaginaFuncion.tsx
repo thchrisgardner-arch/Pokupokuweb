@@ -24,6 +24,7 @@ import { FUNCION_POR_SLUG, FUNCIONES_PAGINAS, type Funcion } from "./datos";
 import { SeccionesPendientes } from "./Pendientes";
 import { BloqueEntreno } from "./Entreno";
 import { GaleriaEntreno } from "./GaleriaEntreno";
+import { PersonajeEntreno } from "./PersonajeEntreno";
 
 const conEspacioFijo = (t: string) => t.replace(/(\d) %/g, "$1 %");
 
@@ -199,6 +200,11 @@ export function PaginaFuncion({ f }: { f: Funcion }) {
       {f.slug === "habitos" ? (
         <Suspense>
           <BloqueEntreno />
+        </Suspense>
+      ) : null}
+      {f.slug === "habitos" ? (
+        <Suspense>
+          <PersonajeEntreno />
         </Suspense>
       ) : null}
       {f.slug === "habitos" ? (

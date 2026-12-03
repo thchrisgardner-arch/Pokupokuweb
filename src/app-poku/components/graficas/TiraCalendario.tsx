@@ -1,6 +1,6 @@
 "use client";
 
-// Copiado de la app Poku Poku (src/components/graficas/TiraCalendario.tsx, commit 2404796). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/components/graficas/TiraCalendario.tsx, commit c00700b). No editar aquí: npm run sincronizar
 /**
  * 12 · Tira de calendario: una columna por día (p. ej. los 15 días de la quincena) con los eventos de ese
  * día como pastillas. Hoy va marcado; los días que ya pasaron, atenuados. En celular se desliza de lado.

@@ -1,6 +1,6 @@
 "use client";
 
-// Copiado de la app Poku Poku (src/components/asistentes/Asistente.tsx, commit 2404796). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/components/asistentes/Asistente.tsx, commit c00700b). No editar aquí: npm run sincronizar
 /**
  * <Asistente personaje="brote" estado="expresion:feliz" tamano="md" />
  *

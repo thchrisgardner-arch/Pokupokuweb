@@ -1,4 +1,4 @@
-// Copiado de la app Poku Poku (src/components/ui/misc.tsx, commit 2404796). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/components/ui/misc.tsx, commit c00700b). No editar aquí: npm run sincronizar
 import { cn } from "@/utils/cn";
 import { flechasGrupo } from "@/utils/teclado";
 

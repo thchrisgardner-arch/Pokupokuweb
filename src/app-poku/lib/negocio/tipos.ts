@@ -1,4 +1,4 @@
-// Copiado de la app Poku Poku (src/lib/negocio/tipos.ts, commit 2404796). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/lib/negocio/tipos.ts, commit c00700b). No editar aquí: npm run sincronizar
 /** Tipos del espacio Negocio (esquema `negocio` de Supabase). Nada de aquí se mezcla con Personal. */
 
 export type Rol = "dueno" | "admin" | "miembro" | "contador";

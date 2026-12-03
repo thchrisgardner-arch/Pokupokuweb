@@ -1,6 +1,6 @@
 "use client";
 
-// Copiado de la app Poku Poku (src/components/graficas/TarjetaProtagonista.tsx, commit 2404796). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/components/graficas/TarjetaProtagonista.tsx, commit c00700b). No editar aquí: npm run sincronizar
 /**
  * 1 · Tarjeta protagonista: el número que responde «¿cómo voy?». Lleva el ÚNICO degradado permitido
  * por pantalla (acento → mezcla con su tono suave), texto en tinta, insignia de variación y una

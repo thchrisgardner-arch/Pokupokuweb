@@ -1,6 +1,6 @@
 "use client";
 
-// Copiado de la app Poku Poku (src/components/graficas/BarraApilada.tsx, commit 2404796). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/components/graficas/BarraApilada.tsx, commit c00700b). No editar aquí: npm run sincronizar
 /**
  * 5 · Una sola barra horizontal dividida en partes (medios de pago, semáforo de cartera, precio
  * desglosado), con 2 px de aire entre partes y su leyenda. Los tonos son tokens: acento, tinta, gris,

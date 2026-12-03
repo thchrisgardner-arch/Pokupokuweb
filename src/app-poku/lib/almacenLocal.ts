@@ -1,4 +1,4 @@
-// Copiado de la app Poku Poku (src/lib/almacenLocal.ts, commit 2404796). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/lib/almacenLocal.ts, commit c00700b). No editar aquí: npm run sincronizar
 /**
  * Almacén pequeño en localStorage con versión y migración. En modo demo vive solo en memoria
  * (nunca toca los datos reales). Se lee con un hook que se actualiza en todas las pantallas.

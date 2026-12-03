@@ -1,4 +1,4 @@
-// Copiado de la app Poku Poku (src/lib/calculadoras/comun.ts, commit 2404796). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/lib/calculadoras/comun.ts, commit c00700b). No editar aquí: npm run sincronizar
 /**
  * Base de las calculadoras de la Caja de herramientas (C2).
  * REGLAS: funciones puras, sin estado, sin leer la base de datos ni la hora del sistema.

@@ -31,6 +31,8 @@ const ARCHIVOS = [
   "lib/asistentes/mapeoLegado.ts",
   "lib/asistentes/tipos.ts",
   "lib/asistentes/crecimiento.ts",
+  // Personajes de entrenamiento (6 animales × 5 niveles corporales): sección «Tu personaje» de /funciones/habitos
+  "lib/entrenamiento/personajes.ts",
   "lib/captura/interpretar.ts",
   "lib/captura/categorias.ts",
   "lib/monedas.ts",
@@ -144,6 +146,19 @@ for (const ruta of ARCHIVOS) {
   // Entrenamiento de Brote (los 35 ejercicios, sin extras): la galería de /funciones/habitos
   const entreno = join("animaciones", "brote", "entrenamiento");
   for (const archivo of readdirSync(join(asisApp, entreno))) if (/\.(gif|webp|png)$/.test(archivo)) copiar(join(entreno, archivo));
+  // Personajes de entrenamiento: los 30 WebP (6 animales × 5 niveles)
+  const entrenoApp = join(app, "public", "personajes", "entrenamiento");
+  let entrenos = 0;
+  for (const animal of readdirSync(entrenoApp)) {
+    const dir = join(entrenoApp, animal);
+    for (const archivo of readdirSync(dir)) {
+      if (!/^level-0\d\.webp$/.test(archivo)) continue;
+      mkdirSync(join(raiz, "public", "personajes", "entrenamiento", animal), { recursive: true });
+      writeFileSync(join(raiz, "public", "personajes", "entrenamiento", animal, archivo), readFileSync(join(dir, archivo)));
+      entrenos++;
+    }
+  }
+  console.log(`Personajes de entrenamiento: ${entrenos} archivos en public/personajes/entrenamiento/`);
   mkdirSync(join(raiz, "public", "marca"), { recursive: true });
   writeFileSync(join(raiz, "public", "marca", "centavo-icono.png"), readFileSync(join(app, "public", "marca", "centavo-icono.png")));
   console.log(`Personajes: ${estados.size} estados, ${copiados} archivos en public/asistentes/`);

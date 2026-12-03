@@ -1,4 +1,4 @@
-// Copiado de la app Poku Poku (src/lib/calculadoras/precio.ts, commit 2404796). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/lib/calculadoras/precio.ts, commit c00700b). No editar aquí: npm run sincronizar
 /** 1 · Precio de venta (Centavo). precio_sin_iva = costo / (1 − margen − comisión); con IVA × (1 + iva). */
 import { ErrorCalculo, exigirNumero, pct, pesos } from "./comun";
 

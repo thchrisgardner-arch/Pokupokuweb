@@ -1,6 +1,6 @@
 "use client";
 
-// Copiado de la app Poku Poku (src/components/graficas/BarrasPastilla.tsx, commit 2404796). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/components/graficas/BarrasPastilla.tsx, commit c00700b). No editar aquí: npm run sincronizar
 /**
  * 2 · Barras en forma de pastilla sobre una pista gris. La actual o seleccionada va en acento, las demás
  * en tinta; las proyectadas llevan rayas. Globo con el valor al pasar o al enfocar. Opcional: el

@@ -1,4 +1,4 @@
-/* Copiado de la app Poku Poku (src/components/marca/degradado-vivo.css, commit 2404796). No editar aquí: npm run sincronizar */
+/* Copiado de la app Poku Poku (src/components/marca/degradado-vivo.css, commit c00700b). No editar aquí: npm run sincronizar */
 /* ═══════════════════════════════════════════════════════════════
    Degradado vivo (brand book: «todos los degradados de la marca son animados, como los fondos de Spotify»).
    Manchas grandes y desenfocadas que se trasladan, escalan y giran despacio, cada una con su ritmo.
@@ -25,6 +25,7 @@
 }
 .dv[data-intensidad="suave"] {
   --dv-o: 0.5;
+  --dv-escala: 0.8;
 }
 .dv[data-intensidad="fuerte"] {
   --dv-o: 1;

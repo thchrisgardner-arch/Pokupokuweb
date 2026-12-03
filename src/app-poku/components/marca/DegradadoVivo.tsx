@@ -1,6 +1,6 @@
 "use client";
 
-// Copiado de la app Poku Poku (src/components/marca/DegradadoVivo.tsx, commit 2404796). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/components/marca/DegradadoVivo.tsx, commit c00700b). No editar aquí: npm run sincronizar
 /**
  * <DegradadoVivo paleta="marca" intensidad="media" />
  *

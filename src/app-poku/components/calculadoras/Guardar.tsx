@@ -1,6 +1,6 @@
 "use client";
 
-// Copiado de la app Poku Poku (src/components/calculadoras/Guardar.tsx, commit 2404796). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/components/calculadoras/Guardar.tsx, commit c00700b). No editar aquí: npm run sincronizar
 import { useState } from "react";
 import { Check, Save } from "lucide-react";
 import { claseBotonAccion, estiloBotonAccion } from "./piezas";

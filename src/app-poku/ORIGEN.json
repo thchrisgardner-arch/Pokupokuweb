@@ -1,7 +1,7 @@
 {
   "app": "../2027",
-  "commit": "2404796",
-  "fecha": "2026-12-03T19:57:26.138Z",
+  "commit": "c00700b",
+  "fecha": "2026-12-03T21:06:58.225Z",
   "archivos": [
     "components/marca/DegradadoVivo.tsx",
     "components/marca/degradado-vivo.css",
@@ -14,6 +14,7 @@
     "lib/asistentes/mapeoLegado.ts",
     "lib/asistentes/tipos.ts",
     "lib/asistentes/crecimiento.ts",
+    "lib/entrenamiento/personajes.ts",
     "lib/captura/interpretar.ts",
     "lib/captura/categorias.ts",
     "lib/monedas.ts",

@@ -1,4 +1,4 @@
-// Copiado de la app Poku Poku (src/lib/asistentes/crecimiento.ts, commit 2404796). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/lib/asistentes/crecimiento.ts, commit c00700b). No editar aquí: npm run sincronizar
 /**
  * Etapas de crecimiento (Fase 5), derivadas del vínculo 1–10 que ya existe:
  * Inicial 1–3 · Crece 4–6 · Experto 7–9 · Leyenda 10 (clave «rey»).
