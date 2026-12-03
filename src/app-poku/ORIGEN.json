@@ -1,8 +1,10 @@
 {
   "app": "../2027",
-  "commit": "0d11d85",
-  "fecha": "2026-12-02T20:32:24.103Z",
+  "commit": "adccfe6",
+  "fecha": "2026-12-03T19:48:06.426Z",
   "archivos": [
+    "components/marca/DegradadoVivo.tsx",
+    "components/marca/degradado-vivo.css",
     "components/asistentes/Asistente.tsx",
     "components/asistentes/asistentes.css",
     "components/personajes/Personaje.tsx",

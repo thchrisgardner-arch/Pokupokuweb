@@ -1,4 +1,4 @@
-// Copiado de la app Poku Poku (src/utils/dates.ts, commit 0d11d85). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/utils/dates.ts, commit adccfe6). No editar aquí: npm run sincronizar
 /**
  * Fechas en Poku Poku: siempre se trabaja con strings "YYYY-MM-DD" en hora de Bogotá,
  * así un movimiento del 31 a las 11 p. m. no salta al mes siguiente.

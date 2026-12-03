@@ -1,4 +1,4 @@
-// Copiado de la app Poku Poku (src/components/layout/Isotipo.tsx, commit 0d11d85). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/components/layout/Isotipo.tsx, commit adccfe6). No editar aquí: npm run sincronizar
 /**
  * Isotipo de Poku Poku: el ícono estático nuevo de Centavo (primer cuadro de centavo-07-icono, recortado):
  * public/marca/centavo-icono.png en la app y, embebido, en las rutas que generan los íconos PNG (next/og).

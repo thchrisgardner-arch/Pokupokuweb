@@ -1,4 +1,4 @@
-// Copiado de la app Poku Poku (src/lib/calculadoras/recargos.ts, commit 0d11d85). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/lib/calculadoras/recargos.ts, commit adccfe6). No editar aquí: npm run sincronizar
 /**
  * 7 · Domingos, festivos, nocturnos y horas extra (Tic).
  * Valor de la hora = salario ÷ horas al mes de la jornada vigente (42 h → 210 h desde el 15/07/2026).

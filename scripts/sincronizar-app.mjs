@@ -19,6 +19,8 @@ const app = resolve(process.env.POKU_APP_DIR ?? join(raiz, "..", "2027"));
 const destino = join(raiz, "src", "app-poku");
 
 const ARCHIVOS = [
+  // Degradado vivo de la marca (todos los degradados decorativos son animados, estilo Spotify)
+  ...listar("components/marca"),
   // Personajes (paquete v2 aprobado el 2026-12-02): <Asistente> sirve WebP con GIF/PNG de respaldo y estática con movimiento reducido
   "components/asistentes/Asistente.tsx",
   "components/asistentes/asistentes.css",

@@ -1,4 +1,4 @@
-// Copiado de la app Poku Poku (src/components/ui/Button.tsx, commit 0d11d85). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/components/ui/Button.tsx, commit adccfe6). No editar aquí: npm run sincronizar
 import { forwardRef } from "react";
 import { cn } from "@/utils/cn";
 

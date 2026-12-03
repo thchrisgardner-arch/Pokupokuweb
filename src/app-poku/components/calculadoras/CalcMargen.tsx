@@ -1,6 +1,6 @@
 "use client";
 
-// Copiado de la app Poku Poku (src/components/calculadoras/CalcMargen.tsx, commit 0d11d85). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/components/calculadoras/CalcMargen.tsx, commit adccfe6). No editar aquí: npm run sincronizar
 /** 2 · Margen vs. markup (Centavo). Funciona sin login (lista para la web). */
 import { useState } from "react";
 import { desdeCompraVenta, margenDesdeMarkup, markupDesdeMargen } from "@/lib/calculadoras/margen";

@@ -1,4 +1,4 @@
-// Copiado de la app Poku Poku (src/lib/negocio/cartera.ts, commit 0d11d85). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/lib/negocio/cartera.ts, commit adccfe6). No editar aquí: npm run sincronizar
 /**
  * Cartera del negocio (N2): saldos, semáforo, recordatorios y mensajes de cobro.
  * Funciones puras: no leen ni escriben nada; la pantalla les pasa los datos y «hoy».

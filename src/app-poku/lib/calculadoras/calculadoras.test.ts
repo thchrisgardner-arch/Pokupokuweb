@@ -1,4 +1,4 @@
-// Copiado de la app Poku Poku (src/lib/calculadoras/calculadoras.test.ts, commit 0d11d85). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/lib/calculadoras/calculadoras.test.ts, commit adccfe6). No editar aquí: npm run sincronizar
 import { describe, expect, it } from "vitest";
 import datos from "../../datos/parametros-legales.json";
 import { ErrorCalculo, dias360, req } from "./comun";

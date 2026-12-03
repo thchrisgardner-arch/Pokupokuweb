@@ -1,4 +1,4 @@
-// Copiado de la app Poku Poku (src/lib/calculadoras/equilibrio.ts, commit 0d11d85). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/lib/calculadoras/equilibrio.ts, commit adccfe6). No editar aquí: npm run sincronizar
 /** 3 · Punto de equilibrio (Cima). unidades = gastos_fijos / (precio − costo_variable). */
 import { ErrorCalculo, exigirNumero } from "./comun";
 

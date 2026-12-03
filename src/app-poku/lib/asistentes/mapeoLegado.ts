@@ -1,4 +1,4 @@
-// Copiado de la app Poku Poku (src/lib/asistentes/mapeoLegado.ts, commit 0d11d85). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/lib/asistentes/mapeoLegado.ts, commit adccfe6). No editar aquí: npm run sincronizar
 /**
  * Único lugar donde los nombres del dibujo anterior (momentos, expresiones y poses del rig SVG y de los
  * personajes en vector) se traducen a los estados de los GIF animados (lib/asistentes/catalogo.ts).

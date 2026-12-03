@@ -1,6 +1,6 @@
 "use client";
 
-// Copiado de la app Poku Poku (src/components/graficas/LineaArea.tsx, commit 0d11d85). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/components/graficas/LineaArea.tsx, commit adccfe6). No editar aquí: npm run sincronizar
 /**
  * 4 · Línea con área: relleno del acento al 25 % hacia transparente, línea punteada vertical en «hoy»,
  * la zona futura con rayas («todavía no ha pasado») y una franja en el tono de «vencido» donde el valor

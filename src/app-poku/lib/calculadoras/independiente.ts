@@ -1,4 +1,4 @@
-// Copiado de la app Poku Poku (src/lib/calculadoras/independiente.ts, commit 0d11d85). No editar aquí: npm run sincronizar
+// Copiado de la app Poku Poku (src/lib/calculadoras/independiente.ts, commit adccfe6). No editar aquí: npm run sincronizar
 /**
  * 5 · Seguridad social del independiente (Tic).
  * IBC = max(40 % × (ingresos − costos), 1 SMLMV), con tope de 25 SMLMV (Ley 2277 de 2022, art. 89).
