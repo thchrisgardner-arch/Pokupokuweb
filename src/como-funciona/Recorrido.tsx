@@ -25,8 +25,8 @@ interface Paso {
 
 const PASOS: Paso[] = [
   {
-    titulo: "Ábrela o instálala.",
-    texto: "Funciona en el navegador del celular y del computador, y se instala como cualquier otra App. Al abrirla te saluda y te pregunta cómo te llamas.",
+    titulo: "Descárgala o ábrela.",
+    texto: "Descárgala en el App Store o en Google Play, o úsala desde el navegador del computador. Al abrirla te saluda y te pregunta cómo te llamas.",
     personaje: "tic",
     pantalla: "bienvenida",
   },

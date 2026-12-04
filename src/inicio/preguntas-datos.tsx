@@ -39,18 +39,18 @@ const TODAS_INICIO: Pregunta[] = [
     p: "¿Cómo la instalo?",
     r: (
       <>
-        En iPhone, ábrela en Safari, toca Compartir y luego «Agregar a inicio». En Android, ábrela en Chrome y toca «Instalar». En el computador también se instala desde el navegador.{" "}
+        En iPhone, descárgala en el App Store. En Android, en Google Play. Búscala como «Poku Poku». En el computador se instala desde el navegador.{" "}
         <Link href="/instalar" className="font-medium underline underline-offset-4">
           Ver el paso a paso
         </Link>
         .
       </>
     ),
-    rTexto: "En iPhone, ábrela en Safari, toca Compartir y luego «Agregar a inicio». En Android, ábrela en Chrome y toca «Instalar». En el computador también se instala desde el navegador.",
+    rTexto: "En iPhone, descárgala en el App Store. En Android, en Google Play. Búscala como «Poku Poku». En el computador se instala desde el navegador.",
   },
   {
     p: "¿En qué celulares funciona?",
-    r: "En iPhone con Safari y en Android con Chrome, con el navegador actualizado.",
+    r: "En iPhone y en celulares Android, con el sistema actualizado. En el computador, en Chrome, Edge o Safari.",
     confirmar: "Versiones mínimas de iOS y Android",
   },
   {

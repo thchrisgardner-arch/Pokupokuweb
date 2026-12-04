@@ -7,14 +7,14 @@ import { PersonajeCliente } from "~/sitio/PersonajeCliente";
 import { BotonEnlace, urlApp } from "~/ui";
 
 export const metadata: Metadata = {
-  title: "Instálala en tu celular",
-  description: "Cómo instalar Poku Poku en iPhone (Safari), Android (Chrome) y en el computador: se abre desde el inicio, a pantalla completa y sin conexión.",
+  title: "Descárgala en tu celular",
+  description: "Descarga Poku Poku en iPhone desde el App Store y en Android desde Google Play. En el computador se instala desde el navegador.",
 };
 
 const PREGUNTAS = [
-  { p: "¿Tengo que descargarla de una tienda de apps?", r: "No. Se instala desde el navegador, en un minuto, sin pasar por ninguna tienda." },
+  { p: "¿Dónde la descargo?", r: "En iPhone, en el App Store. En Android, en Google Play. Búscala como «Poku Poku». En el computador se instala desde el navegador." },
   { p: "¿Funciona sin internet?", r: "Sí. Una vez instalada abre sin conexión, porque tus datos ya están en tu dispositivo." },
-  { p: "¿Se actualiza sola?", r: "Sí. Cuando la abres con internet trae la versión más reciente, sin que tengas que hacer nada." },
+  { p: "¿Se actualiza sola?", r: "Sí. Las actualizaciones llegan por la tienda, como en cualquier otra App." },
 ];
 
 export default function Instalar() {
@@ -24,12 +24,12 @@ export default function Instalar() {
         <div className="contenedor grid items-center gap-10 md:grid-cols-[1.3fr_1fr]">
           <div>
             <h1 id="instalar-titulo" className="titular text-[clamp(52px,10vw,160px)]">
-              Instálala
+              Descárgala
               <br />
               en un minuto.
             </h1>
             <p className="mt-6 max-w-[44ch] text-[clamp(17px,1.6vw,21px)] leading-relaxed text-muted">
-              Instálala para abrirla desde el inicio, a pantalla completa y sin conexión. En tu celular y en tu computador.
+              En iPhone, desde el App Store. En Android, desde Google Play. Y en tu computador, desde el navegador.
             </p>
             <div className="mt-8">
               <BotonEnlace href={urlApp()} variante="primary" tamano="lg">

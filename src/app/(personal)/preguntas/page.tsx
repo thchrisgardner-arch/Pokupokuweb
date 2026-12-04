@@ -12,8 +12,8 @@ export const metadata: Metadata = {
 };
 
 const INSTALACION: Pregunta[] = [
-  { p: "¿Tengo que descargarla de una tienda de apps?", r: "No. Se instala desde el navegador, en un minuto, sin pasar por ninguna tienda." },
-  { p: "¿Se actualiza sola?", r: "Sí. Cuando la abres con internet trae la versión más reciente, sin que tengas que hacer nada." },
+  { p: "¿Dónde la descargo?", r: "En iPhone, en el App Store. En Android, en Google Play. Búscala como «Poku Poku». En el computador se instala desde el navegador." },
+  { p: "¿Se actualiza sola?", r: "Sí. Las actualizaciones llegan por la tienda, como en cualquier otra App." },
 ];
 
 const GRUPOS = [

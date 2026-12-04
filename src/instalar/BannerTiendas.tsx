@@ -1,12 +1,11 @@
 /**
  * Banner de descarga en las tiendas (App Store y Google Play). Los enlaces salen de
  * NEXT_PUBLIC_APP_STORE_URL y NEXT_PUBLIC_PLAY_STORE_URL, nunca fijos en el código: cada botón sale solo si
- * su enlace existe. Sin ninguno, el banner queda dentro de <Confirmar> (solo se ve en desarrollo).
+ * su enlace existe. Sin ninguno, se muestran los dos (con un ancla de aviso) hasta tener los enlaces reales.
  * Glifos de las marcas en un solo color (blanco o negro), dentro de botones propios del sitio.
  */
 import type { ReactNode } from "react";
 import { cn } from "@/utils/cn";
-import { Confirmar } from "~/sitio/Confirmar";
 import { PersonajeCliente } from "~/sitio/PersonajeCliente";
 
 function GlifoApple({ className }: { className?: string }) {
@@ -50,7 +49,7 @@ export function BannerTiendas() {
   const appStore = process.env.NEXT_PUBLIC_APP_STORE_URL ?? "";
   const playStore = process.env.NEXT_PUBLIC_PLAY_STORE_URL ?? "";
   const hayEnlaces = !!(appStore || playStore);
-  // En desarrollo, sin enlaces, se muestran los dos botones para revisar el diseño
+  // Sin enlaces todavía, se muestran los dos botones
   const mostrarApple = appStore || !hayEnlaces;
   const mostrarPlay = playStore || !hayEnlaces;
 
@@ -95,11 +94,7 @@ export function BannerTiendas() {
     </section>
   );
 
-  return hayEnlaces ? (
-    banner
-  ) : (
-    <Confirmar nota="Faltan los enlaces de las tiendas: NEXT_PUBLIC_APP_STORE_URL y NEXT_PUBLIC_PLAY_STORE_URL. ¿La App estará en App Store y Google Play?" bloque>
-      {banner}
-    </Confirmar>
-  );
+  // La App va en App Store y Google Play (decisión del 2026-12-04): el banner sale siempre. Mientras no estén
+  // los enlaces reales, los botones apuntan a un ancla de aviso.
+  return banner;
 }

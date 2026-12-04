@@ -1,12 +1,12 @@
 "use client";
 
 /**
- * Guía de instalación (PWA) en iPhone, Android y computador. Cada sistema tiene 3 pasos; el mockup los
- * recorre solo (se puede elegir el paso) y marca con un aro lo que hay que tocar. Pantallas genéricas de
- * navegador: sin logos ni interfaces de marcas.
+ * Guía de instalación en iPhone (App Store), Android (Google Play) y computador (desde el navegador). Cada
+ * sistema tiene 3 pasos; el mockup los recorre solo (se puede elegir el paso) y marca con un aro lo que hay
+ * que tocar. Pantallas genéricas de tienda y de navegador: sin logos ni interfaces de marcas.
  */
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Download, MoreVertical, Plus, Share, SquarePlus, Star } from "lucide-react";
+import { Download, Plus, Search, SquarePlus, Star } from "lucide-react";
 import { Segmented } from "@/components/ui/misc";
 import { Isotipo } from "@/components/layout/Isotipo";
 import { cn } from "@/utils/cn";
@@ -21,14 +21,14 @@ type Sistema = "iphone" | "android" | "computador";
 
 const PASOS: Record<Sistema, { titulo: string; texto: string }[]> = {
   iphone: [
-    { titulo: "Ábrela en Safari", texto: "Entra al enlace de Poku Poku y toca el botón Compartir, abajo en la barra." },
-    { titulo: "Agregar a inicio", texto: "Baja en el menú y toca «Agregar a inicio». Confirma con «Agregar»." },
-    { titulo: "Ya está en tu inicio", texto: "Ábrela desde su ícono: a pantalla completa, como cualquier otra App." },
+    { titulo: "Abre el App Store", texto: "Toca «Buscar» y escribe «Poku Poku»." },
+    { titulo: "Toca «Obtener»", texto: "Confirma la descarga con Face ID o tu código. Tarda unos segundos." },
+    { titulo: "Ya está en tu inicio", texto: "Ábrela desde su ícono, como cualquier otra App." },
   ],
   android: [
-    { titulo: "Ábrela en Chrome", texto: "Entra al enlace de Poku Poku y toca el menú de los tres puntos, arriba a la derecha." },
-    { titulo: "Toca «Instalar App»", texto: "Elige «Instalar App» y confirma. La App también te ofrece su propio botón «Instalar App»." },
-    { titulo: "Ya está en tu inicio", texto: "Queda con tu ícono y tus otras apps. Ábrela sin abrir el navegador." },
+    { titulo: "Abre Google Play", texto: "Toca la barra de búsqueda y escribe «Poku Poku»." },
+    { titulo: "Toca «Instalar»", texto: "Espera unos segundos mientras se descarga en tu celular." },
+    { titulo: "Ya está en tu inicio", texto: "Queda con tu ícono, junto a tus otras apps." },
   ],
   computador: [
     { titulo: "Ábrela en Chrome o Edge", texto: "En la barra de direcciones aparece el ícono de instalar, al lado derecho." },
@@ -43,35 +43,6 @@ function Aro({ className }: { className?: string }) {
     <span aria-hidden className={cn("pointer-events-none absolute", className)}>
       <span className="aro-instalar absolute inset-0 rounded-full ring-4 ring-brand" />
     </span>
-  );
-}
-
-function PaginaApp() {
-  // La App vista dentro del navegador (contenido de fondo de los pasos 1 y 2)
-  return (
-    <div className="px-5 pt-4">
-      <div className="flex items-center gap-2">
-        <Isotipo size={30} />
-        <span className="text-[17px] font-bold">Poku Poku</span>
-      </div>
-      <p className="mt-6 text-[32px] font-bold leading-none tracking-[-0.03em]">Buenos días, Alex</p>
-      <div className="card mt-5 flex items-center gap-3 p-4">
-        <Personaje id="centavo" momento="saludo" size={64} interactivo={false} />
-        <p className="text-[14px] leading-snug">
-          <span className="font-medium">Centavo:</span> Ya van tres días. ¿Me instalas? Abro más rápido y funciono sin internet.
-        </p>
-      </div>
-      <div className="mt-3 grid grid-cols-2 gap-3">
-        <div className="card-inverse card h-[120px] p-4">
-          <p className="text-[13px] font-bold">Dinero disponible</p>
-          <p className="figure mt-4 text-[28px]">$21,9 M</p>
-        </div>
-        <div className="card h-[120px] p-4">
-          <p className="text-[13px] font-bold">Hábitos de hoy</p>
-          <p className="figure mt-4 text-[28px]">2 / 4</p>
-        </div>
-      </div>
-    </div>
   );
 }
 
@@ -103,69 +74,65 @@ function PantallaInicioCelular({ android }: { android?: boolean }) {
   );
 }
 
-function PantallaIphone({ paso }: { paso: number }) {
-  if (paso === 2) return <PantallaInicioCelular />;
+/** Tienda de apps genérica (sin la interfaz de ninguna marca): búsqueda (paso 1) y ficha de la App (paso 2) */
+function PantallaTienda({ paso, android }: { paso: number; android?: boolean }) {
+  if (paso === 2) return <PantallaInicioCelular android={android} />;
+  const boton = android ? "Instalar" : "Obtener";
   return (
-    <div className="relative h-full bg-canvas pt-[54px]">
-      <PaginaApp />
-      {/* Barra del navegador abajo (genérica) */}
-      <div className="absolute inset-x-0 bottom-0 bg-bg px-6 pb-8 pt-3">
-        <div className="mx-auto mb-3 flex h-10 items-center justify-center rounded-[12px] bg-card text-[14px] text-muted">Poku Poku</div>
-        <div className="flex items-center justify-between text-fg">
-          <span className="text-[22px]">‹</span>
-          <span className="text-[22px] text-dim">›</span>
-          <span className="relative">
-            <Share size={24} aria-hidden />
-            {paso === 0 ? <Aro className="-inset-3" /> : null}
-          </span>
-          <span className="h-5 w-5 rounded-[4px] border-2 border-fg" />
-          <span className="h-5 w-6 rounded-[4px] border-2 border-fg" />
+    <div className="relative h-full bg-bg pt-[54px]">
+      {/* Búsqueda */}
+      <div className="px-5 pt-3">
+        <p className="text-[28px] font-bold tracking-[-0.03em]">Buscar</p>
+        <div className="relative mt-3 flex h-11 items-center gap-2 rounded-full bg-card px-4 text-[15px]">
+          <Search size={17} className="text-muted" aria-hidden />
+          <span className="font-medium">Poku Poku</span>
+          {paso === 0 ? <Aro className="inset-0 [&>span]:rounded-full" /> : null}
         </div>
       </div>
-      {paso === 1 ? (
-        <div className="absolute inset-0 flex items-end bg-fg/35">
-          <div className="w-full rounded-t-[24px] bg-bg px-5 pb-10 pt-5">
-            <p className="text-center text-[13px] text-muted">Poku Poku</p>
-            <ul className="mt-4 flex flex-col gap-1 text-[16px]">
-              {["Copiar", "Agregar a favoritos", "Agregar a inicio", "Buscar en la página"].map((t) => (
-                <li key={t} className={cn("relative flex items-center justify-between rounded-[14px] px-4 py-3.5", t === "Agregar a inicio" ? "bg-card font-medium" : "")}>
-                  {t}
-                  {t === "Agregar a inicio" ? <SquarePlus size={20} aria-hidden /> : <Star size={18} className="text-dim" aria-hidden />}
-                  {t === "Agregar a inicio" ? <Aro className="inset-0 [&>span]:rounded-[14px]" /> : null}
-                </li>
-              ))}
-            </ul>
+
+      {paso === 0 ? (
+        // Resultado de la búsqueda
+        <div className="mt-5 px-5">
+          <div className="flex items-center gap-3 rounded-[20px] p-2">
+            <span className="grid h-[64px] w-[64px] shrink-0 place-items-center rounded-[16px] bg-card">
+              <Isotipo size={46} />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-[16px] font-bold">Poku Poku</span>
+              <span className="block text-[13px] text-muted">Tu vida en orden</span>
+            </span>
+            <span className="rounded-full bg-card px-4 py-1.5 text-[14px] font-bold">{boton}</span>
+          </div>
+          <div className="mt-4 grid grid-cols-3 gap-2">
+            {[0, 1, 2].map((i) => (
+              <span key={i} className="h-[230px] rounded-[18px] bg-card" />
+            ))}
           </div>
         </div>
-      ) : null}
-    </div>
-  );
-}
-
-function PantallaAndroid({ paso }: { paso: number }) {
-  if (paso === 2) return <PantallaInicioCelular android />;
-  return (
-    <div className="relative h-full bg-canvas pt-[54px]">
-      {/* Barra del navegador arriba (genérica) */}
-      <div className="flex items-center gap-3 bg-bg px-4 py-3">
-        <span className="flex h-10 flex-1 items-center rounded-full bg-card px-4 text-[14px] text-muted">Poku Poku</span>
-        <span className="relative">
-          <MoreVertical size={22} aria-hidden />
-          {paso === 0 ? <Aro className="-inset-2.5" /> : null}
-        </span>
-      </div>
-      <PaginaApp />
-      {paso === 1 ? (
-        <div className="absolute right-3 top-[110px] w-[240px] rounded-[16px] bg-bg py-2 shadow-[var(--sombra-suave)]">
-          {["Nueva pestaña", "Historial", "Instalar App", "Compartir…", "Configuración"].map((t) => (
-            <p key={t} className={cn("relative flex items-center gap-3 px-4 py-3 text-[15px]", t === "Instalar App" && "bg-card font-medium")}>
-              {t === "Instalar App" ? <Download size={17} aria-hidden /> : <span className="w-[17px]" />}
-              {t}
-              {t === "Instalar App" ? <Aro className="inset-1 [&>span]:rounded-[12px]" /> : null}
+      ) : (
+        // Ficha de la App
+        <div className="mt-6 px-5">
+          <div className="flex items-center gap-4">
+            <span className="grid h-[96px] w-[96px] shrink-0 place-items-center rounded-[22px] bg-card">
+              <Isotipo size={70} />
+            </span>
+            <span className="min-w-0">
+              <span className="block text-[22px] font-bold leading-tight tracking-[-0.02em]">Poku Poku</span>
+              <span className="block text-[14px] text-muted">Tu vida en orden. Poku a poku.</span>
+            </span>
+          </div>
+          <span className="relative mt-5 flex h-12 items-center justify-center rounded-full bg-fg text-[16px] font-bold text-on-fg">
+            {boton}
+            <Aro className="-inset-1.5" />
+          </span>
+          <div className="mt-5 flex items-center gap-3 rounded-[20px] bg-card p-4">
+            <Personaje id="centavo" momento="saludo" size={56} interactivo={false} />
+            <p className="text-[14px] leading-snug">
+              <span className="font-medium">Centavo:</span> Ya casi. Te espero en tu inicio.
             </p>
-          ))}
+          </div>
         </div>
-      ) : null}
+      )}
     </div>
   );
 }
@@ -267,7 +234,7 @@ export function GuiaInstalar() {
   };
 
   const pantalla: ReactNode =
-    sistema === "iphone" ? <PantallaIphone paso={paso} /> : sistema === "android" ? <PantallaAndroid paso={paso} /> : <PantallaComputador paso={paso} />;
+    sistema === "computador" ? <PantallaComputador paso={paso} /> : <PantallaTienda paso={paso} android={sistema === "android"} />;
   const etiqueta = `${sistema === "computador" ? "En el computador" : sistema === "android" ? "En Android" : "En iPhone"}, paso ${paso + 1}: ${PASOS[sistema][paso].titulo}`;
 
   return (
