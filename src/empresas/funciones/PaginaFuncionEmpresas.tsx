@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Plantilla de las 6 funciones del subsitio:
+ * Plantilla de las 7 funciones del subsitio:
  * 1. Hero cobalto con el nombre, una línea, el personaje y la pantalla del módulo en el iPhone.
  * 2. Tres bloques «antes → con Poku Poku»: el cuaderno (en grises, como papel) se tacha y llega la tarjeta de la app.
  * 3. Una gráfica animada del módulo (las de la app) y una segunda pantalla.
@@ -116,6 +116,19 @@ function GraficaModulo({ tipo }: { tipo: GraficaFuncion }) {
       );
     case "cobrado":
       return <BarrasPastilla espacio="negocio" resumen="Lo cobrado en los últimos meses; noviembre va en curso." datos={COBRADO} seleccionado={4} alto={220} />;
+    case "fuentes":
+      return (
+        <BarrasHorizontales
+          espacio="negocio"
+          resumen="Este mes: Diseño $780.000 de $1.000.000, Plantillas $400.000 de $400.000 y Curso $0 de $600.000."
+          nombreReferencia="Meta"
+          filas={[
+            { etiqueta: "Diseño (ventas)", valor: 780_000, referencia: 1_000_000, tono: "acento", texto: "$780.000 de $1 M" },
+            { etiqueta: "Plantillas", valor: 400_000, referencia: 400_000, tono: "tinta", texto: "$400.000 de $400.000" },
+            { etiqueta: "Curso", valor: 0, referencia: 600_000, tono: "late", texto: "$0 de $600.000" },
+          ]}
+        />
+      );
   }
 }
 

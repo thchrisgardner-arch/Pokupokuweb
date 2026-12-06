@@ -25,6 +25,7 @@ import { SeccionesPendientes } from "./Pendientes";
 import { BloqueEntreno } from "./Entreno";
 import { GaleriaEntreno } from "./GaleriaEntreno";
 import { PersonajeEntreno } from "./PersonajeEntreno";
+import { HerramientasFinanzas } from "./HerramientasFinanzas";
 
 const conEspacioFijo = (t: string) => t.replace(/(\d) %/g, "$1 %");
 
@@ -195,6 +196,11 @@ export function PaginaFuncion({ f }: { f: Funcion }) {
       {f.slug === "pendientes" ? (
         <Suspense>
           <SeccionesPendientes />
+        </Suspense>
+      ) : null}
+      {f.slug === "finanzas" ? (
+        <Suspense>
+          <HerramientasFinanzas />
         </Suspense>
       ) : null}
       {f.slug === "habitos" ? (

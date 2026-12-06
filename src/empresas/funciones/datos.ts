@@ -1,5 +1,5 @@
 /**
- * Las seis funciones del subsitio de empresas (una plantilla, estos datos). Cada bloque es «antes → con
+ * Las siete funciones del subsitio de empresas (una plantilla, estos datos). Cada bloque es «antes → con
  * Poku Poku» y solo habla de lo que la app ya hace (revisado contra src/lib/negocio y src/modules/negocio).
  * Lo que falta confirmar lleva `confirmar` (se ve solo en desarrollo).
  */
@@ -7,7 +7,7 @@ import type { AsistenteId, Momento } from "@/lib/asistentes/tipos";
 import type { Vende } from "../demo";
 import type { IdPantalla } from "../pantallas/Modulos";
 
-export type GraficaFuncion = "semana" | "cartera" | "caja" | "equipo" | "existencias" | "cobrado";
+export type GraficaFuncion = "semana" | "cartera" | "caja" | "equipo" | "existencias" | "cobrado" | "fuentes";
 
 export interface BloqueFuncion {
   /** El problema, como se vive hoy (el cuaderno, la libreta, el WhatsApp) */
@@ -157,6 +157,26 @@ export const FUNCIONES_PAGINAS_EMPRESAS: FuncionEmpresas[] = [
     tituloGrafica: "Cobrado por mes",
     textoGrafica: "Lo que cobraste en los últimos meses; el mes en curso, con rayas.",
     relacionadas: ["me-deben", "equipo"],
+  },
+  {
+    slug: "fuentes",
+    nombre: "Nuevas fuentes de ingreso",
+    linea: "Ideas para ganar más con lo que ya sabes hacer, y un plan para lanzarlas.",
+    descripcion: "Cuéntale a Centavo qué sabes hacer, cuántas horas tienes y cuánto quieres ganar. Te propone ideas que encajan contigo, arma el plan del producto y el de contenido, y mide cada fuente contra tu meta.",
+    personaje: "centavo",
+    momento: "orgulloso",
+    pantalla: "ideas",
+    pantalla2: "mis-fuentes",
+    vende: "servicios",
+    bloques: [
+      { antes: "«Debería emprender algo»", antesDetalle: "Mil ideas sueltas y ninguna con números.", despues: "Ideas que encajan contigo", despuesDetalle: "Con tu perfil, ideas ordenadas por rapidez, costo, crecimiento y trabajo, con lo que pueden dejar al mes." },
+      { antes: "Empiezo y lo dejo tirado", antesDetalle: "Sin pasos claros, la idea se queda en la libreta.", despues: "Plan de producto por semanas", despuesDetalle: "Los pasos para lanzarlo, el precio y cuántas ventas necesitas para llegar a tu meta." },
+      { antes: "Publico cuando me acuerdo", antesDetalle: "Redes a ratos y nadie se entera de lo que vendes.", despues: "Sistema de contenido", despuesDetalle: "Dónde publicar y cada cuánto, cómo reutilizar cada pieza y el camino hasta la venta." },
+    ],
+    grafica: "fuentes",
+    tituloGrafica: "¿Cuánto dejan tus fuentes?",
+    textoGrafica: "Lo de este mes en cada fuente contra su meta. Las ventas del negocio se suman solas.",
+    relacionadas: ["mi-plata", "cotizaciones"],
   },
 ];
 

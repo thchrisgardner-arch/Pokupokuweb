@@ -36,6 +36,7 @@ export const FUNCIONES_EMPRESAS: EnlaceMenu[] = [
   { href: "/empresas/funciones/equipo", label: "Equipo", pista: "Roles, permisos y tu contador", personaje: "tuerca" },
   { href: "/empresas/funciones/inventario", label: "Inventario y proveedores", pista: "Existencias y a quién le compras", personaje: "tuerca" },
   { href: "/empresas/funciones/cotizaciones", label: "Cotizaciones y proyectos", pista: "Para negocios de servicios", personaje: "cima" },
+  { href: "/empresas/funciones/fuentes", label: "Nuevas fuentes de ingreso", pista: "Ideas, plan y contenido para ganar más", personaje: "centavo" },
 ];
 
 export const PARA_QUIEN: EnlaceMenu[] = [

@@ -3,7 +3,8 @@
 /**
  * Pantallas de cada módulo del negocio para los mockups (iPhone 402 × 874), con los datos del demo:
  * crear negocio, ¿qué vendes?, equipo, vender (+ venta), me deben, detalle de fiado, mensaje de cobro,
- * caja proyectada, pagos, inventario y proveedores, cotización → proyecto y cierre del día.
+ * caja proyectada, pagos, inventario y proveedores, cotización → proyecto, cierre del día y nuevas fuentes de
+ * ingreso (ideas y mis fuentes).
  * Son ilustración (inert). Lo que no existe en la app no se dibuja.
  */
 import type { ReactNode } from "react";
@@ -32,7 +33,9 @@ export type IdPantalla =
   | "inventario"
   | "cotizacion"
   | "horas"
-  | "cierre";
+  | "cierre"
+  | "ideas"
+  | "mis-fuentes";
 
 /** Marco común: cabecera, título de la sección, pastillas y menú inferior */
 function Marco({ vende = "productos", titulo, pastillas, activa = 0, nav = 0, children, sinNav }: { vende?: Vende; titulo: string; pastillas?: string[]; activa?: number; nav?: number; children: ReactNode; sinNav?: boolean }) {
@@ -474,6 +477,64 @@ function Cierre() {
   );
 }
 
+/** Nuevas fuentes de ingreso · 2 · Ideas, ordenadas «Para ti» (ejemplos del demo de la App) */
+function Ideas() {
+  const ideas = [
+    { titulo: "Kit de identidad para emprendimientos", tipo: "Servicio", semanas: "1 semana", costo: "$50.000", rango: "$800.000 – $2,4 M", para: true },
+    { titulo: "Plantillas de Instagram para restaurantes", tipo: "Producto digital", semanas: "3 semanas", costo: "$80.000", rango: "$300.000 – $1,5 M" },
+    { titulo: "Curso corto: tu marca en Canva", tipo: "Producto digital", semanas: "6 semanas", costo: "$250.000", rango: "$400.000 – $3 M" },
+  ];
+  return (
+    <Marco vende="servicios" titulo="Nuevas fuentes" pastillas={["Para ti", "Más rápida", "Más barata"]} nav={4}>
+      <ul className="flex flex-col gap-2">
+        {ideas.map((i) => (
+          <li key={i.titulo} className="rounded-[18px] bg-bg p-3.5">
+            <p className="flex items-start justify-between gap-2">
+              <span className="text-[14.5px] font-bold leading-snug">{i.titulo}</span>
+              {i.para ? <Estado tono="ok">Para ti</Estado> : null}
+            </p>
+            <p className="mt-1 text-[12.5px] text-muted">
+              {i.tipo} · lista en {i.semanas} · empiezas con {i.costo}
+            </p>
+            <p className="mt-2 text-[13px]">
+              <span className="text-muted">Al mes: </span>
+              <span className="font-bold">{i.rango}</span>
+            </p>
+          </li>
+        ))}
+      </ul>
+      <BotonGrande>Armar el plan de producto</BotonGrande>
+    </Marco>
+  );
+}
+
+/** Nuevas fuentes de ingreso · 5 · Mis fuentes: lo de este mes contra la meta */
+function MisFuentes() {
+  return (
+    <Marco vende="servicios" titulo="Mis fuentes" pastillas={["Este mes", "6 meses"]} nav={4}>
+      <Tarjeta>
+        <p className="text-[13px] font-bold">Diciembre</p>
+        <p className="figure mt-1 text-[34px] font-bold leading-none">$1.180.000</p>
+        <p className="mt-1 text-[12.5px] text-muted">59 % de tu meta de $2.000.000 al mes</p>
+      </Tarjeta>
+      <Tarjeta>
+        <BarrasHorizontales
+          espacio="negocio"
+          titulo="Por fuente"
+          resumen="Diseño lleva $780.000 de $1.000.000; Plantillas, $400.000 de $400.000; Curso, $0 de $600.000."
+          nombreReferencia="Meta"
+          filas={[
+            { etiqueta: "Diseño (ventas)", valor: 780_000, referencia: 1_000_000, tono: "acento", texto: "$780.000" },
+            { etiqueta: "Plantillas", valor: 400_000, referencia: 400_000, tono: "tinta", texto: "$400.000" },
+            { etiqueta: "Curso", valor: 0, referencia: 600_000, tono: "late", texto: "$0" },
+          ]}
+        />
+      </Tarjeta>
+      <p className="px-1 text-[12.5px] text-muted">El curso lleva 2 meses quieto. ¿Le damos un empujón o lo pausamos?</p>
+    </Marco>
+  );
+}
+
 export function PantallaModulo({ id, vende = "productos" }: { id: IdPantalla; vende?: Vende }) {
   switch (id) {
     case "inicio":
@@ -510,6 +571,10 @@ export function PantallaModulo({ id, vende = "productos" }: { id: IdPantalla; ve
       return <Horas />;
     case "cierre":
       return <Cierre />;
+    case "ideas":
+      return <Ideas />;
+    case "mis-fuentes":
+      return <MisFuentes />;
   }
 }
 
@@ -531,6 +596,8 @@ export const ETIQUETA_PANTALLA: Record<IdPantalla, string> = {
   cotizacion: "Una cotización aprobada",
   horas: "Horas y rentabilidad",
   cierre: "Cerrar el día",
+  ideas: "Ideas de nuevas fuentes de ingreso",
+  "mis-fuentes": "Mis fuentes de ingreso contra la meta",
 };
 
 export { pesosLargos };

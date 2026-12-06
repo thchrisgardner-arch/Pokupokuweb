@@ -78,6 +78,9 @@ const TODAS: Funcion[] = [
       { p: "¿Se conecta a mi banco?", r: "No. Anotas con una frase o importas el extracto de tu banco en CSV o Excel. El archivo se lee en tu navegador: no se sube a ningún lado." },
       { p: "¿Puedo manejar varias cuentas?", r: "Sí: Nequi, cuentas de banco, efectivo y tarjetas de crédito, cada una con su saldo." },
       { p: "¿Sirve para los gastos fijos?", r: "Sí. «Arriendo 1.200.000 el 5 de cada mes» queda como gasto fijo y cada mes te lo deja pendiente para confirmar." },
+      { p: "¿Me ayuda a salir de deudas?", r: "Sí. Pones cuánto puedes pagar al mes y Centavo compara bola de nieve, avalancha y una mezcla de las dos: cuál pagar primero, cuánto pagas en intereses y en qué mes terminas." },
+      { p: "¿Cómo sabe cuánto necesito en el fondo de emergencia?", r: "Con tus gastos esenciales de los últimos meses (vivienda, servicios, comida, transporte, salud…), por 3, 4 o 6 meses. Tú eliges cuántos." },
+      { p: "¿Me recomienda en qué invertir?", r: "No. Centavo te ayuda a ordenar, ahorrar y pagar deudas, pero no recomienda inversiones ni productos financieros." },
     ],
   },
   {
