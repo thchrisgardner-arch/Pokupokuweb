@@ -1,7 +1,7 @@
 /**
  * Banner de descarga en las tiendas (App Store y Google Play). Los enlaces salen de
- * NEXT_PUBLIC_APP_STORE_URL y NEXT_PUBLIC_PLAY_STORE_URL, nunca fijos en el código: cada botón sale solo si
- * su enlace existe. Sin ninguno, se muestran los dos (con un ancla de aviso) hasta tener los enlaces reales.
+ * NEXT_PUBLIC_APP_STORE_URL y NEXT_PUBLIC_PLAY_STORE_URL, nunca fijos en el código. Sin enlace de App Store, su
+ * botón apunta a un ancla de aviso; sin enlace de Google Play, su botón sale como «Próximamente» (no es enlace).
  * Glifos de las marcas en un solo color (blanco o negro), dentro de botones propios del sitio.
  */
 import type { ReactNode } from "react";
@@ -24,6 +24,34 @@ function GlifoPlay({ className }: { className?: string }) {
   );
 }
 
+const FORMA_BOTON =
+  "inline-flex h-[64px] w-[min(100%,290px)] items-center justify-center sm:w-auto sm:justify-start sm:min-w-[210px] gap-3.5 rounded-[18px] pl-5 pr-7";
+
+function ContenidoBoton({ glifo, arriba, abajo }: { glifo: ReactNode; arriba: string; abajo: string }) {
+  return (
+    <>
+      <span className="grid h-8 w-8 shrink-0 place-items-center">{glifo}</span>
+      <span className="flex flex-col items-start leading-none">
+        <span className="text-[12px] font-medium opacity-70">{arriba}</span>
+        <span className="mt-1 text-[21px] font-bold tracking-[-0.02em]">{abajo}</span>
+      </span>
+    </>
+  );
+}
+
+/** Tienda donde la App aún no está: mismo botón, apagado y sin enlace */
+function BotonProximamente({ glifo, abajo }: { glifo: ReactNode; abajo: string }) {
+  return (
+    <span
+      role="note"
+      aria-label={`Próximamente en ${abajo}`}
+      className={cn(FORMA_BOTON, "cursor-default border border-on-fg/25 text-on-fg/70")}
+    >
+      <ContenidoBoton glifo={glifo} arriba="Próximamente en" abajo={abajo} />
+    </span>
+  );
+}
+
 function BotonTienda({ href, glifo, arriba, abajo }: { href: string; glifo: ReactNode; arriba: string; abajo: string }) {
   return (
     <a
@@ -32,15 +60,12 @@ function BotonTienda({ href, glifo, arriba, abajo }: { href: string; glifo: Reac
       rel="noopener"
       aria-label={`${arriba} ${abajo} (se abre en otra pestaña)`}
       className={cn(
-        "focus-ring group inline-flex h-[64px] w-[min(100%,290px)] items-center justify-center sm:w-auto sm:justify-start sm:min-w-[210px] gap-3.5 rounded-[18px] bg-canvas pl-5 pr-7 text-fg",
+        FORMA_BOTON,
+        "focus-ring group bg-canvas text-fg",
         "transition-[background-color,transform] duration-300 ease-(--ease-os) hover:-translate-y-0.5 hover:bg-brand",
       )}
     >
-      <span className="grid h-8 w-8 shrink-0 place-items-center">{glifo}</span>
-      <span className="flex flex-col items-start leading-none">
-        <span className="text-[12px] font-medium opacity-70">{arriba}</span>
-        <span className="mt-1 text-[21px] font-bold tracking-[-0.02em]">{abajo}</span>
-      </span>
+      <ContenidoBoton glifo={glifo} arriba={arriba} abajo={abajo} />
     </a>
   );
 }
@@ -48,10 +73,6 @@ function BotonTienda({ href, glifo, arriba, abajo }: { href: string; glifo: Reac
 export function BannerTiendas() {
   const appStore = process.env.NEXT_PUBLIC_APP_STORE_URL ?? "";
   const playStore = process.env.NEXT_PUBLIC_PLAY_STORE_URL ?? "";
-  const hayEnlaces = !!(appStore || playStore);
-  // Sin enlaces todavía, se muestran los dos botones
-  const mostrarApple = appStore || !hayEnlaces;
-  const mostrarPlay = playStore || !hayEnlaces;
 
   const banner = (
     <section aria-labelledby="tiendas-titulo" className="py-16 md:py-24">
@@ -67,12 +88,12 @@ export function BannerTiendas() {
               La misma App, con los seis personajes y tus datos en tu dispositivo. Búscala como Poku Poku.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
-              {mostrarApple ? (
-                <BotonTienda href={appStore || "#configura-NEXT_PUBLIC_APP_STORE_URL"} glifo={<GlifoApple className="h-7 w-7" />} arriba="Descárgala en el" abajo="App Store" />
-              ) : null}
-              {mostrarPlay ? (
-                <BotonTienda href={playStore || "#configura-NEXT_PUBLIC_PLAY_STORE_URL"} glifo={<GlifoPlay className="h-6 w-6" />} arriba="Disponible en" abajo="Google Play" />
-              ) : null}
+              <BotonTienda href={appStore || "#configura-NEXT_PUBLIC_APP_STORE_URL"} glifo={<GlifoApple className="h-7 w-7" />} arriba="Descárgala en el" abajo="App Store" />
+              {playStore ? (
+                <BotonTienda href={playStore} glifo={<GlifoPlay className="h-6 w-6" />} arriba="Disponible en" abajo="Google Play" />
+              ) : (
+                <BotonProximamente glifo={<GlifoPlay className="h-6 w-6" />} abajo="Google Play" />
+              )}
             </div>
           </div>
 
