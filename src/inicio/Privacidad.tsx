@@ -4,12 +4,20 @@
  * Privacidad: solo lo que la App hace hoy (verificado en el código): guarda en el dispositivo, abre sin
  * conexión, los extractos se leen en el navegador y se pueden exportar los datos. La sincronización y la IA
  * de Centavo se mencionan en una sola frase (aprobado por el cliente).
+ * Sellos «Sin anuncios · Sin rastreo · Sin conectar tu banco»: verificado en el código de la App (no hay SDK de
+ * publicidad ni de analítica, y no hay conexión con bancos: solo frases e importar el extracto).
  */
 import { useRef } from "react";
-import { HardDrive, FileSpreadsheet, WifiOff, Download } from "lucide-react";
+import { HardDrive, FileSpreadsheet, WifiOff, Download, Ban, EyeOff, Landmark } from "lucide-react";
 import { Personaje } from "~/personajes/Personaje";
 import { useGsap } from "~/motion/useGsap";
 import { CURVA, DURACION } from "~/motion/tokens";
+
+const SELLOS = [
+  { Icono: Ban, texto: "Sin anuncios" },
+  { Icono: EyeOff, texto: "Sin rastreo" },
+  { Icono: Landmark, texto: "Sin conectar tu banco" },
+];
 
 const PUNTOS = [
   { Icono: HardDrive, titulo: "Se guarda en tu dispositivo", texto: "Lo que anotas queda en tu celular o tu computador." },
@@ -43,6 +51,14 @@ export function Privacidad() {
             Son tuyos, así que se quedan en tu celular o tu computador.{" "}
             Si sincronizas o usas la IA de Centavo, solo viaja lo necesario, y te avisamos antes.
           </p>
+          <ul aria-label="Lo que Poku Poku no hace" className="mt-8 flex flex-wrap gap-2.5">
+            {SELLOS.map(({ Icono, texto }) => (
+              <li key={texto} className="inline-flex items-center gap-2 rounded-full border border-on-fg/20 bg-on-fg/[0.06] px-4 py-2.5 text-[15px] font-bold">
+                <Icono size={17} className="text-brand" aria-hidden />
+                {texto}
+              </li>
+            ))}
+          </ul>
           <ul className="mt-10 grid gap-5 sm:grid-cols-2">
             {PUNTOS.map(({ Icono, titulo, texto }) => (
               <li key={titulo} className="flex gap-3">

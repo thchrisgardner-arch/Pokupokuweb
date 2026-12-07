@@ -25,7 +25,7 @@ const TODAS_INICIO: Pregunta[] = [
   },
   {
     p: "¿Mis datos están seguros?",
-    r: "Lo que anotas se guarda en tu celular o tu computador. Y cuando quieras, exportas todo en un archivo y te lo llevas.",
+    r: "Lo que anotas se guarda en tu celular o tu computador. Y cuando quieras, exportas todo en un archivo y te lo llevas. Además, la App no tiene anuncios ni rastreadores.",
   },
   {
     p: "¿Se conecta a mi banco?",
