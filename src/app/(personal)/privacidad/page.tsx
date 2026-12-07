@@ -40,7 +40,7 @@ const OPCIONALES = [
   {
     Icono: Bell,
     t: "Avisos en tu celular",
-    d: "Si los activas, se guarda la suscripción de tu navegador, las horas que elegiste y un resumen mínimo del día (tu racha y cuántos pendientes tienes). Ningún dato financiero.",
+    d: "En las apps de iPhone y Android, el mismo teléfono los programa: no se envía nada. En el navegador, si los activas, se guarda la suscripción, las horas que elegiste y un resumen mínimo del día (tu racha, cuántos pendientes tienes y si ya anotaste algo hoy). Ningún valor ni movimiento.",
   },
 ];
 
