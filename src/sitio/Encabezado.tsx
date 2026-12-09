@@ -341,7 +341,7 @@ export function MenuDesplegable({
       {/* El pt-3 hace de puente: el cursor no pierde el panel al bajar */}
       <div
         className={cn(
-          "invisible absolute left-1/2 top-full w-[620px] -translate-x-1/2 translate-y-1 pt-3 opacity-0 transition-[opacity,transform,visibility] duration-200 ease-(--ease-os)",
+          "invisible absolute left-1/2 top-full w-[680px] -translate-x-1/2 whitespace-normal translate-y-1 pt-3 opacity-0 transition-[opacity,transform,visibility] duration-200 ease-(--ease-os)",
           "group-hover/fn:visible group-hover/fn:translate-y-0 group-hover/fn:opacity-100",
           "group-focus-within/fn:visible group-focus-within/fn:translate-y-0 group-focus-within/fn:opacity-100",
           "group-data-[cerrado]/fn:!invisible group-data-[cerrado]/fn:!opacity-0",
