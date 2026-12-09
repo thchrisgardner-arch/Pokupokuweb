@@ -54,7 +54,7 @@ export function GraficasEnVivo() {
             <TarjetaProtagonista espacio="negocio" titulo={p.titulo} valor={p.valor} variacion={p.variacion} contra={p.contra} ayuda={p.ayuda} sparkline={p.sparkline} className="h-full" />
           </Diferido>
           <Diferido alto={260}>
-            <div className="card h-full p-5">
+            <div className="card h-full bg-white p-5">
               <BarrasPastilla
                 espacio="negocio"
                 titulo={tienda ? "¿Cómo va la semana?" : "Cobrado por mes"}
@@ -66,7 +66,7 @@ export function GraficasEnVivo() {
             </div>
           </Diferido>
           <Diferido alto={260}>
-            <div className="card flex h-full flex-col items-center justify-center p-5">
+            <div className="card flex h-full flex-col items-center justify-center bg-white p-5">
               <MedidorSegmentado espacio="negocio" titulo="Cartera al día" valor={alDia} maximo={100} etiqueta="Al día" resumen={`El ${alDia} % de lo que te deben está al día.`} ancho={240} />
               <p className="mt-2 text-center text-[13px] text-muted">De lo que te deben, esto todavía no se ha vencido.</p>
             </div>
