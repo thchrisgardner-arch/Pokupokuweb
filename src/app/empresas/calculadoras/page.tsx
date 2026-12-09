@@ -50,7 +50,6 @@ export default function Calculadoras() {
             </li>
           ))}
         </ul>
-        <p className="mt-8 rounded-[18px] bg-card px-5 py-4 text-[15px] font-medium">Es una guía para decidir. Confírmalo con tu contador.</p>
       </section>
       <CierreEmpresas />
     </main>
