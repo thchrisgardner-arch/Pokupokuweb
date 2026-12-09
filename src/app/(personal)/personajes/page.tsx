@@ -28,7 +28,7 @@ export default function Personajes() {
         <ul className="contenedor grid gap-3 md:grid-cols-2 lg:grid-cols-3">
           {/* Server component: el orden sale de FICHAS (Personaje.tsx es de cliente) */}
           {Object.values(FICHAS).map((f) => (
-            <li key={f.id} className="card p-6">
+            <li key={f.id} className="rounded-[24px] bg-white p-6">
               <p className="text-[13px] text-muted">
                 {f.nombre} · {f.area}
               </p>

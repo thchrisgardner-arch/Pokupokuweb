@@ -45,7 +45,7 @@ function BotonProximamente({ glifo, abajo }: { glifo: ReactNode; abajo: string }
     <span
       role="note"
       aria-label={`Próximamente en ${abajo}`}
-      className={cn(FORMA_BOTON, "cursor-default border border-on-fg/25 text-on-fg/70")}
+      className={cn(FORMA_BOTON, "cursor-default border border-fg/30 text-fg/70")}
     >
       <ContenidoBoton glifo={glifo} arriba="Próximamente en" abajo={abajo} />
     </span>
@@ -61,8 +61,8 @@ function BotonTienda({ href, glifo, arriba, abajo }: { href: string; glifo: Reac
       aria-label={`${arriba} ${abajo} (se abre en otra pestaña)`}
       className={cn(
         FORMA_BOTON,
-        "focus-ring group bg-canvas text-fg",
-        "transition-[background-color,transform] duration-300 ease-(--ease-os) hover:-translate-y-0.5 hover:bg-brand",
+        "focus-ring group bg-fg text-on-fg",
+        "transition-[background-color,transform] duration-300 ease-(--ease-os) hover:-translate-y-0.5 hover:bg-fg/85",
       )}
     >
       <ContenidoBoton glifo={glifo} arriba={arriba} abajo={abajo} />
@@ -77,7 +77,7 @@ export function BannerTiendas() {
   const banner = (
     <section aria-labelledby="tiendas-titulo" className="py-16 md:py-24">
       <div className="contenedor">
-        <div className="relative overflow-hidden rounded-[40px] bg-fg px-6 pb-0 pt-12 text-on-fg md:px-14 md:pt-16 lg:pb-16">
+        <div className="relative overflow-hidden rounded-[40px] bg-brand px-6 pb-0 pt-12 text-fg md:px-14 md:pt-16 lg:pb-16">
           <div className="relative z-10 max-w-[560px] text-center lg:text-left">
             <h2 id="tiendas-titulo" className="titular text-[clamp(40px,5.4vw,84px)]">
               Descárgala

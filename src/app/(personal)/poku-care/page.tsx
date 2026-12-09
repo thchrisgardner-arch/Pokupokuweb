@@ -87,10 +87,6 @@ export default function PokuCare() {
             <p className="mt-6 max-w-[46ch] text-[clamp(17px,1.6vw,21px)] leading-relaxed text-muted">
               Poku Care será el programa de Poku Poku que financiará atención psicológica para quien la necesita y no puede pagarla.
             </p>
-            <p className="mt-6 flex w-fit flex-col items-center gap-2 rounded-[20px] bg-bg px-4 py-3 text-center text-[15px] max-md:mx-auto md:flex-row md:rounded-full md:py-2 md:pl-2 md:pr-4 md:text-left">
-              <span className="rounded-full bg-fg px-3 py-1 text-[13px] font-medium text-on-fg">Aún no abre</span>
-              Todavía no recibimos solicitudes. Lo anunciaremos aquí.
-            </p>
             <div className="mt-8 flex flex-wrap gap-3 max-md:justify-center">
               <span aria-disabled="true" className="inline-flex h-14 items-center gap-2.5 rounded-full bg-fg/85 px-7 text-[16px] font-medium text-on-fg">
                 Reglamento: próximamente
