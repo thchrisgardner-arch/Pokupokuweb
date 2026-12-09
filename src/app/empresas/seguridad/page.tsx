@@ -70,7 +70,7 @@ export default function Seguridad() {
 
       <section aria-label="Cómo te cuidamos" className="contenedor grid gap-4 py-20 md:grid-cols-3 md:py-28">
         {BLOQUES.map((b) => (
-          <article key={b.titulo} className="rounded-[28px] bg-card p-7">
+          <article key={b.titulo} className="rounded-[28px] bg-white p-7">
             <h2 className="text-[24px] font-bold leading-tight tracking-[-0.02em]">{b.titulo}</h2>
             <p className="mt-3 text-[16px] leading-relaxed text-muted">{b.texto}</p>
           </article>
@@ -131,7 +131,7 @@ export default function Seguridad() {
               </tbody>
             </table>
           </div>
-          <p className="mt-4 text-[14px] text-on-fg/70">El dueño, además, puede ocultar su sueldo a los administradores.</p>
+          <p className="mt-4 text-center text-[14px] text-on-fg/70">El dueño, además, puede ocultar su sueldo a los administradores.</p>
         </div>
       </section>
 
