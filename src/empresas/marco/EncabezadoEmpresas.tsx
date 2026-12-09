@@ -114,12 +114,17 @@ export function EncabezadoEmpresas() {
           <LogoEmpresas onClick={cerrar} />
           {/* Menú completo desde 1440 px (con los tres CTA no cabe antes); por debajo, menú a pantalla completa */}
           <nav aria-label="Principal" className="hidden items-center min-[1440px]:flex">
-            <Link href={NAV_EMPRESAS.comoFunciona.href} aria-current={actual(NAV_EMPRESAS.comoFunciona.href) && "page"} className={claseEnlace}>
-              Cómo funciona
-            </Link>
+            <MenuDesplegable
+              ruta={ruta}
+              sobreOscuro={false}
+              label="Cómo funciona"
+              items={TARJETAS.slice(0, 3)}
+              activo={TARJETAS.slice(0, 3).some((t) => actual(t.href))}
+              claseBoton={claseDesplegable}
+            />
             <MenuDesplegable ruta={ruta} sobreOscuro={false} label="Funciones" items={FUNCIONES_EMPRESAS} activo={ruta.startsWith("/empresas/funciones")} claseBoton={claseDesplegable} />
             <MenuDesplegable ruta={ruta} sobreOscuro={false} label="Para quién" items={PARA_QUIEN} activo={ruta.startsWith("/empresas/para-")} claseBoton={claseDesplegable} />
-            {[NAV_EMPRESAS.calculadoras, NAV_EMPRESAS.seguridad, NAV_EMPRESAS.precios].map((n) => (
+            {[NAV_EMPRESAS.precios].map((n) => (
               <Link key={n.href} href={n.href} aria-current={actual(n.href) && "page"} className={claseEnlace}>
                 {n.label}
               </Link>
