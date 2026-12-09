@@ -223,10 +223,23 @@ export default function PokuCare() {
       {/* Recordatorio final: no es un servicio de urgencias */}
       <section className="pb-20 md:pb-28">
         <div className="contenedor">
-          <p className="flex flex-col items-center gap-3 rounded-[24px] bg-card p-6 text-center text-[15px] text-muted md:flex-row md:justify-center md:text-left">
-            <Phone size={18} aria-hidden className="shrink-0 text-fg" />
-            Poku Care no reemplaza la atención de urgencias ni la de tu EPS.
-          </p>
+          {/* Banner verde con Brote asomado por el borde inferior */}
+          <div className="relative flex flex-col items-center gap-8 overflow-hidden rounded-[40px] bg-brand px-6 pt-12 text-center text-fg md:flex-row md:items-end md:justify-between md:px-14 md:pt-14 md:text-left">
+            <div className="max-w-[620px] md:pb-14">
+              <p className="text-[clamp(26px,3.2vw,44px)] font-bold leading-[1.08] tracking-[-0.03em]">
+                Poku Care no reemplaza la atención de urgencias ni la de tu EPS.
+              </p>
+              <a
+                href="tel:123"
+                className="focus-ring mt-7 inline-flex h-14 items-center gap-2.5 rounded-full bg-fg px-7 text-[16px] font-medium text-on-fg transition-colors hover:bg-fg/85"
+              >
+                <Phone size={18} aria-hidden /> Si estás en riesgo, llama a la 123
+              </a>
+            </div>
+            <div className="w-[min(60vw,260px)] shrink-0 translate-y-[8%] md:w-[280px]">
+              <PersonajeCliente id="brote" momento="saludo" etiqueta="Brote saludando" />
+            </div>
+          </div>
         </div>
       </section>
     </main>
