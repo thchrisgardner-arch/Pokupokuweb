@@ -14,7 +14,6 @@ import { Dispositivo, FormatoProvider, SelectorFormato, useFormatoPagina } from 
 import { useGsap } from "~/motion/useGsap";
 import { CURVA, DURACION } from "~/motion/tokens";
 import { TextoRevelado } from "~/motion/TextoRevelado";
-import { ORDEN_PERSONAJES } from "~/personajes/Personaje";
 
 interface Paso {
   titulo: string;
@@ -117,21 +116,14 @@ export function Recorrido() {
   return (
     <FormatoProvider>
       <section aria-labelledby="como-titulo" className="seccion-verde pb-16 pt-[120px] md:pt-[150px]">
-        <div className="contenedor">
+        <div className="contenedor text-center">
           <h1 id="como-titulo" className="sr-only">
             Así funciona Poku Poku, poco a poco.
           </h1>
-          <TextoRevelado como="p" alEntrar={false} lineas={["Así funciona.", "Poco a poco."]} className="titular text-[clamp(52px,11vw,180px)]" />
-          <p className="mt-6 max-w-[48ch] text-[clamp(17px,1.6vw,21px)] leading-relaxed text-muted">
+          <TextoRevelado como="p" alEntrar={false} lineas={["Así funciona.", "Poco a poco."]} className="titular mx-auto text-[clamp(52px,11vw,180px)]" />
+          <p className="mx-auto mt-6 max-w-[48ch] text-[clamp(17px,1.6vw,21px)] leading-relaxed text-muted">
             Seis pasos, del primer saludo a ver crecer a tus personajes. Míralos en el celular o en el computador: es la misma App.
           </p>
-          <div aria-hidden className="mt-10 flex max-w-[640px] items-end gap-2">
-            {ORDEN_PERSONAJES.map((id) => (
-              <span key={id} className="w-[16%]">
-                <Personaje id={id} momento="saludo" fluido />
-              </span>
-            ))}
-          </div>
         </div>
       </section>
       <div className="relative">

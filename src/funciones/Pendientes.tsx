@@ -332,8 +332,8 @@ function SeMueve() {
   return (
     <section aria-labelledby="pendientes-se-mueve" className="seccion-verde py-20 md:py-28">
       <div className="contenedor">
-        <TextoRevelado como="h2" lineas={["Cuando crece,", "se mueve."]} className="titular text-[clamp(44px,7vw,112px)]" />
-        <p id="pendientes-se-mueve" className="mt-6 max-w-[48ch] text-[clamp(17px,1.6vw,21px)] leading-relaxed text-muted">
+        <TextoRevelado como="h2" lineas={["Cuando crece,", "se mueve."]} className="titular mx-auto text-center text-[clamp(44px,7vw,112px)]" />
+        <p id="pendientes-se-mueve" className="mx-auto mt-6 max-w-[48ch] text-center text-[clamp(17px,1.6vw,21px)] leading-relaxed text-muted">
           Un pendiente no tiene que quedarse en pendiente. Desde el «⋮» lo pasas a donde le toca, y la nota se archiva sola.
         </p>
         <div ref={caja} className="mt-12 grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:gap-10">
