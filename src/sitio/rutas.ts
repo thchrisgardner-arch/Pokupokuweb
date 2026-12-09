@@ -5,6 +5,7 @@ export const NAV_PRINCIPAL = [
   { href: "/funciones", label: "Funciones" },
   { href: "/personajes", label: "Personajes" },
   { href: "/instalar", label: "Instalar" },
+  { href: "/poku-care", label: "Poku Care" },
 ] as const;
 
 /** En el mismo orden del menú de la App */
@@ -21,6 +22,7 @@ export const FUNCIONES: { href: string; label: string; personaje: AsistenteId; p
 export const AYUDA = [
   { href: "/preguntas", label: "Preguntas" },
   { href: "/privacidad", label: "Privacidad" },
+  { href: "/ruta-de-crisis", label: "Ruta de crisis" },
 ] as const;
 
 export const LEGAL = [

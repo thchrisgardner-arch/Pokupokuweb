@@ -28,19 +28,17 @@ const MENU_TARJETAS: { href: string; label: string; pista: string; personaje: As
 ];
 
 /** «Mi Poku Empresa»: lleva al subsitio de empresas con el barrido a cobalto; con «Pronto» hasta el lanzamiento */
-function MiPokuEmpresa({ sobreOscuro }: { sobreOscuro: boolean }) {
+function MiPokuEmpresa() {
   return (
     <EnlaceSitio
       href="/empresas"
       hacia="empresas"
-      className={cn(
-        "focus-ring flex items-center gap-2 rounded-full px-3 py-2.5 text-[15px] transition-colors xl:px-5 xl:text-[17px]",
-        sobreOscuro ? "hover:bg-on-fg/15" : "hover:bg-card",
-      )}
+      // Píldora blanca pegada al CTA «Abrir Poku Poku», de su misma altura
+      className="focus-ring flex h-12 items-center gap-2 rounded-full bg-white px-5 text-[16px] text-[#0a0a0a] transition-colors hover:bg-white/85"
     >
       Mi Poku Empresa
       {EMPRESAS_LANZADO ? null : (
-        <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-medium", sobreOscuro ? "bg-on-fg text-fg" : "bg-fg text-on-fg")}>Pronto</span>
+        <span className="rounded-full bg-[#0a0a0a] px-2 py-0.5 text-[11px] font-medium text-white">Pronto</span>
       )}
     </EnlaceSitio>
   );
@@ -130,7 +128,7 @@ export function Encabezado() {
                 href={n.href}
                 aria-current={ruta.startsWith(n.href) ? "page" : undefined}
                 className={cn(
-                  "focus-ring rounded-full px-3 py-2.5 text-[15px] transition-colors aria-[current=page]:font-medium xl:px-5 xl:text-[17px]",
+                  "focus-ring rounded-full px-3 py-2.5 text-[15px] transition-colors aria-[current=page]:font-medium xl:px-3.5 xl:text-[16px] 2xl:px-5 2xl:text-[17px]",
                   sobreOscuro ? "hover:bg-on-fg/15 aria-[current=page]:bg-on-fg/15" : "hover:bg-card aria-[current=page]:bg-card",
                 )}
               >
@@ -138,9 +136,11 @@ export function Encabezado() {
               </Link>
               ),
             )}
-            <MiPokuEmpresa sobreOscuro={sobreOscuro} />
           </nav>
           <div className="flex items-center gap-2">
+            <div className="hidden xl:block">
+              <MiPokuEmpresa />
+            </div>
             <BotonEnlace href={urlApp()} variante="primary" className="hidden h-12 px-6 text-[16px] sm:inline-flex">
               Abrir Poku Poku <ArrowUpRight size={17} aria-hidden />
             </BotonEnlace>
@@ -204,6 +204,23 @@ export function Encabezado() {
               </li>
             ))}
           </ul>
+          <Link
+            href="/poku-care"
+            onClick={cerrar}
+            aria-current={ruta.startsWith("/poku-care") ? "page" : undefined}
+            className={cn(
+              "focus-ring group flex items-center gap-3 rounded-[24px] bg-bg px-4 py-3 transition-[transform,opacity,background-color,color] duration-500 ease-(--ease-os) hover:bg-fg hover:text-on-fg aria-[current=page]:bg-fg aria-[current=page]:text-on-fg",
+              abierto ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0",
+            )}
+            style={{ transitionDelay: abierto ? "340ms" : "0ms" }}
+          >
+            <span className="block w-[48px] shrink-0">{abierto ? <Personaje id="brote" momento="saludo" fluido interactivo={false} /> : null}</span>
+            <span className="flex-1">
+              <span className="block text-[20px] font-bold leading-tight tracking-[-0.02em]">Poku Care</span>
+              <span className="block text-[13.5px] opacity-70">Ayuda psicológica</span>
+            </span>
+            <ArrowUpRight size={18} aria-hidden />
+          </Link>
           <EnlaceSitio
             href="/empresas"
             hacia="empresas"
@@ -302,7 +319,7 @@ export function MenuDesplegable({
         const clase =
           claseBoton ??
           cn(
-            "focus-ring flex items-center gap-1.5 rounded-full px-3 py-2.5 text-[15px] transition-colors aria-[current=page]:font-medium xl:px-5 xl:text-[17px]",
+            "focus-ring flex items-center gap-1.5 rounded-full px-3 py-2.5 text-[15px] transition-colors aria-[current=page]:font-medium xl:px-3.5 xl:text-[16px] 2xl:px-5 2xl:text-[17px]",
             sobreOscuro ? "hover:bg-on-fg/15 aria-[current=page]:bg-on-fg/15" : "hover:bg-card aria-[current=page]:bg-card",
           );
         const contenido = (

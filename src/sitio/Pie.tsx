@@ -27,7 +27,7 @@ export function Pie() {
             <ul className="mt-4 flex flex-col gap-2.5">
               {c.enlaces.map((e) => (
                 <li key={e.href}>
-                  <Link href={e.href} className="rounded-[6px] text-[14.5px] text-on-fg/85 transition-colors hover:text-brand">
+                  <Link href={e.href} className={e.href === "/poku-care" ? "rounded-[6px] text-[14.5px] font-medium text-brand transition-colors hover:text-on-fg" : "rounded-[6px] text-[14.5px] text-on-fg/85 transition-colors hover:text-brand"}>
                     {e.label}
                   </Link>
                 </li>

@@ -18,6 +18,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { r: "/instalar", p: 0.8 },
     { r: "/privacidad", p: 0.6 },
     { r: "/preguntas", p: 0.6 },
+    { r: "/poku-care", p: 0.7 },
+    { r: "/ruta-de-crisis", p: 0.6 },
     { r: "/terminos", p: 0.3 },
     { r: "/politica-de-privacidad", p: 0.3 },
     // Empresas: antes del lanzamiento solo se indexan las calculadoras y Seguridad (las demás llevan noindex)
