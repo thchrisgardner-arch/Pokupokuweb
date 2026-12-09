@@ -119,7 +119,7 @@ export function EscribeNegocio() {
           </h2>
           <TextoRevelado como="p" lineas={["Anota como", "le contarías", "a un amigo."]} className="titular mt-4 text-[clamp(40px,6vw,96px)]" />
           <p className="mt-6 max-w-[44ch] text-[clamp(17px,1.5vw,20px)] leading-relaxed text-on-fg/75">
-            Sin formularios. Escribes la frase, Poku Poku entiende si es una venta, un fiado, un abono o un pago, y tú solo confirmas.
+            Escribe la frase y Poku Poku la anota. Tú solo confirmas.
           </p>
           <SelectorVende oscuro className="mt-8" />
           {/* Las frases, también en texto: con movimiento reducido es lo único que se ve */}
