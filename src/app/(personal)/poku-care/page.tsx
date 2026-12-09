@@ -236,7 +236,7 @@ export default function PokuCare() {
                 <Phone size={18} aria-hidden /> Si estás en riesgo, llama a la 123
               </a>
             </div>
-            <div className="w-[min(60vw,260px)] shrink-0 translate-y-[8%] md:w-[280px]">
+            <div className="-mt-4 w-[min(80vw,340px)] shrink-0 translate-y-[8%] md:-my-6 md:w-[400px] md:mr-6">
               <PersonajeCliente id="brote" momento="saludo" etiqueta="Brote saludando" />
             </div>
           </div>
