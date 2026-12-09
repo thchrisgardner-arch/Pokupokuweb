@@ -9,7 +9,7 @@ import type { Pregunta } from "~/inicio/preguntas-datos";
 import { JsonLd, faqPage } from "~/sitio/seo";
 
 export const metadata: Metadata = {
-  title: "Poku Care: ayuda que no depende de tu plata",
+  title: "Poku Care: nunca estarás solo",
   description:
     "Poku Care será el programa de Poku Poku que financiará atención psicológica para quien la necesita y no puede pagarla. Todavía no recibe solicitudes.",
 };
@@ -82,7 +82,7 @@ export default function PokuCare() {
         <div className="contenedor grid items-center gap-10 pb-16 pt-12 md:grid-cols-[1.4fr_1fr] md:pb-24 md:pt-16">
           <div>
             <h1 id="care-titulo" className="titular text-[clamp(48px,8.5vw,140px)]">
-              Ayuda que no depende de tu plata.
+              Nunca estarás solo.
             </h1>
             <p className="mt-6 max-w-[46ch] text-[clamp(17px,1.6vw,21px)] leading-relaxed text-muted">
               Poku Care será el programa de Poku Poku que financiará atención psicológica para quien la necesita y no puede pagarla.
@@ -134,7 +134,7 @@ export default function PokuCare() {
           </h2>
           <ol className="mt-12 grid gap-4 md:grid-cols-3">
             {FORMAS.map((f, i) => (
-              <li key={f.t} className="card p-7">
+              <li key={f.t} className="rounded-[24px] bg-white p-7">
                 <span className="grid h-10 w-10 place-items-center rounded-full bg-brand text-[16px] font-bold">{i + 1}</span>
                 <p className="mt-5 text-[20px] font-bold tracking-[-0.02em]">{f.t}</p>
                 <p className="mt-2 text-[16px] leading-relaxed text-muted">{f.d}</p>
