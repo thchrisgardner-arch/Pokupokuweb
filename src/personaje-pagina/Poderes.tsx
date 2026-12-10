@@ -19,6 +19,7 @@ import { Dispositivo, useFormatoPagina, useFormatoPantalla } from "~/pantallas/f
 import { PantallaEnQueSeVa, PantallaMetaAhorro, PantallaPregunta, PantallaPresupuestos } from "~/pantallas/Centavo";
 import * as M from "~/pantallas/Modulos";
 import { PantallaPendientes } from "~/pantallas/Pendientes";
+import { PantallaLectura } from "~/pantallas/Lectura";
 
 export function Personalidad({ ficha }: { ficha: Ficha }) {
   return (
@@ -93,6 +94,8 @@ export function PantallaDe({ poder, activa }: { poder: Poder; activa: boolean })
       return <M.PantallaEntreno />;
     case "alimentacion":
       return <M.PantallaAlimentacion />;
+    case "lectura":
+      return <PantallaLectura />;
     case "proyecto":
       return <M.PantallaProyecto />;
     case "enfoque":

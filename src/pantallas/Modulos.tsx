@@ -125,7 +125,7 @@ const HABITOS = [
 export function PantallaHabitos() {
   if (useFormatoPantalla() === "escritorio") return <HabitosEscritorio />;
   return (
-    <Marco titulo="Salud y hábitos" pestanas={["Hábitos", "Entrenamiento", "Alimentación"]} nav="habitos">
+    <Marco titulo="Salud y hábitos" pestanas={["Hábitos", "Entrenamiento", "Alimentación", "Lectura"]} nav="habitos">
       <ul className="flex flex-col gap-2">
         {HABITOS.map((h) => (
           <li key={h.nombre} className="card p-4">
@@ -201,7 +201,7 @@ const RUTINA = [
 export function PantallaEntreno() {
   const celular = useFormatoPantalla() === "celular";
   return (
-    <Marco titulo="Salud y hábitos" pestanas={["Hábitos", "Entrenamiento", "Alimentación"]} activa={1} nav="habitos">
+    <Marco titulo="Salud y hábitos" pestanas={["Hábitos", "Entrenamiento", "Alimentación", "Lectura"]} activa={1} nav="habitos">
       <SemanaVista titulo={celular ? "Semana del 23 al 29" : "Semana del 23 al 29 de noviembre"} resumen="3 de 5 · 60 % · te falta el viernes" dias={SEMANA_ACTUAL} actual />
       <BalanceVista className={celular ? "mt-3" : undefined} mensaje="El miércoles no se pudo. Esta semana vamos por 5." />
     </Marco>
@@ -215,7 +215,7 @@ export function PantallaAlimentacion() {
     { n: "Grasas", v: 48, meta: 70 },
   ];
   return (
-    <Marco titulo="Salud y hábitos" pestanas={["Hábitos", "Entrenamiento", "Alimentación"]} activa={2} nav="habitos">
+    <Marco titulo="Salud y hábitos" pestanas={["Hábitos", "Entrenamiento", "Alimentación", "Lectura"]} activa={2} nav="habitos">
       <div className="card-inverse card p-5">
         <p className="text-[14px] font-bold">Calorías de hoy</p>
         <p className="figure mt-4 text-[44px]">1.540</p>
@@ -842,7 +842,7 @@ function MarcoLibre({ titulo, subtitulo, pestanas, activa = 0, nav, children }: 
 
 function HabitosEscritorio() {
   return (
-    <MarcoLibre titulo="Salud y hábitos" subtitulo="Hábitos, rutina de entrenamiento y alimentación." pestanas={["Hábitos", "Entrenamiento", "Alimentación"]} nav="habitos">
+    <MarcoLibre titulo="Salud y hábitos" subtitulo="Hábitos, rutina de entrenamiento y alimentación." pestanas={["Hábitos", "Entrenamiento", "Alimentación", "Lectura"]} nav="habitos">
       <div className="grid grid-cols-[1fr_340px] items-start gap-5">
         <div className="card p-6">
           <div className="grid grid-cols-[1.6fr_repeat(7,52px)_90px] items-center gap-y-4 text-[15px]">

@@ -21,6 +21,7 @@ export interface Poder {
     | "racha"
     | "entreno"
     | "alimentacion"
+    | "lectura"
     | "proyecto"
     | "enfoque"
     | "dinero-proyecto"
@@ -142,6 +143,7 @@ export const FICHAS: Record<AsistenteId, Ficha> = {
       { id: "racha", titulo: "Rachas que se reparan", texto: "Cada día cumplido suma a tu racha y los hitos (3, 7, 14, 30 días…) dan XP. ¿Se te pasó uno? La racha se repara con XP.", momento: "en-racha", pantalla: "racha" },
       { id: "entreno", titulo: "Semana de entrenamiento", texto: "Marcas cada día Fui, No fui o Pausa, también en semanas anteriores. «Tu balance» te muestra las últimas 8 semanas, sin culpa.", momento: "trabajando", pantalla: "entreno" },
       { id: "alimentacion", titulo: "Alimentación", texto: "Calorías, proteína, carbohidratos, grasas y agua, calculados según tu perfil físico.", momento: "aprobando", pantalla: "alimentacion" },
+      { id: "lectura", titulo: "Lectura por capítulos", texto: "Buscas el libro y trae la portada, las páginas y los capítulos. Al terminar cada capítulo lo calificas con estrellas, y al cerrar el libro ves lo más destacado.", momento: "feliz", pantalla: "lectura" },
     ],
   },
   tuerca: {

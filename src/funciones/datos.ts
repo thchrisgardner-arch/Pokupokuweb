@@ -90,7 +90,7 @@ const TODAS: Funcion[] = [
     personaje: "brote",
     modulo: "Salud y hábitos",
     titulo: "Hábitos que se quedan, sin presión.",
-    subtitulo: "Hábitos por días, rachas, entrenamiento y alimentación. Brote no te apura: te espera mañana.",
+    subtitulo: "Hábitos por días, rachas, entrenamiento, alimentación y lectura. Brote no te apura: te espera mañana.",
     conexiones: [
       { par: ["brote", "tuerca"], texto: "Las semanas que cumples el gym terminas un 30 % más de tareas." },
       { par: ["brote", "centavo"], texto: "Este mes gastaste 40 % menos en domicilios desde que cocinas 3 veces por semana." },
@@ -100,6 +100,8 @@ const TODAS: Funcion[] = [
       { p: "¿Puedo elegir qué días hacer cada hábito?", r: "Sí. Cada hábito tiene sus días, y lo marcas desde Salud y hábitos o desde el inicio." },
       { p: "¿Qué pasa si no fui al gym un día?", r: "Lo marcas como «No fui» o «Pausa», también en semanas anteriores. La pausa (por ejemplo, si estás enfermo o de viaje) no rompe tu racha." },
       { p: "¿Cómo calcula la alimentación?", r: "Con tu perfil físico: calorías, proteína, carbohidratos, grasas y agua para tu día." },
+      { p: "¿Cómo sabe cuántos capítulos tiene mi libro?", r: "Lo busca en el catálogo de libros y, si no trae el índice, lo consulta con inteligencia artificial. Si tu edición es distinta, lo ajustas a mano." },
+      { p: "¿Puedo leer varios libros a la vez?", r: "Sí. Cada libro lleva su propio avance, capítulos y reseñas, y el hábito «Leer» se marca con el que avances ese día." },
     ],
   },
   {

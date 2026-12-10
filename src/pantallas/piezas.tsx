@@ -127,8 +127,18 @@ export function FilaAsistente({ mensaje, salud }: { mensaje: string; salud: numb
 }
 
 export function Pestanas({ opciones, activa = 0 }: { opciones: string[]; activa?: number }) {
+  // Como en la App, la fila se desliza: si la activa es la última, se ve el final de la fila (lo que no cabe se corta a la izquierda)
+  const alFinal = activa === opciones.length - 1 && opciones.length > 3;
   return (
-    <div className="inline-flex gap-0.5 rounded-[22px] bg-elev p-1">
+    <div className={cn("flex max-w-full overflow-hidden", alFinal && "justify-end")}>
+      <PestanasFila opciones={opciones} activa={activa} />
+    </div>
+  );
+}
+
+function PestanasFila({ opciones, activa }: { opciones: string[]; activa: number }) {
+  return (
+    <div className="inline-flex shrink-0 gap-0.5 rounded-[22px] bg-elev p-1">
       {opciones.map((o, i) => (
         <span
           key={o}
