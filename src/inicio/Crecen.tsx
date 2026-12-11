@@ -13,6 +13,7 @@ import { etapaVinculo } from "@/lib/asistentes/catalogo";
 import { useGsap } from "~/motion/useGsap";
 import { CURVA, DURACION } from "~/motion/tokens";
 import { TextoRevelado } from "~/motion/TextoRevelado";
+import { RachaViva } from "./RachaViva";
 
 const ETAPAS: EtapaCrecimiento[] = ["inicial", "crece", "experto"];
 const LOGROS = ["Primer movimiento", "Semana constante", "Mes en verde", "Día perfecto", "Obra terminada", "Primera cumbre", "Compra planificada"];
@@ -86,7 +87,7 @@ export function Crecen() {
                 <Flame size={44} className="text-[var(--char-yellow-shade)]" fill="var(--char-yellow)" aria-hidden />
                 <span data-contar="7">7</span>
               </p>
-              <p className="mt-4 text-[13.5px] text-muted">días seguidos. ¿Se te pasó uno? La racha se puede reparar con XP, sin drama.</p>
+              <p className="mt-4 text-[13.5px] text-muted">días seguidos. ¿Se te pasó uno? La racha se puede reparar con XP, y tus protectores la cuidan si te desapareces.</p>
             </div>
             <div data-logros className="card p-6 sm:col-span-2">
               <p className="text-[14px] font-bold">Logros</p>
@@ -131,6 +132,7 @@ export function Crecen() {
             </ol>
           </div>
         </div>
+        <RachaViva />
       </div>
     </section>
   );

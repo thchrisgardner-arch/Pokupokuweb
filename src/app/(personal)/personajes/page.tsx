@@ -36,6 +36,16 @@ export default function Personajes() {
             </li>
           ))}
         </ul>
+        <div className="contenedor mt-10 grid gap-3 md:grid-cols-2">
+          <div className="rounded-[24px] bg-white p-6 md:p-8">
+            <p className="text-[22px] font-bold tracking-[-0.02em]">100 frases cada uno</p>
+            <p className="mt-2 text-[15px] leading-relaxed text-muted">Cada personaje te habla con su carácter según lo que pasa en tu día: cuando cumples, cuando te atrasas o cuando llevas días sin aparecer.</p>
+          </div>
+          <div className="rounded-[24px] bg-white p-6 md:p-8">
+            <p className="text-[22px] font-bold tracking-[-0.02em]">Habla costeño</p>
+            <p className="mt-2 text-[15px] leading-relaxed text-muted">Actívalo en cualquier personaje y te habla como en Barranquilla. Se prende y se apaga por personaje, cuando quieras.</p>
+          </div>
+        </div>
       </section>
       <Cierre />
     </main>
