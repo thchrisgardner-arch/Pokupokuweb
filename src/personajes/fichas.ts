@@ -36,6 +36,7 @@ export interface Poder {
     | "conexion-cima"
     | "captura-deseo"
     | "enlace"
+    | "precio-al-dia"
     | "deseo-meta"
     | "cuando-comprar"
     | "bienvenida"
@@ -235,6 +236,7 @@ export const FICHAS: Record<AsistenteId, Ficha> = {
     poderes: [
       { id: "captura-deseo", titulo: "Deseos en una frase", texto: "«Quiero unos audífonos de 300 mil» y quedan en tu wishlist con su precio.", momento: "enamorado", pantalla: "captura-deseo" },
       { id: "enlace", titulo: "Pega el enlace", texto: "Pegas el enlace del producto y lee el nombre, el precio y la imagen.", momento: "enamorado", pantalla: "enlace" },
+      { id: "precio-al-dia", titulo: "Precios al día", texto: "Al abrir la wishlist, vuelve a leer los enlaces de tus deseos una vez al día y te dice si el precio bajó o subió.", momento: "celebrando", pantalla: "precio-al-dia" },
       { id: "deseo-meta", titulo: "Cada deseo con su meta", texto: "Unes tus deseos a una meta de ahorro; si varios comparten la misma, el ahorro se reparte por prioridad.", momento: "pensativo", pantalla: "deseo-meta" },
       { id: "cuando-comprar", titulo: "Cuándo sí se puede", texto: "Antojo y Centavo te dicen cuándo puedes comprar algo de la wishlist sin tocar el ahorro.", momento: "feliz", pantalla: "cuando-comprar" },
     ],

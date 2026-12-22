@@ -34,7 +34,7 @@ export default function PoliticaPrivacidad() {
           <strong>Avisos en el celular:</strong> se guarda la suscripción de tu navegador, las horas elegidas y un resumen mínimo del día (racha y número de pendientes), sin datos financieros.
         </li>
         <li>
-          <strong>Lectura de enlaces de productos:</strong> al pegar un enlace en la lista de deseos, la App consulta esa página para obtener nombre, precio e imagen.
+          <strong>Lectura de enlaces de productos:</strong> al pegar un enlace en la lista de deseos, la App consulta esa página para obtener nombre, precio e imagen. Al abrir la lista, la vuelve a consultar como máximo una vez al día para actualizar el precio.
         </li>
       </ul>
 

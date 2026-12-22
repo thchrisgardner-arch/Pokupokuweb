@@ -124,6 +124,8 @@ export function PantallaDe({ poder, activa }: { poder: Poder; activa: boolean })
       return <M.PantallaCapturaDeseo activa={activa} />;
     case "enlace":
       return <M.PantallaEnlace />;
+    case "precio-al-dia":
+      return <M.PantallaPreciosAlDia />;
     case "deseo-meta":
       return <M.PantallaDeseoMeta />;
     case "cuando-comprar":

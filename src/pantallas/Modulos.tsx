@@ -6,7 +6,7 @@
  * (ver src/personajes/fichas.ts). Gráficos con la paleta de la App (verde marca, negro y grises).
  */
 import { useRef, type ReactNode } from "react";
-import { Check, Droplet, Link2, Mic, Pause, Play, Users } from "lucide-react";
+import { Check, Droplet, Link2, Mic, Pause, Play, TrendingDown, TrendingUp, Users } from "lucide-react";
 import type { AsistenteId, Momento } from "@/lib/asistentes/tipos";
 import { cn } from "@/utils/cn";
 import { formatCOP } from "@/utils/money";
@@ -679,6 +679,46 @@ export function PantallaEnlace() {
       <div className="mt-3">
         <Burbuja id="antojo" nombre="Antojo" momento="enamorado">
           Lindos. Ya los tengo guardados. Ahora, el plan.
+        </Burbuja>
+      </div>
+    </Marco>
+  );
+}
+
+/** Deseos con enlace cuyo precio cambió en la tienda (chip «Bajó» / «Subió» de la App) */
+const PRECIOS = [
+  { n: "Audífonos inalámbricos", antes: 300_000, ahora: 260_000 },
+  { n: "Silla de escritorio", antes: 650_000, ahora: 680_000 },
+  { n: "Teclado", antes: 220_000, ahora: 220_000 },
+];
+
+export function PantallaPreciosAlDia() {
+  return (
+    <Marco navEscritorio="wishlist" titulo="Wishlist" subtitulo="Tu biblioteca de compras y deseos.">
+      <ul className="flex flex-col gap-2">
+        {PRECIOS.map((d) => {
+          const bajo = d.ahora < d.antes;
+          return (
+            <li key={d.n} className="card p-4">
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="text-[15px] font-medium">{d.n}</span>
+                <span className="num text-[14px] font-bold">{formatCOP(d.ahora)}</span>
+              </div>
+              {d.ahora === d.antes ? (
+                <p className="mt-1 text-[12.5px] text-muted">Mismo precio</p>
+              ) : (
+                <p className={cn("mt-1 inline-flex items-center gap-1 text-[13px] font-medium", bajo ? "text-brand-soft" : "text-muted")}>
+                  {bajo ? <TrendingDown size={15} aria-hidden /> : <TrendingUp size={15} aria-hidden />}
+                  {bajo ? "Bajó" : "Subió"} {formatCOP(Math.abs(d.antes - d.ahora))}
+                </p>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      <div className="mt-3">
+        <Burbuja id="antojo" nombre="Antojo" momento="celebrando">
+          ¡Los audífonos bajaron {formatCOP(40_000)}! Valió la pena esperar.
         </Burbuja>
       </div>
     </Marco>

@@ -23,7 +23,7 @@ const EN_TU_EQUIPO = [
 const ENLACE = {
   Icono: Link2,
   t: "Leer un enlace de la wishlist",
-  d: "Cuando pegas el enlace de un producto, la App consulta esa página para traer el nombre, el precio y la imagen.",
+  d: "Cuando pegas el enlace de un producto, la App consulta esa página para traer el nombre, el precio y la imagen. Después, al abrir la wishlist, la vuelve a leer una vez al día para ver si cambió el precio.",
 };
 
 const OPCIONALES = [

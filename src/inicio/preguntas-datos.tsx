@@ -58,6 +58,10 @@ const TODAS_INICIO: Pregunta[] = [
     r: "Para nada. Si un día no anotas, nadie hace drama. Y si tienes un día difícil, se lo dices y bajan el tono. Brote lo resume: sin afán, pero hoy.",
   },
   {
+    p: "¿Y si se me olvida abrirla?",
+    r: "En las apps de iPhone y Android, tus personajes te escriben a los 2, 4, 7 y 14 días, sin regaños. Cuando vuelves, la cuenta empieza de cero. Y si no los quieres, los apagas en Configuración.",
+  },
+  {
     p: "¿Quiénes son los personajes?",
     r: "Seis asistentes, cada uno a cargo de su área: Centavo (finanzas), Brote (hábitos), Tuerca (proyectos y pendientes), Tic (calendario), Cima (objetivos) y Antojo (wishlist). Reaccionan a lo que haces, celebran tus avances y crecen contigo.",
   },

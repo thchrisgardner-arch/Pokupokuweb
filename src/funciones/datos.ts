@@ -78,6 +78,7 @@ const TODAS: Funcion[] = [
       { p: "¿Se conecta a mi banco?", r: "No. Anotas con una frase o importas el extracto de tu banco en CSV o Excel. El archivo se lee en tu navegador: no se sube a ningún lado." },
       { p: "¿Puedo manejar varias cuentas?", r: "Sí: Nequi, cuentas de banco, efectivo y tarjetas de crédito, cada una con su saldo. También cuentas en dólares o euros, que se suman a tus pesos con la tasa que tú escribes. Las que ya no usas se archivan sin perder su historial." },
       { p: "¿Sirve para los gastos fijos?", r: "Sí. «Arriendo 1.200.000 el 5 de cada mes» queda como gasto fijo y cada mes te lo deja pendiente para confirmar. Con etiquetas (casa, trabajo…) ves cuánto se va en cada grupo." },
+      { p: "¿Y si me sube el arriendo o un servicio?", r: "Cambias el monto del gasto fijo y el pendiente de este mes se actualiza solo. Lo que ya pagaste no se toca." },
       { p: "¿Cómo anoto el pago de la tarjeta de crédito?", r: "Escribe «pagué la tarjeta 500 mil». Queda como una transferencia desde tu cuenta: la deuda de la tarjeta baja y tus compras no se cuentan dos veces." },
       { p: "¿Puedo guardar la foto del recibo?", r: "Sí, hasta 4 fotos por movimiento. Se guardan comprimidas en tu dispositivo (y en tu copia en la nube, si la tienes activa)." },
       { p: "¿Me ayuda a salir de deudas?", r: "Sí. Pones cuánto puedes pagar al mes y Centavo compara bola de nieve, avalancha y una mezcla de las dos: cuál pagar primero, cuánto pagas en intereses y en qué mes terminas." },
@@ -116,6 +117,7 @@ const TODAS: Funcion[] = [
     ],
     preguntas: [
       { p: "¿Puedo ver cuánto me cuesta un proyecto?", r: "Sí. El panel de dinero usa los mismos movimientos de Finanzas que asignas al proyecto: cuánto cuesta, cuánto deja y si va dentro del presupuesto." },
+      { p: "¿Cómo veo todos mis proyectos juntos?", r: "En un tablero Kanban, con una columna por estado. Si prefieres verlos uno debajo del otro, cambias a la lista en un toque." },
       { p: "¿El presupuesto bloquea plata de mis cuentas?", r: "No. Es informativo: no separa ni bloquea dinero de ninguna cuenta." },
       { p: "¿Qué es el modo enfoque?", r: "Bloques de trabajo y descanso (25 y 5 minutos) unidos a una tarea. Cada bloque completo suma XP y horas al proyecto." },
     ],
@@ -159,6 +161,7 @@ const TODAS: Funcion[] = [
     preguntas: [
       { p: "¿La App compra por mí?", r: "No. La App no compra ni mueve dinero: te ayuda a saber cuándo puedes comprar sin tocar el ahorro." },
       { p: "¿Cómo lee el enlace de un producto?", r: "Al pegar el enlace, la App consulta esa página para traer el nombre, el precio y la imagen." },
+      { p: "¿Qué pasa si cambia el precio?", r: "Al abrir la wishlist, la App vuelve a leer los enlaces de tus deseos pendientes, una vez al día. Si la tienda cambió el precio, lo actualiza y te dice cuánto bajó o subió. Si la tienda no deja leer la página, el precio queda como estaba." },
       { p: "¿Puedo guardar viajes o experiencias?", r: "Sí: productos, viajes o experiencias, con su precio y su meta de ahorro." },
     ],
   },
